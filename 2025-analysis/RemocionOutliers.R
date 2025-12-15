@@ -117,7 +117,7 @@ tabla.outlier[res3$outliers_pos,]
 #3      61 Unknown environment               2         1.38 
 #4      74 Unknown environment               1         1.35 
 #5      77 Unknown environment               1         1    
-#6      87 Unknown environment               1         1.35 
+#6      87 Unknown environment               1         1.35 -> este queda como 111
 #7      87 Unknown environment               2         2.23 
 #8      87 Unknown environment               3         1.21 
 #9      87 Unknown environment               4         1.91 
