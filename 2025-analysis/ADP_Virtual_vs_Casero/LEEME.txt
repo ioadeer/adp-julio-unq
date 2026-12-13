@@ -1,0 +1,12 @@
+PROYECTO PAD: LABORATORY VS REMOTE
+1. Extraer todo el ZIP en una carpeta local (no abrir desde el ZIP).
+2. Abrir ADP_Virtual_vs_Casero.Rproj con RStudio.
+3. Abrir ADP_Virtual_vs_Casero.R y pulsar Source (no Run).
+4. Esperar la instalación de paquetes si es la primera ejecución (requiere internet).
+5. La carpeta ADP_analysis se crea antes de instalar paquetes, junto al CSV.
+6. Revisar la consola si aparece un error. run_status.txt contiene COMPLETE solo si finaliza.
+7. Para comenzar la revisión científica, compartir exclusion_counts.csv y cell_audit.csv.
+
+Datos: 3240 ensayos, 108 participantes (30 laboratorio, 78 remoto), 5 repeticiones por distancia.
+No se incluyen Bambu ni archivos agrupados porque el script no los utiliza.
+El criterio MAD y los modelos son preliminares. No se ha ejecutado R en el entorno de preparación.

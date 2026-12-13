@@ -1,0 +1,43 @@
+Linear mixed model fit by REML. t-tests use Satterthwaite's method ['lmerModLmerTest']
+Formula: f
+   Data: d
+Control: lmerControl(optimizer = "bobyqa", optCtrl = list(maxfun = 2e+05))
+
+REML criterion at convergence: -651.6
+
+Scaled residuals: 
+    Min      1Q  Median      3Q     Max 
+-4.0408 -0.4243  0.0044  0.4050  4.8311 
+
+Random effects:
+ Groups   Name        Variance Std.Dev. Corr 
+ id       (Intercept) 0.087549 0.2959        
+          log_d       0.143444 0.3787   -0.82
+ Residual             0.008501 0.0922        
+Number of obs: 631, groups:  id, 108
+
+Fixed effects:
+                  Estimate Std. Error        df t value Pr(>|t|)    
+(Intercept)        0.31837    0.03295 106.45064   9.662 3.11e-16 ***
+log_d             -0.13978    0.04365 104.02238  -3.202  0.00181 ** 
+condition1        -0.10563    0.03295 106.45064  -3.206  0.00178 ** 
+log_d:condition1   0.11788    0.04365 104.02238   2.700  0.00809 ** 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Correlation of Fixed Effects:
+            (Intr) log_d  cndtn1
+log_d       -0.824              
+condition1   0.447 -0.369       
+lg_d:cndtn1 -0.369  0.447 -0.824
+Type III Analysis of Variance Table with Satterthwaite's method
+                  Sum Sq  Mean Sq NumDF  DenDF F value   Pr(>F)   
+log_d           0.087160 0.087160     1 104.02 10.2529 0.001811 **
+condition       0.087365 0.087365     1 106.45 10.2769 0.001779 **
+log_d:condition 0.061988 0.061988     1 104.02  7.2919 0.008087 **
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+# R2 for Mixed Models
+
+  Conditional R2: 0.848
+     Marginal R2: 0.095

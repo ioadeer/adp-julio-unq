@@ -1,0 +1,60 @@
+Linear mixed model fit by REML. t-tests use Satterthwaite's method ['lmerModLmerTest']
+Formula: log_p ~ log_d * condition + (1 + log_d | id)
+   Data: c
+
+REML criterion at convergence: -550.3
+
+Scaled residuals: 
+    Min      1Q  Median      3Q     Max 
+-4.9734 -0.4231 -0.0286  0.3789  4.7970 
+
+Random effects:
+ Groups   Name        Variance Std.Dev. Corr 
+ id       (Intercept) 0.11249  0.33539       
+          log_d       0.07907  0.28120  -0.54
+ Residual             0.00959  0.09793       
+Number of obs: 632, groups:  id, 108
+
+Fixed effects:
+                       Estimate Std. Error        df t value Pr(>|t|)    
+(Intercept)             0.16241    0.06324 106.33745   2.568 0.011609 *  
+log_d                   0.79850    0.05879 103.67305  13.581  < 2e-16 ***
+conditionRemote         0.23647    0.07436 106.08438   3.180 0.001932 ** 
+log_d:conditionRemote  -0.26314    0.06909 103.29659  -3.809 0.000237 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Correlation of Fixed Effects:
+            (Intr) log_d  cndtnR
+log_d       -0.566              
+conditinRmt -0.850  0.481       
+lg_d:cndtnR  0.482 -0.851 -0.565
+[1] FALSE
+$opt
+[1] 0
+
+$lme4
+list()
+
+ condition  log_d.trend     SE  df lower.CL upper.CL t.ratio p.value
+ Laboratory       0.798 0.0588 104    0.682    0.915  13.581  <.0001
+ Remote           0.535 0.0363 102    0.463    0.607  14.755  <.0001
+
+Degrees-of-freedom method: satterthwaite 
+Confidence level used: 0.95 
+ contrast            estimate     SE  df lower.CL upper.CL t.ratio p.value
+ Laboratory - Remote    0.263 0.0691 103    0.126      0.4   3.809  0.0002
+
+Degrees-of-freedom method: satterthwaite 
+Confidence level used: 0.95 
+ condition  emmean     SE  df lower.CL upper.CL t.ratio p.value
+ Laboratory  0.162 0.0632 106    0.037    0.288   2.568  0.0116
+ Remote      0.399 0.0391 105    0.321    0.476  10.195  <.0001
+
+Degrees-of-freedom method: satterthwaite 
+Confidence level used: 0.95 
+ contrast            estimate     SE  df lower.CL upper.CL t.ratio p.value
+ Laboratory - Remote   -0.236 0.0744 106   -0.384   -0.089  -3.180  0.0019
+
+Degrees-of-freedom method: satterthwaite 
+Confidence level used: 0.95 

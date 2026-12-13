@@ -1,0 +1,5 @@
+Descomprimir, abrir ADP_Outliers.Rproj, abrir Analisis_Outliers.R y pulsar Source.
+No requiere paquetes para el analisis descriptivo. LMM opcionales si lmerTest, emmeans y lme4 estan instalados.
+Resultados: Outlier_analysis. Revisar run_status.txt y settings.txt.
+A: positivos finitos; B: A menos valores >1e6 m (umbral exploratorio); C: B + MAD individual; D: C + MAD entre sujetos; E: D con alternativa MAD cero a nivel individual (factor 2); Legacy: MAD doble sin limite superior, como script anterior.
+Los limites no son criterios validados. Los ceros se conservan en la auditoria original, no en modelos logaritmicos. No seleccionar metodo por significacion estadistica.

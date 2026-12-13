@@ -1,0 +1,12 @@
+Panel A: fixed-effect power-law curves.
+Shaded regions: pointwise 95% confidence intervals.
+Points: observed geometric means.
+Panels B and C: population estimates and 95% CIs.
+Small points: conditional individual LMEM estimates.
+Panels D and E: observed variances and bootstrap CIs.
+Panel D stars: Holm-adjusted LMEM contrasts.
+Panel E stars: Holm-adjusted LMEM contrasts corroborated by adjusted bootstrap intervals.
+Panel F: directly calculated relative bias and 95% CIs.
+Panel F stars above estimates: differences from zero.
+Panel F bracket: Welch between-condition comparison.
+* p < 0.05; ** p < 0.01; *** p < 0.001.

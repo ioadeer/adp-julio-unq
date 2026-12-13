@@ -1,0 +1,13 @@
+"condition","target_distance","resid.mean","resid.sd"
+"Controlled environment",1,-0.00053883343, 0.04892777830
+"Unknown environment",1,-0.00681974119, 0.18396515272
+"Controlled environment",2,-0.00331900890, 0.04325890204
+"Unknown environment",2, 0.01772942830, 0.25699913718
+"Controlled environment",3, 0.00235613587, 0.03370250027
+"Unknown environment",3,-0.02264446510, 0.10740154425
+"Controlled environment",4, 0.00470832140, 0.03899740900
+"Unknown environment",4, 0.02016479891, 0.18714100420
+"Controlled environment",5, 0.00569399147, 0.04953843634
+"Unknown environment",5, 0.00143682300, 0.06208863643
+"Controlled environment",6,-0.00891794109, 0.04207117141
+"Unknown environment",6,-0.00986674540, 0.17471847016

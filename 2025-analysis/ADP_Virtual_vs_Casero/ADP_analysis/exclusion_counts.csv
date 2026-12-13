@@ -1,0 +1,9 @@
+condition,status,n
+Laboratory,Cell MAD,30
+Laboratory,Invalid,10
+Laboratory,Retained,850
+Laboratory,Trial MAD,10
+Remote,Cell MAD,45
+Remote,Invalid,6
+Remote,Retained,2229
+Remote,Trial MAD,60

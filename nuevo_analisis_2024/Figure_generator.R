@@ -242,6 +242,44 @@ table.slope = merge(table.model.data, table.slope, all=TRUE)
 table.slope <- table.slope %>%
   select(-c(Mperc_dist))
 
+
+
+
+#Outlier SLOPE
+res3 <- outliers_mad(x = filter(table.slope,room_condition == "Real environment")$slope ,na.rm=TRUE)
+plot_outliers_mad(res3,x=filter(table.slope,room_condition == "Real environment")$slope,pos_display=TRUE)
+filter(table.slope,room_condition == "Real environment")[res3$outliers_pos,] #NA
+
+res3 <- outliers_mad(x = filter(table.slope,room_condition == "Real environment")$slope ,na.rm=TRUE)
+plot_outliers_mad(res3,x=filter(table.slope,room_condition == "Real environment")$slope,pos_display=TRUE)
+filter(table.slope,room_condition == "Real environment")[res3$outliers_pos,] #NA
+
+res3 <- outliers_mad(x = filter(table.slope,room_condition == "Unknown environment")$slope ,na.rm=TRUE)
+plot_outliers_mad(res3,x=filter(table.slope,room_condition == "Unknown environment")$slope,pos_display=TRUE)
+filter(table.slope,room_condition == "Unknown environment")[res3$outliers_pos,] #NA
+
+
+
+
+table.slope = filter(table.slope, subject != "13")
+table.slope = filter(table.slope, subject != "19")
+table.slope = filter(table.slope, subject != "23")
+table.slope = filter(table.slope, subject != "S001")
+table.slope = filter(table.slope, subject != "S020")
+table.slope = filter(table.slope, subject != "125")
+table.slope = filter(table.slope, subject != "107")
+
+
+
+
+
+
+
+
+
+
+
+
 idx = table.slope$room_condition == "Controlled environment"
 table.slope[idx,]$slope = table.slope[idx,]$slope + coefmodelpob[[2]] 
 
@@ -445,11 +483,11 @@ testSigendBias
 # unsigned bias -----------------------------------------------------------
 
 f7 =  ggplot(results_tblp, aes(x = room_condition,y = MBiasUnSigned, colour = room_condition, fill = room_condition)) +
-  geom_pointrange(aes(x=room_condition, y=MBiasUnSigned, ymin=MBiasUnSigned-SDBiasUnSigned, ymax=MBiasUnSigned+SDBiasUnSigned), size = 0.5)+
+  geom_pointrange(aes(x=room_condition, y=MBiasUnSigned, ymin=MBiasUnSigned-SDBiasUnSigned, ymax=MBiasUnSigned+SDBiasUnSigned), size = 1)+
   geom_point(data = results_tbls, mapping = aes(x = room_condition,y = mBiasUnSigned, colour = room_condition, fill = room_condition), alpha = .3)+
-  geom_line(aes(group = 1),size = 1.2, alpha=.5)+
-  geom_line(data = results_tbls, mapping = aes(x = room_condition,y = mBiasUnSigned, group = subject, colour = room_condition),alpha = 0.3)+
-  geom_violin(data= results_tbls,aes(x = room_condition,y = mBiasUnSigned), trim=TRUE, alpha=0)+
+  # geom_line(aes(group = 1),size = 1.2, alpha=.5)+
+  # geom_line(data = results_tbls, mapping = aes(x = room_condition,y = mBiasUnSigned, group = subject, colour = room_condition),alpha = 0.3)+
+  geom_violin(data= results_tbls,aes(x = room_condition,y = mBiasUnSigned), trim=TRUE, alpha=.3)+
   scale_colour_manual(values = cbPalette) + 
   scale_fill_manual(values = cbPalette) + 
   geom_abline(slope = 0,
@@ -462,9 +500,7 @@ f7 =  ggplot(results_tblp, aes(x = room_condition,y = MBiasUnSigned, colour = ro
   #annotate("text", x = 1.5, y = 1.1,  label = "**", size = 4) +
   #annotate("segment", x = 1, xend = 2, y = 1.0, yend = 1.0, colour = "black", size=.5, alpha=1,)+
   theme_pubr(base_size = 12, margin = TRUE)+
-  theme(legend.position = "none",
-        axis.title.x = element_blank(),
-        axis.text.x = element_blank())
+  theme(legend.position = "none")
 
 f7
 

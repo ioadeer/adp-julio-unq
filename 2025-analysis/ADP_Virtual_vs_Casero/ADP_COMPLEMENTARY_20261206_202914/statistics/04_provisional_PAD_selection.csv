@@ -1,0 +1,2 @@
+"model","valid","AIC","BIC","logLik","warnings","error","delta_AIC"
+"separate_interaction",TRUE,-474.357174646122,-411.744326523109,251.178587323061,"","",0

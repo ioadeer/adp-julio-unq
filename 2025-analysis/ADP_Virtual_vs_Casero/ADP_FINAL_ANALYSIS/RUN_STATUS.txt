@@ -1,0 +1,5 @@
+COMPUTATIONAL ANALYSIS COMPLETE
+Selected PAD model: separate_interaction
+Residual diagnostics require manual review.
+Inter-subject LMEM inference is approximate.
+Review bootstrap convergence and sensitivity.

@@ -1,0 +1,49 @@
+Linear mixed-effects model fit by REML
+  Data: cells 
+         AIC        BIC    logLik
+  -442.93902 -398.27757 231.46951
+
+Random effects:
+ Formula: ~1 + log_d | id
+ Structure: General positive-definite, Log-Cholesky parametrization
+            StdDev     Corr  
+(Intercept) 0.34411467 (Intr)
+log_d       0.17822599 -0.453
+Residual    0.13565988       
+
+Combination of variance functions: 
+ Structure: Different standard deviations per stratum
+ Formula: ~1 | condition 
+ Parameter estimates:
+Controlled environment    Unknown environment 
+             1.0000000              1.6500981 
+ Structure: Power of variance covariate
+ Formula: ~target_distance 
+ Parameter estimates:
+      power 
+-0.48025317 
+Fixed effects:  log_p ~ log_d * condition 
+                       Value   Std.Error  DF    t-value p-value
+(Intercept)       0.34226375 0.039032876 537  8.7686018  0.0000
+log_d             0.56990317 0.027620268 537 20.6335136  0.0000
+condition1       -0.11826849 0.039032876 106 -3.0299711  0.0031
+log_d:condition1  0.11954358 0.027620268 537  4.3281108  0.0000
+ Correlation: 
+                 (Intr) log_d  cndtn1
+log_d            -0.517              
+condition1        0.397 -0.130       
+log_d:condition1 -0.130  0.207 -0.517
+
+Standardized Within-Group Residuals:
+         Min           Q1          Med           Q3          Max 
+-6.209039418 -0.424344116  0.016955046  0.371998349  5.668036824 
+
+Number of Observations: 647
+Number of Groups: 108 
+id = pdLogChol(1 + log_d) 
+            Variance    StdDev     Corr  
+(Intercept) 0.118414907 0.34411467 (Intr)
+log_d       0.031764503 0.17822599 -0.453
+Residual    0.018403604 0.13565988       
+A.Unknown environment               B.power 
+           1.65009813           -0.48025317 

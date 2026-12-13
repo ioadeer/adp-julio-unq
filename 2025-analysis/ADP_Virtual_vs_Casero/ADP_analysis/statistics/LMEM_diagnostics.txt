@@ -1,0 +1,49 @@
+Linear mixed model fit by REML. t-tests use Satterthwaite's method ['lmerModLmerTest']
+Formula: log_p ~ log_d * condition + (1 + log_d | id)
+   Data: d
+Control: lmerControl(optimizer = "bobyqa", optCtrl = list(maxfun = 200000))
+
+REML criterion at convergence: -384
+
+Scaled residuals: 
+     Min       1Q   Median       3Q      Max 
+-5.64639 -0.38957 -0.01404  0.32181  5.77352 
+
+Random effects:
+ Groups   Name        Variance Std.Dev. Corr  
+ id       (Intercept) 0.126890 0.35622        
+          log_d       0.057612 0.24003  -0.493
+ Residual             0.014392 0.11997        
+Number of obs: 647, groups:  id, 108
+
+Fixed effects:
+                   Estimate Std. Error         df t value  Pr(>|t|)    
+(Intercept)        0.294562   0.039836 106.220085  7.3943 3.443e-11 ***
+log_d              0.657727   0.032813 106.191129 20.0448 < 2.2e-16 ***
+condition1        -0.121689   0.039836 106.220085 -3.0547 0.0028482 ** 
+log_d:condition1   0.125800   0.032813 106.191129  3.8339 0.0002142 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Correlation of Fixed Effects:
+            (Intr) log_d  cndtn1
+log_d       -0.523              
+condition1   0.446 -0.236       
+lg_d:cndtn1 -0.236  0.450 -0.523
+$opt
+[1] 0
+
+$lme4
+list()
+
+[1] FALSE
+# Check for Multicollinearity
+
+Low Correlation
+
+            Term  VIF   VIF 95% CI adj. VIF Tolerance Tolerance 95% CI
+           log_d 1.25 [1.16, 1.40]     1.12      0.80     [0.71, 0.86]
+       condition 1.38 [1.26, 1.54]     1.17      0.73     [0.65, 0.79]
+ log_d:condition 1.63 [1.48, 1.83]     1.28      0.61     [0.55, 0.68]
+Warning: Heteroscedasticity (non-constant error variance) detected (p < .001).
+Warning: Non-normality of residuals detected (p < .001).

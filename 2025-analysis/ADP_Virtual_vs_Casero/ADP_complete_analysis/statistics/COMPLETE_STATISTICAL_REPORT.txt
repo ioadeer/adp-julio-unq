@@ -1,0 +1,714 @@
+
+=================================================================
+SAMPLE
+=================================================================
+# A tibble: 2 × 4
+  condition              participants trials distances
+  <fct>                         <int>  <int>     <int>
+1 Controlled environment           30    900         6
+2 Unknown environment              78   2340         6
+
+=================================================================
+DATA SCREENING
+=================================================================
+# A tibble: 5 × 4
+  condition              exclusion                 n percentage
+  <fct>                  <chr>                 <int>      <dbl>
+1 Controlled environment Retained                890    98.9   
+2 Controlled environment Zero                     10     1.11  
+3 Unknown environment    Apparent typing error     1     0.0427
+4 Unknown environment    Retained               2333    99.7   
+5 Unknown environment    Zero                      6     0.256 
+# A tibble: 3 × 3
+  exclusion                 n percentage
+  <chr>                 <int>      <dbl>
+1 Apparent typing error     1     0.0309
+2 Retained               3223    99.5   
+3 Zero                     16     0.494 
+# A tibble: 2 × 5
+  condition              participants cells retained_trials zero_intra_sd
+  <fct>                         <int> <int>           <int>         <int>
+1 Controlled environment           30   179             890             8
+2 Unknown environment              78   468            2333            16
+
+Original trials: 3240 
+Retained trials: 3223 
+Excluded trials: 17 
+Participant-distance observations: 647 
+
+=================================================================
+PAD MODEL
+=================================================================
+Linear mixed model fit by REML. t-tests use Satterthwaite's method ['lmerModLmerTest']
+Formula: formula
+   Data: data
+Control: lme4::lmerControl(optimizer = "bobyqa", optCtrl = list(maxfun = 200000))
+
+REML criterion at convergence: -384
+
+Scaled residuals: 
+     Min       1Q   Median       3Q      Max 
+-5.64640 -0.38957 -0.01404  0.32181  5.77352 
+
+Random effects:
+ Groups   Name        Variance Std.Dev. Corr  
+ id       (Intercept) 0.126890 0.35622        
+          log_d       0.057612 0.24003  -0.493
+ Residual             0.014392 0.11997        
+Number of obs: 647, groups:  id, 108
+
+Fixed effects:
+                   Estimate Std. Error         df t value  Pr(>|t|)    
+(Intercept)        0.294562   0.039836 106.220129  7.3943 3.443e-11 ***
+log_d              0.657727   0.032813 106.191125 20.0448 < 2.2e-16 ***
+condition1        -0.121689   0.039836 106.220129 -3.0547 0.0028482 ** 
+log_d:condition1   0.125800   0.032813 106.191125  3.8339 0.0002142 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Correlation of Fixed Effects:
+            (Intr) log_d  cndtn1
+log_d       -0.523              
+condition1   0.446 -0.236       
+lg_d:cndtn1 -0.236  0.450 -0.523
+# A tibble: 3 × 8
+  effect          `Sum Sq` `Mean Sq` NumDF DenDF `F value` `Pr(>F)` partial_eta2_approx
+  <chr>              <dbl>     <dbl> <int> <dbl>     <dbl>    <dbl>               <dbl>
+1 log_d              5.78      5.78      1  106.    402.   7.00e-38              0.791 
+2 condition          0.134     0.134     1  106.      9.33 2.85e- 3              0.0808
+3 log_d:condition    0.212     0.212     1  106.     14.7  2.14e- 4              0.122 
+# A tibble: 4 × 9
+  effect term             estimate std.error statistic    df  p.value conf.low conf.high
+  <chr>  <chr>               <dbl>     <dbl>     <dbl> <dbl>    <dbl>    <dbl>     <dbl>
+1 fixed  (Intercept)         0.295    0.0398      7.39  106. 3.44e-11   0.216     0.374 
+2 fixed  log_d               0.658    0.0328     20.0   106. 7.00e-38   0.593     0.723 
+3 fixed  condition1         -0.122    0.0398     -3.05  106. 2.85e- 3  -0.201    -0.0427
+4 fixed  log_d:condition1    0.126    0.0328      3.83  106. 2.14e- 4   0.0607    0.191 
+# A tibble: 4 × 5
+  grp      var1        var2     vcov  sdcor
+  <chr>    <chr>       <chr>   <dbl>  <dbl>
+1 id       (Intercept) <NA>   0.127   0.356
+2 id       log_d       <NA>   0.0576  0.240
+3 id       (Intercept) log_d -0.0422 -0.493
+4 Residual <NA>        <NA>   0.0144  0.120
+# A tibble: 1 × 2
+  R2_marginal R2_conditional
+        <dbl>          <dbl>
+1       0.195          0.902
+# A tibble: 1 × 6
+  observations   AIC   BIC logLik residual_SD singular
+         <int> <dbl> <dbl>  <dbl>       <dbl> <lgl>   
+1          647 -368. -332.   192.       0.120 FALSE   
+
+=================================================================
+POPULATION POWER-LAW PARAMETERS
+=================================================================
+# A tibble: 2 × 12
+  condition              alpha alpha_lower alpha_upper beta0 beta0_lower beta0_upper     k k_lower k_upper  p_alpha
+  <fct>                  <dbl>       <dbl>       <dbl> <dbl>       <dbl>       <dbl> <dbl>   <dbl>   <dbl>    <dbl>
+1 Controlled environment 0.784       0.673       0.894 0.173      0.0386       0.307  1.49    1.09    2.03 0.000214
+2 Unknown environment    0.532       0.464       0.600 0.416      0.333        0.499  2.61    2.15    3.16 0.000214
+  p_beta0
+    <dbl>
+1 0.00285
+2 0.00285
+
+=================================================================
+EXPONENT CONTRAST
+=================================================================
+# A tibble: 1 × 8
+  contrast                                     estimate     SE    df lower.CL upper.CL t.ratio  p.value
+  <chr>                                           <dbl>  <dbl> <dbl>    <dbl>    <dbl>   <dbl>    <dbl>
+1 Controlled environment - Unknown environment    0.252 0.0656  106.    0.121    0.382    3.83 0.000214
+
+=================================================================
+INTERCEPT CONTRAST
+=================================================================
+# A tibble: 1 × 11
+  contrast                                     estimate     SE    df lower.CL upper.CL t.ratio p.value k_ratio
+  <chr>                                           <dbl>  <dbl> <dbl>    <dbl>    <dbl>   <dbl>   <dbl>   <dbl>
+1 Controlled environment - Unknown environment   -0.243 0.0797  106.   -0.401  -0.0854   -3.05 0.00285   0.571
+  ratio_lower ratio_upper
+        <dbl>       <dbl>
+1       0.397       0.821
+
+=================================================================
+VERIDICAL PERCEPTION
+=================================================================
+# A tibble: 2 × 7
+  condition              log_d.trend     SE    df  null t.ratio  p.value
+  <fct>                        <dbl>  <dbl> <dbl> <dbl>   <dbl>    <dbl>
+1 Controlled environment       0.784 0.0559  107.     1   -3.87 1.85e- 4
+2 Unknown environment          0.532 0.0344  105.     1  -13.6  1.34e-24
+# A tibble: 2 × 6
+  condition              emmean     SE    df t.ratio  p.value
+  <fct>                   <dbl>  <dbl> <dbl>   <dbl>    <dbl>
+1 Controlled environment  0.173 0.0677  106.    2.55 1.21e- 2
+2 Unknown environment     0.416 0.0419  106.    9.93 1.68e-16
+# A tibble: 2 × 8
+  condition              `Sum Sq` `Mean Sq` NumDF DenDF `F value` `Pr(>F)`   p_holm
+  <chr>                     <dbl>     <dbl> <int> <dbl>     <dbl>    <dbl>    <dbl>
+1 Controlled environment    0.221     0.111     2  106.      7.69 7.59e- 4 7.59e- 4
+2 Unknown environment       2.82      1.41      2  105.     98.0  9.41e-25 1.88e-24
+
+=================================================================
+PAD CONTRASTS BY DISTANCE
+=================================================================
+# A tibble: 6 × 14
+  contrast                                     log_d estimate     SE    df lower.CL upper.CL t.ratio p.value distance
+  <fct>                                        <dbl>    <dbl>  <dbl> <dbl>    <dbl>    <dbl>   <dbl>   <dbl>    <dbl>
+1 Controlled environment - Unknown environment 0      -0.243  0.0797  106.   -0.401  -0.0854  -3.05  0.00285        1
+2 Controlled environment - Unknown environment 0.301  -0.168  0.0713  106.   -0.309  -0.0262  -2.35  0.0206         2
+3 Controlled environment - Unknown environment 0.477  -0.123  0.0687  106.   -0.259   0.0128  -1.80  0.0754         3
+4 Controlled environment - Unknown environment 0.602  -0.0919 0.0679  106.   -0.227   0.0428  -1.35  0.179          4
+5 Controlled environment - Unknown environment 0.699  -0.0675 0.0680  106.   -0.202   0.0673  -0.993 0.323          5
+6 Controlled environment - Unknown environment 0.778  -0.0476 0.0685  106.   -0.183   0.0883  -0.695 0.489          6
+  p_holm ratio ratio_lower ratio_upper
+   <dbl> <dbl>       <dbl>       <dbl>
+1 0.0171 0.571       0.397       0.821
+2 0.103  0.680       0.491       0.941
+3 0.301  0.753       0.550       1.03 
+4 0.537  0.809       0.594       1.10 
+5 0.646  0.856       0.628       1.17 
+6 0.646  0.896       0.655       1.23 
+
+=================================================================
+LIKELIHOOD RATIO TEST
+=================================================================
+# A tibble: 2 × 9
+  model              npar   AIC   BIC logLik deviance Chisq    Df `Pr(>Chisq)`
+  <chr>             <dbl> <dbl> <dbl>  <dbl>    <dbl> <dbl> <dbl>        <dbl>
+1 model_additive_ml     7 -376. -345.   195.    -390.  NA      NA    NA       
+2 model_full_ml         8 -388. -353.   202.    -404.  14.0     1     0.000186
+
+=================================================================
+INTRA-SUBJECT VARIABILITY
+=================================================================
+Linear mixed model fit by REML. t-tests use Satterthwaite's method ['lmerModLmerTest']
+Formula: formula
+   Data: data
+Control: lme4::lmerControl(optimizer = "bobyqa", optCtrl = list(maxfun = 200000))
+
+REML criterion at convergence: -946
+
+Scaled residuals: 
+     Min       1Q   Median       3Q      Max 
+-3.63341 -0.36127 -0.07217  0.25729  7.76387 
+
+Random effects:
+ Groups   Name        Variance  Std.Dev.
+ id       (Intercept) 0.0154272 0.124206
+ Residual             0.0086696 0.093111
+Number of obs: 646, groups:  id, 108
+
+Fixed effects:
+                   Estimate Std. Error         df t value  Pr(>|t|)    
+(Intercept)        0.158355   0.015890 175.164423  9.9656 < 2.2e-16 ***
+log_d             -0.048125   0.015793 536.619709 -3.0472  0.002424 ** 
+condition1        -0.005608   0.015890 175.164423 -0.3529  0.724572    
+log_d:condition1  -0.019484   0.015793 536.619709 -1.2337  0.217861    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Correlation of Fixed Effects:
+            (Intr) log_d  cndtn1
+log_d       -0.478              
+condition1   0.451 -0.223       
+lg_d:cndtn1 -0.223  0.462 -0.478
+# A tibble: 3 × 8
+  effect          `Sum Sq` `Mean Sq` NumDF DenDF `F value` `Pr(>F)` partial_eta2_approx
+  <chr>              <dbl>     <dbl> <int> <dbl>     <dbl>    <dbl>               <dbl>
+1 log_d            0.0805    0.0805      1  537.     9.29   0.00242            0.0170  
+2 condition        0.00108   0.00108     1  175.     0.125  0.725              0.000711
+3 log_d:condition  0.0132    0.0132      1  537.     1.52   0.218              0.00283 
+# A tibble: 1 × 2
+  R2_marginal R2_conditional
+        <dbl>          <dbl>
+1      0.0126          0.645
+# A tibble: 6 × 11
+  contrast                                     log_d estimate     SE    df lower.CL upper.CL t.ratio p.value distance
+  <fct>                                        <dbl>    <dbl>  <dbl> <dbl>    <dbl>    <dbl>   <dbl>   <dbl>    <dbl>
+1 Controlled environment - Unknown environment 0      -0.0112 0.0318  175.  -0.0739   0.0515  -0.353   0.725        1
+2 Controlled environment - Unknown environment 0.301  -0.0229 0.0285  115.  -0.0794   0.0335  -0.805   0.422        2
+3 Controlled environment - Unknown environment 0.477  -0.0298 0.0279  106.  -0.0852   0.0255  -1.07    0.288        3
+4 Controlled environment - Unknown environment 0.602  -0.0347 0.0282  110.  -0.0905   0.0212  -1.23    0.221        4
+5 Controlled environment - Unknown environment 0.699  -0.0385 0.0288  119.  -0.0954   0.0185  -1.34    0.184        5
+6 Controlled environment - Unknown environment 0.778  -0.0415 0.0295  131.  -0.0998   0.0167  -1.41    0.161        6
+  p_holm
+   <dbl>
+1  0.965
+2  0.965
+3  0.965
+4  0.965
+5  0.965
+6  0.965
+
+	Welch Two Sample t-test
+
+data:  mean_intra_sd by condition
+t = -1.55397, df = 105.662, p-value = 0.12318
+alternative hypothesis: true difference in means between group Controlled environment and group Unknown environment is not equal to 0
+95 percent confidence interval:
+ -0.0687626652  0.0083352532
+sample estimates:
+mean in group Controlled environment    mean in group Unknown environment 
+                          0.12010973                           0.15032343 
+
+
+=================================================================
+INTER-SUBJECT VARIABILITY
+=================================================================
+# A tibble: 12 × 5
+   condition              target_distance     n inter_sd inter_variance
+   <fct>                            <dbl> <int>    <dbl>          <dbl>
+ 1 Controlled environment               1    29    0.225         0.0504
+ 2 Controlled environment               2    30    0.248         0.0614
+ 3 Controlled environment               3    30    0.265         0.0700
+ 4 Controlled environment               4    30    0.273         0.0744
+ 5 Controlled environment               5    30    0.278         0.0770
+ 6 Controlled environment               6    30    0.252         0.0637
+ 7 Unknown environment                  1    78    0.409         0.167 
+ 8 Unknown environment                  2    78    0.409         0.167 
+ 9 Unknown environment                  3    78    0.335         0.112 
+10 Unknown environment                  4    78    0.381         0.145 
+11 Unknown environment                  5    78    0.344         0.118 
+12 Unknown environment                  6    78    0.317         0.100 
+# A tibble: 12 × 10
+   condition              target_distance n_intra n_inter intra inter intra_lower intra_upper inter_lower inter_upper
+   <fct>                            <dbl>   <int>   <int> <dbl> <dbl>       <dbl>       <dbl>       <dbl>       <dbl>
+ 1 Controlled environment               1      28      29 0.154 0.225      0.111        0.201       0.145       0.296
+ 2 Controlled environment               2      30      30 0.126 0.248      0.102        0.153       0.144       0.340
+ 3 Controlled environment               3      30      30 0.136 0.265      0.0996       0.186       0.177       0.343
+ 4 Controlled environment               4      30      30 0.102 0.273      0.0884       0.116       0.175       0.359
+ 5 Controlled environment               5      30      30 0.102 0.278      0.0872       0.118       0.173       0.371
+ 6 Controlled environment               6      30      30 0.104 0.252      0.0811       0.133       0.174       0.318
+ 7 Unknown environment                  1      78      78 0.164 0.409      0.127        0.206       0.341       0.473
+ 8 Unknown environment                  2      78      78 0.154 0.409      0.119        0.195       0.301       0.523
+ 9 Unknown environment                  3      78      78 0.153 0.335      0.120        0.192       0.267       0.400
+10 Unknown environment                  4      78      78 0.137 0.381      0.103        0.177       0.283       0.486
+11 Unknown environment                  5      78      78 0.159 0.344      0.122        0.202       0.266       0.421
+12 Unknown environment                  6      78      78 0.134 0.317      0.0994       0.175       0.262       0.365
+# A tibble: 6 × 7
+  target_distance intra_difference_lower intra_difference_upper inter_difference_lower inter_difference_upper
+            <dbl>                  <dbl>                  <dbl>                  <dbl>                  <dbl>
+1               1               -0.0488                  0.0691                 0.0841                  0.288
+2               2               -0.0171                  0.0744                 0.0177                  0.318
+3               3               -0.0435                  0.0714                -0.0330                  0.181
+4               4               -0.00184                 0.0778                -0.0261                  0.256
+5               5                0.0161                  0.103                 -0.0565                  0.196
+6               6               -0.0160                  0.0776                -0.0203                  0.157
+  intra_difference inter_difference
+             <dbl>            <dbl>
+1           0.0103           0.185 
+2           0.0277           0.161 
+3           0.0176           0.0705
+4           0.0355           0.108 
+5           0.0572           0.0662
+6           0.0298           0.0643
+# A tibble: 2 × 4
+  measure       difference     lower  upper
+  <chr>              <dbl>     <dbl>  <dbl>
+1 Intra-subject     0.0297 -0.00713  0.0685
+2 Inter-subject     0.109   0.000889 0.220 
+
+=================================================================
+EXPLORATORY PERMUTATION TESTS
+=================================================================
+# A tibble: 6 × 6
+  target_distance `Controlled environment` `Unknown environment` difference p_value p_holm
+            <dbl>                    <dbl>                 <dbl>      <dbl>   <dbl>  <dbl>
+1               1                    0.225                 0.409     0.185  0.00360 0.0216
+2               2                    0.248                 0.409     0.161  0.133   0.665 
+3               3                    0.265                 0.335     0.0705 0.281   0.842 
+4               4                    0.273                 0.381     0.108  0.320   0.842 
+5               5                    0.278                 0.344     0.0662 0.416   0.842 
+6               6                    0.252                 0.317     0.0643 0.190   0.759 
+# A tibble: 1 × 3
+  difference p_permutation interpretation
+       <dbl>         <dbl> <chr>         
+1      0.109        0.0960 Exploratory   
+
+=================================================================
+PERCEPTUAL BIAS
+=================================================================
+Linear mixed model fit by REML. t-tests use Satterthwaite's method ['lmerModLmerTest']
+Formula: formula
+   Data: data
+Control: lme4::lmerControl(optimizer = "bobyqa", optCtrl = list(maxfun = 200000))
+
+REML criterion at convergence: -384
+
+Scaled residuals: 
+     Min       1Q   Median       3Q      Max 
+-5.64640 -0.38957 -0.01404  0.32181  5.77352 
+
+Random effects:
+ Groups   Name        Variance Std.Dev. Corr  
+ id       (Intercept) 0.126890 0.35622        
+          log_d       0.057612 0.24003  -0.493
+ Residual             0.014392 0.11997        
+Number of obs: 647, groups:  id, 108
+
+Fixed effects:
+                   Estimate Std. Error         df  t value  Pr(>|t|)    
+(Intercept)        0.294562   0.039836 106.220097   7.3943 3.443e-11 ***
+log_d             -0.342273   0.032813 106.191113 -10.4311 < 2.2e-16 ***
+condition1        -0.121689   0.039836 106.220097  -3.0547 0.0028482 ** 
+log_d:condition1   0.125800   0.032813 106.191113   3.8339 0.0002142 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Correlation of Fixed Effects:
+            (Intr) log_d  cndtn1
+log_d       -0.523              
+condition1   0.446 -0.236       
+lg_d:cndtn1 -0.236  0.450 -0.523
+# A tibble: 3 × 8
+  effect          `Sum Sq` `Mean Sq` NumDF DenDF `F value` `Pr(>F)` partial_eta2_approx
+  <chr>              <dbl>     <dbl> <int> <dbl>     <dbl>    <dbl>               <dbl>
+1 log_d              1.57      1.57      1  106.    109.   5.84e-18              0.506 
+2 condition          0.134     0.134     1  106.      9.33 2.85e- 3              0.0808
+3 log_d:condition    0.212     0.212     1  106.     14.7  2.14e- 4              0.122 
+# A tibble: 2 × 7
+  condition              log_bias log_lower log_upper bias_percent lower upper
+  <fct>                     <dbl>     <dbl>     <dbl>        <dbl> <dbl> <dbl>
+1 Controlled environment   0.0698   -0.0459     0.186         17.4 -10.0  53.3
+2 Unknown environment      0.193     0.122      0.265         56.1  32.3  84.1
+# A tibble: 1 × 8
+  contrast                                     estimate     SE    df lower.CL upper.CL t.ratio p.value
+  <chr>                                           <dbl>  <dbl> <dbl>    <dbl>    <dbl>   <dbl>   <dbl>
+1 Controlled environment - Unknown environment   -0.124 0.0687  106.   -0.260   0.0126   -1.80  0.0749
+# A tibble: 2 × 6
+  condition              emmean     SE    df t.ratio    p.value
+  <fct>                   <dbl>  <dbl> <dbl>   <dbl>      <dbl>
+1 Controlled environment 0.0698 0.0584  106.    1.20 0.235     
+2 Unknown environment    0.193  0.0362  106.    5.34 0.00000106
+# A tibble: 12 × 11
+   condition              log_d  emmean     SE    df lower.CL upper.CL distance bias_percent  lower upper
+   <fct>                  <dbl>   <dbl>  <dbl> <dbl>    <dbl>    <dbl>    <dbl>        <dbl>  <dbl> <dbl>
+ 1 Controlled environment 0     0.173   0.0677  106.   0.0386    0.307        1        48.9    9.29 103. 
+ 2 Unknown environment    0     0.416   0.0419  106.   0.333     0.499        1       161.   115.   216. 
+ 3 Controlled environment 0.301 0.108   0.0606  106.  -0.0125    0.228        2        28.1   -2.84  69.0
+ 4 Unknown environment    0.301 0.275   0.0376  106.   0.201     0.350        2        88.5   58.8  124. 
+ 5 Controlled environment 0.477 0.0696  0.0584  106.  -0.0461    0.185        3        17.4  -10.1   53.2
+ 6 Unknown environment    0.477 0.193   0.0362  106.   0.121     0.265        3        55.9   32.2   83.9
+ 7 Controlled environment 0.602 0.0425  0.0577  106.  -0.0719    0.157        4        10.3  -15.3   43.5
+ 8 Unknown environment    0.602 0.134   0.0358  106.   0.0635    0.205        4        36.3   15.7   60.5
+ 9 Controlled environment 0.699 0.0216  0.0578  106.  -0.0930    0.136        5         5.09 -19.3   36.8
+10 Unknown environment    0.699 0.0891  0.0358  106.   0.0180    0.160        5        22.8    4.24  44.6
+11 Controlled environment 0.778 0.00442 0.0582  106.  -0.111     0.120        6         1.02 -22.6   31.8
+12 Unknown environment    0.778 0.0520  0.0361  106.  -0.0196    0.124        6        12.7   -4.41  32.9
+# A tibble: 6 × 11
+  contrast                                     log_d estimate     SE    df lower.CL upper.CL t.ratio p.value distance
+  <fct>                                        <dbl>    <dbl>  <dbl> <dbl>    <dbl>    <dbl>   <dbl>   <dbl>    <dbl>
+1 Controlled environment - Unknown environment 0      -0.243  0.0797  106.   -0.401  -0.0854  -3.05  0.00285        1
+2 Controlled environment - Unknown environment 0.301  -0.168  0.0713  106.   -0.309  -0.0262  -2.35  0.0206         2
+3 Controlled environment - Unknown environment 0.477  -0.123  0.0687  106.   -0.259   0.0128  -1.80  0.0754         3
+4 Controlled environment - Unknown environment 0.602  -0.0919 0.0679  106.   -0.227   0.0428  -1.35  0.179          4
+5 Controlled environment - Unknown environment 0.699  -0.0675 0.0680  106.   -0.202   0.0673  -0.993 0.323          5
+6 Controlled environment - Unknown environment 0.778  -0.0476 0.0685  106.   -0.183   0.0883  -0.695 0.489          6
+  p_holm
+   <dbl>
+1 0.0171
+2 0.103 
+3 0.301 
+4 0.537 
+5 0.646 
+6 0.646 
+# A tibble: 2 × 3
+  condition              lower upper
+  <chr>                  <dbl> <dbl>
+1 Controlled environment -3.02  43.5
+2 Unknown environment    31.2   87.1
+
+=================================================================
+ABSOLUTE LOGARITHMIC ERROR
+=================================================================
+
+	Welch Two Sample t-test
+
+data:  mean_absolute_log_error by condition
+t = -2.85198, df = 78.3, p-value = 0.0055539
+alternative hypothesis: true difference in means between group Controlled environment and group Unknown environment is not equal to 0
+95 percent confidence interval:
+ -0.19237085 -0.03421239
+sample estimates:
+mean in group Controlled environment    mean in group Unknown environment 
+                          0.20787630                           0.32116792 
+
+
+=================================================================
+ZERO RESPONSE SENSITIVITY
+=================================================================
+# A tibble: 14 × 23
+   scenario          analysis_level       observations singular R2_marginal R2_conditional condition              alpha
+   <chr>             <chr>                       <int> <lgl>          <dbl>          <dbl> <fct>                  <dbl>
+ 1 A_exclude_zero    Participant-distance          647 FALSE          0.195          0.902 Controlled environment 0.784
+ 2 A_exclude_zero    Participant-distance          647 FALSE          0.195          0.902 Unknown environment    0.532
+ 3 B_zero_0001       Participant-distance          648 FALSE          0.204          0.863 Controlled environment 0.997
+ 4 B_zero_0001       Participant-distance          648 FALSE          0.204          0.863 Unknown environment    0.572
+ 5 C_zero_001        Participant-distance          648 FALSE          0.208          0.882 Controlled environment 0.925
+ 6 C_zero_001        Participant-distance          648 FALSE          0.208          0.882 Unknown environment    0.558
+ 7 D_zero_005        Participant-distance          648 FALSE          0.208          0.893 Controlled environment 0.875
+ 8 D_zero_005        Participant-distance          648 FALSE          0.208          0.893 Unknown environment    0.548
+ 9 E_zero_01         Participant-distance          648 FALSE          0.207          0.897 Controlled environment 0.853
+10 E_zero_01         Participant-distance          648 FALSE          0.207          0.897 Unknown environment    0.544
+11 F_arithmetic_mean Participant-distance          647 FALSE          0.160          0.889 Controlled environment 0.787
+12 F_arithmetic_mean Participant-distance          647 FALSE          0.160          0.889 Unknown environment    0.528
+13 G_trial_level     Individual trial             3223 FALSE          0.155          0.734 Controlled environment 0.780
+14 G_trial_level     Individual trial             3223 FALSE          0.155          0.734 Unknown environment    0.530
+   alpha_lower alpha_upper  beta0 beta0_lower beta0_upper     k k_lower k_upper   p_alpha p_beta0 reference_alpha
+         <dbl>       <dbl>  <dbl>       <dbl>       <dbl> <dbl>   <dbl>   <dbl>     <dbl>   <dbl>           <dbl>
+ 1       0.673       0.894 0.173       0.0386       0.307  1.49   1.09     2.03 0.000214  0.00285           0.784
+ 2       0.464       0.600 0.416       0.333        0.499  2.61   2.15     3.16 0.000214  0.00285           0.532
+ 3       0.793       1.20  0.0381     -0.146        0.222  1.09   0.714    1.67 0.000649  0.00172           0.784
+ 4       0.445       0.698 0.390       0.275        0.504  2.45   1.89     3.19 0.000649  0.00172           0.532
+ 5       0.767       1.08  0.0834     -0.0767       0.244  1.21   0.838    1.75 0.000154  0.00124           0.784
+ 6       0.460       0.655 0.399       0.300        0.498  2.51   1.99     3.15 0.000154  0.00124           0.532
+ 7       0.743       1.01  0.115      -0.0317       0.262  1.30   0.930    1.83 0.0000601 0.00120           0.784
+ 8       0.466       0.630 0.405       0.314        0.496  2.54   2.06     3.14 0.0000601 0.00120           0.532
+ 9       0.730       0.977 0.129      -0.0135       0.271  1.35   0.969    1.87 0.0000494 0.00128           0.784
+10       0.467       0.620 0.408       0.320        0.496  2.56   2.09     3.14 0.0000494 0.00128           0.532
+11       0.664       0.910 0.187       0.0348       0.339  1.54   1.08     2.18 0.000583  0.00305           0.784
+12       0.452       0.604 0.461       0.366        0.555  2.89   2.33     3.59 0.000583  0.00305           0.532
+13       0.669       0.891 0.175       0.0408       0.309  1.50   1.10     2.04 0.000238  0.00294           0.784
+14       0.462       0.598 0.417       0.334        0.500  2.61   2.16     3.16 0.000238  0.00294           0.532
+   reference_k delta_alpha  delta_k relative_k_change
+         <dbl>       <dbl>    <dbl>             <dbl>
+ 1        1.49     0        0                   0    
+ 2        2.61     0        0                   0    
+ 3        1.49     0.214   -0.397             -26.7  
+ 4        2.61     0.0396  -0.155              -5.94 
+ 5        1.49     0.142   -0.277             -18.6  
+ 6        2.61     0.0256  -0.102              -3.92 
+ 7        1.49     0.0915  -0.185             -12.5  
+ 8        2.61     0.0159  -0.0648             -2.49 
+ 9        1.49     0.0699  -0.144              -9.66 
+10        2.61     0.0117  -0.0485             -1.86 
+11        1.49     0.00327  0.0490              3.29 
+12        2.61    -0.00391  0.281              10.8  
+13        1.49    -0.00349  0.00722             0.485
+14        2.61    -0.00179  0.00632             0.243
+
+=================================================================
+UPPER THRESHOLD SENSITIVITY
+=================================================================
+# A tibble: 10 × 14
+   threshold retained_trials condition              alpha alpha_lower alpha_upper beta0 beta0_lower beta0_upper     k
+       <dbl>           <int> <fct>                  <dbl>       <dbl>       <dbl> <dbl>       <dbl>       <dbl> <dbl>
+ 1       100            3195 Controlled environment 0.782       0.668       0.895 0.172      0.0469       0.298  1.49
+ 2       100            3195 Unknown environment    0.523       0.453       0.594 0.401      0.323        0.478  2.51
+ 3      1000            3223 Controlled environment 0.784       0.673       0.894 0.173      0.0386       0.307  1.49
+ 4      1000            3223 Unknown environment    0.532       0.464       0.600 0.416      0.333        0.499  2.61
+ 5     10000            3223 Controlled environment 0.784       0.673       0.894 0.173      0.0386       0.307  1.49
+ 6     10000            3223 Unknown environment    0.532       0.464       0.600 0.416      0.333        0.499  2.61
+ 7    100000            3223 Controlled environment 0.784       0.673       0.894 0.173      0.0386       0.307  1.49
+ 8    100000            3223 Unknown environment    0.532       0.464       0.600 0.416      0.333        0.499  2.61
+ 9   1000000            3223 Controlled environment 0.784       0.673       0.894 0.173      0.0386       0.307  1.49
+10   1000000            3223 Unknown environment    0.532       0.464       0.600 0.416      0.333        0.499  2.61
+   k_lower k_upper  p_alpha p_beta0
+     <dbl>   <dbl>    <dbl>   <dbl>
+ 1    1.11    1.98 0.000215 0.00271
+ 2    2.10    3.01 0.000215 0.00271
+ 3    1.09    2.03 0.000214 0.00285
+ 4    2.15    3.16 0.000214 0.00285
+ 5    1.09    2.03 0.000214 0.00285
+ 6    2.15    3.16 0.000214 0.00285
+ 7    1.09    2.03 0.000214 0.00285
+ 8    2.15    3.16 0.000214 0.00285
+ 9    1.09    2.03 0.000214 0.00285
+10    2.15    3.16 0.000214 0.00285
+
+=================================================================
+ALTERNATIVE VARIANCE MODELS
+=================================================================
+# A tibble: 4 × 7
+  model          AIC   BIC logLik parameters delta_AIC delta_BIC
+  <chr>        <dbl> <dbl>  <dbl>      <dbl>     <dbl>     <dbl>
+1 M3_combined  -443. -398.   231.         10       0         0  
+2 M2_distance  -407. -366.   212.          9      36.3      31.9
+3 M1_condition -397. -357.   207.          9      46.1      41.6
+4 M0_constant  -368. -332.   192.          8      74.9      66.0
+# A tibble: 7 × 14
+  model        error                                           condition               alpha alpha_lower alpha_upper
+  <chr>        <chr>                                           <fct>                   <dbl>       <dbl>       <dbl>
+1 M0_constant  Perhaps a 'data' or 'params' argument is needed <NA>                   NA          NA          NA    
+2 M1_condition <NA>                                            Controlled environment  0.781       0.683       0.879
+3 M1_condition <NA>                                            Unknown environment     0.532       0.462       0.602
+4 M2_distance  <NA>                                            Controlled environment  0.701       0.597       0.805
+5 M2_distance  <NA>                                            Unknown environment     0.459       0.395       0.524
+6 M3_combined  <NA>                                            Controlled environment  0.689       0.605       0.774
+7 M3_combined  <NA>                                            Unknown environment     0.450       0.382       0.519
+   beta0 beta0_lower beta0_upper     k k_lower k_upper    p_alpha  p_beta0
+   <dbl>       <dbl>       <dbl> <dbl>   <dbl>   <dbl>      <dbl>    <dbl>
+1 NA         NA           NA     NA      NA      NA    NA         NA      
+2  0.174      0.0444       0.304  1.49    1.11    2.01  0.0000533  0.00234
+3  0.416      0.334        0.499  2.61    2.16    3.15  0.0000533  0.00234
+4  0.217      0.0793       0.355  1.65    1.20    2.26  0.000119   0.00433
+5  0.455      0.370        0.541  2.85    2.34    3.47  0.000119   0.00433
+6  0.224      0.0946       0.353  1.67    1.24    2.26  0.0000179  0.00307
+7  0.461      0.376        0.545  2.89    2.37    3.51  0.0000179  0.00307
+# A tibble: 10 × 10
+   comparison                 
+   <chr>                      
+ 1 M0_constant vs M1_condition
+ 2 M0_constant vs M1_condition
+ 3 M0_constant vs M2_distance 
+ 4 M0_constant vs M2_distance 
+ 5 M0_constant vs M3_combined 
+ 6 M0_constant vs M3_combined 
+ 7 M1_condition vs M3_combined
+ 8 M1_condition vs M3_combined
+ 9 M2_distance vs M3_combined 
+10 M2_distance vs M3_combined 
+   call                                                                                                                 
+   <chr>                                                                                                                
+ 1 "lme.formula(fixed = log_p ~ log_d * condition, data = cells,     random = ~1 + log_d | id, weights = variance_struc…
+ 2 "lme.formula(fixed = log_p ~ log_d * condition, data = cells,     random = ~1 + log_d | id, weights = variance_struc…
+ 3 "lme.formula(fixed = log_p ~ log_d * condition, data = cells,     random = ~1 + log_d | id, weights = variance_struc…
+ 4 "lme.formula(fixed = log_p ~ log_d * condition, data = cells,     random = ~1 + log_d | id, weights = variance_struc…
+ 5 "lme.formula(fixed = log_p ~ log_d * condition, data = cells,     random = ~1 + log_d | id, weights = variance_struc…
+ 6 "lme.formula(fixed = log_p ~ log_d * condition, data = cells,     random = ~1 + log_d | id, weights = variance_struc…
+ 7 "lme.formula(fixed = log_p ~ log_d * condition, data = cells,     random = ~1 + log_d | id, weights = variance_struc…
+ 8 "lme.formula(fixed = log_p ~ log_d * condition, data = cells,     random = ~1 + log_d | id, weights = variance_struc…
+ 9 "lme.formula(fixed = log_p ~ log_d * condition, data = cells,     random = ~1 + log_d | id, weights = variance_struc…
+10 "lme.formula(fixed = log_p ~ log_d * condition, data = cells,     random = ~1 + log_d | id, weights = variance_struc…
+   Model    df   AIC   BIC logLik Test     L.Ratio `p-value`
+   <int> <dbl> <dbl> <dbl>  <dbl> <fct>      <dbl>     <dbl>
+ 1     1     8 -368. -332.   192. ""          NA   NA       
+ 2     2     9 -397. -357.   207. "1 vs 2"    30.8  2.82e- 8
+ 3     1     8 -368. -332.   192. ""          NA   NA       
+ 4     2     9 -407. -366.   212. "1 vs 2"    40.6  1.90e-10
+ 5     1     8 -368. -332.   192. ""          NA   NA       
+ 6     2    10 -443. -398.   231. "1 vs 2"    78.9  7.30e-18
+ 7     1     9 -397. -357.   207. ""          NA   NA       
+ 8     2    10 -443. -398.   231. "1 vs 2"    48.1  4.07e-12
+ 9     1     9 -407. -366.   212. ""          NA   NA       
+10     2    10 -443. -398.   231. "1 vs 2"    38.3  5.92e-10
+list()
+
+=================================================================
+PARTICIPANT INFLUENCE
+=================================================================
+# A tibble: 2 × 7
+  condition              min_alpha max_alpha min_k max_k max_p_alpha max_p_beta0
+  <fct>                      <dbl>     <dbl> <dbl> <dbl>       <dbl>       <dbl>
+1 Controlled environment     0.759     0.799  1.40  1.54    0.000704     0.00560
+2 Unknown environment        0.522     0.546  2.50  2.69    0.000704     0.00560
+
+=================================================================
+BOOTSTRAP POWER-LAW PARAMETERS
+=================================================================
+# A tibble: 10 × 6
+   parameter           mean  median     SE   lower    upper
+   <chr>              <dbl>   <dbl>  <dbl>   <dbl>    <dbl>
+ 1 alpha_controlled  0.784   0.783  0.0462  0.695   0.877  
+ 2 alpha_unknown     0.532   0.532  0.0363  0.458   0.602  
+ 3 bias_controlled   0.0701  0.0702 0.0433 -0.0133  0.157  
+ 4 bias_unknown      0.193   0.193  0.0391  0.118   0.272  
+ 5 delta_alpha       0.252   0.250  0.0585  0.139   0.373  
+ 6 delta_beta0      -0.243  -0.243  0.0627 -0.368  -0.123  
+ 7 delta_bias       -0.123  -0.122  0.0581 -0.237  -0.00934
+ 8 k_controlled      1.50    1.49   0.145   1.24    1.81   
+ 9 k_ratio           0.577   0.572  0.0839  0.428   0.754  
+10 k_unknown         2.62    2.61   0.284   2.12    3.24   
+# A tibble: 1 × 4
+  requested successful failed singular_successful
+      <dbl>      <int>  <dbl>               <int>
+1      5000       5000      0                   8
+
+=================================================================
+RESIDUAL DIAGNOSTICS
+=================================================================
+# A tibble: 12 × 5
+   condition              target_distance     n residual_mean residual_sd
+   <fct>                            <dbl> <int>         <dbl>       <dbl>
+ 1 Controlled environment               1    29       -0.0603      0.0702
+ 2 Controlled environment               2    30        0.0592      0.0615
+ 3 Controlled environment               3    30        0.0518      0.0640
+ 4 Controlled environment               4    30        0.0294      0.0544
+ 5 Controlled environment               5    30       -0.0465      0.0399
+ 6 Controlled environment               6    30       -0.0356      0.0441
+ 7 Unknown environment                  1    78       -0.0505      0.109 
+ 8 Unknown environment                  2    78        0.0527      0.132 
+ 9 Unknown environment                  3    78        0.0396      0.0861
+10 Unknown environment                  4    78        0.0305      0.108 
+11 Unknown environment                  5    78       -0.0397      0.0863
+12 Unknown environment                  6    78       -0.0326      0.0980
+# A tibble: 3 × 8
+  Term              VIF VIF_CI_low VIF_CI_high SE_factor Tolerance Tolerance_CI_low Tolerance_CI_high
+  <chr>           <dbl>      <dbl>       <dbl>     <dbl>     <dbl>            <dbl>             <dbl>
+1 log_d            1.25       1.16        1.40      1.12     0.797            0.715             0.861
+2 condition        1.38       1.26        1.54      1.17     0.726            0.650             0.791
+3 log_d:condition  1.63       1.48        1.83      1.28     0.613            0.546             0.675
+
+=================================================================
+MODEL CONVERGENCE
+=================================================================
+$opt
+[1] 0
+
+$lme4
+list()
+
+$opt
+[1] 0
+
+$lme4
+list()
+
+$opt
+[1] 0
+
+$lme4
+list()
+
+
+=================================================================
+MODEL SINGULARITY
+=================================================================
+PAD: FALSE 
+Intra-subject: FALSE 
+Bias: FALSE 
+
+=================================================================
+SESSION INFORMATION
+=================================================================
+R version 4.3.1 (2023-06-16 ucrt)
+Platform: x86_64-w64-mingw32/x64 (64-bit)
+Running under: Windows 10 x64 (build 19045)
+
+Matrix products: default
+
+
+locale:
+[1] LC_COLLATE=Spanish_Argentina.utf8  LC_CTYPE=Spanish_Argentina.utf8    LC_MONETARY=Spanish_Argentina.utf8
+[4] LC_NUMERIC=C                       LC_TIME=Spanish_Argentina.utf8    
+
+time zone: America/Buenos_Aires
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+ [1] broom_1.0.5         patchwork_1.3.2     nlme_3.1-162        broom.mixed_0.2.9.4 performance_0.17.1 
+ [6] emmeans_1.8.7       lmerTest_3.1-3      lme4_1.1-33         Matrix_1.5-4.1      lubridate_1.9.2    
+[11] forcats_1.0.0       stringr_1.5.0       dplyr_1.1.2         purrr_1.0.1         readr_2.1.5        
+[16] tidyr_1.3.0         tibble_3.2.1        ggplot2_4.0.3       tidyverse_2.0.0    
+
+loaded via a namespace (and not attached):
+ [1] gtable_0.3.6        insight_1.5.2       lattice_0.21-8      tzdb_0.4.0          numDeriv_2016.8-1.1
+ [6] Rdpack_2.6.6        vctrs_0.6.3         tools_4.3.1         generics_0.1.3      pbkrtest_0.5.2     
+[11] datawizard_1.3.1    parallel_4.3.1      sandwich_3.1-1      fansi_1.0.4         pkgconfig_2.0.3    
+[16] RColorBrewer_1.1-3  S7_0.2.0            lifecycle_1.0.3     compiler_4.3.1      farver_2.1.1       
+[21] textshaping_0.3.6   codetools_0.2-19    furrr_0.3.1         pillar_1.9.0        nloptr_2.0.3       
+[26] crayon_1.5.2        MASS_7.3-60         reformulas_0.4.4    boot_1.3-28.1       multcomp_1.4-28    
+[31] parallelly_1.36.0   digest_0.6.32       tidyselect_1.2.0    future_1.33.0       mvtnorm_1.2-2      
+[36] stringi_1.7.12      listenv_0.9.0       labeling_0.4.2      splines_4.3.1       grid_4.3.1         
+[41] cli_3.6.1           magrittr_2.0.3      survival_3.5-5      utf8_1.2.3          TH.data_1.1-3      
+[46] withr_2.5.0         backports_1.4.1     scales_1.4.0        bit64_4.0.5         estimability_1.4.1 
+[51] timechange_0.2.0    globals_0.16.2      bit_4.0.5           ragg_1.2.5          zoo_1.8-12         
+[56] hms_1.1.3           coda_0.19-4         rbibutils_2.4.1     mgcv_1.8-42         rlang_1.1.1        
+[61] Rcpp_1.0.10         xtable_1.8-4        glue_1.6.2          rstudioapi_0.14     vroom_1.6.3        
+[66] minqa_1.2.5         R6_2.5.1            systemfonts_1.0.4  

@@ -1,0 +1,3 @@
+condition,participants_original,participants_retained,trials_original,trials_excluded,trials_retained,percentage_excluded,percentage_retained
+Controlled environment,30,30,900,10,890,1.1111111111111112,98.88888888888889
+Unknown environment,78,78,2340,7,2333,0.29914529914529914,99.7008547008547

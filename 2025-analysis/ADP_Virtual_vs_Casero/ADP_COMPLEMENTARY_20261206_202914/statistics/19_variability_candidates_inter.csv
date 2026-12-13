@@ -1,0 +1,7 @@
+"model","valid","AIC","BIC","logLik","warnings","error"
+"gaussian_RI",TRUE,-260.574459822478,-233.740382055472,136.287229911239,"",""
+"gaussian_RS",FALSE,NA,NA,NA,"Model convergence problem; singular convergence (7). See vignette('troubleshooting'), help('diagnose')",""
+"gaussian_DIAG",TRUE,-258.574459790533,-227.268035729027,136.287229895267,"",""
+"tweedie_RI",TRUE,-2537.91854708818,-2506.61212302667,1275.95927354409,"",""
+"tweedie_RS",TRUE,-2635.20935298702,-2594.95823633651,1326.60467649351,"",""
+"tweedie_DIAG",TRUE,-2636.944281631,-2601.165511275,1326.4721408155,"",""

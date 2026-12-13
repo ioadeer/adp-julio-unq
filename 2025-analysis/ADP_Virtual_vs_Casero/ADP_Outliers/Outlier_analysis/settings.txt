@@ -1,0 +1,5 @@
+Upper limit: 1e+06
+MAD threshold: 3
+Minimum n: 3
+Zero MAD fallback ratio: 2
+Legacy = original two-stage MAD without gross limit. E fallback applies only at trial level. All comparisons exploratory.

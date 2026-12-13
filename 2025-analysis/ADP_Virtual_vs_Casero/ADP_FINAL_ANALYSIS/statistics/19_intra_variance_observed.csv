@@ -1,0 +1,13 @@
+condition,target_distance,variance,n
+Controlled environment,1,0.038159823541274854,28
+Controlled environment,2,0.021043907865214685,30
+Controlled environment,3,0.03416073012462343,30
+Controlled environment,4,0.011883111617024917,30
+Controlled environment,5,0.012248766536650873,30
+Controlled environment,6,0.016149447773092494,30
+Unknown environment,1,0.05853601116768805,78
+Unknown environment,2,0.052563061721229896,78
+Unknown environment,3,0.05160351919938283,78
+Unknown environment,4,0.04674447887932492,78
+Unknown environment,5,0.05942288570769333,78
+Unknown environment,6,0.04746318082440687,78

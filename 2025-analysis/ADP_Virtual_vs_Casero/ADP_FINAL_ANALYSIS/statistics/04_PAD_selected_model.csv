@@ -1,0 +1,2 @@
+model_name,random_structure,dispersion_structure,converged,AIC,BIC,logLik,n_parameters,delta_AIC
+separate_interaction,separate,interaction,TRUE,-452.92447765616987,-390.31162953315726,240.46223882808493,14,0

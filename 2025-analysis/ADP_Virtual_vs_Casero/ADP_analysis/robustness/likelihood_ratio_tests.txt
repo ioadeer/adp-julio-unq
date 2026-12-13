@@ -1,0 +1,25 @@
+
+ M0_constant  vs  M1_condition 
+                  Model df        AIC        BIC    logLik   Test   L.Ratio p-value
+models[[pair[1]]]     1  8 -368.02140 -332.29224 192.01070                         
+models[[pair[2]]]     2  9 -396.85047 -356.65517 207.42524 1 vs 2 30.829075  <.0001
+
+ M0_constant  vs  M2_distance 
+                  Model df        AIC        BIC    logLik   Test   L.Ratio p-value
+models[[pair[1]]]     1  8 -368.02140 -332.29224 192.01070                         
+models[[pair[2]]]     2  9 -406.59135 -366.39605 212.29568 1 vs 2 40.569957  <.0001
+
+ M0_constant  vs  M3_combined 
+                  Model df        AIC        BIC    logLik   Test   L.Ratio p-value
+models[[pair[1]]]     1  8 -368.02140 -332.29224 192.01070                         
+models[[pair[2]]]     2 10 -442.93902 -398.27757 231.46951 1 vs 2 78.917622  <.0001
+
+ M1_condition  vs  M3_combined 
+                  Model df        AIC        BIC    logLik   Test   L.Ratio p-value
+models[[pair[1]]]     1  9 -396.85047 -356.65517 207.42524                         
+models[[pair[2]]]     2 10 -442.93902 -398.27757 231.46951 1 vs 2 48.088548  <.0001
+
+ M2_distance  vs  M3_combined 
+                  Model df        AIC        BIC    logLik   Test   L.Ratio p-value
+models[[pair[1]]]     1  9 -406.59135 -366.39605 212.29568                         
+models[[pair[2]]]     2 10 -442.93902 -398.27757 231.46951 1 vs 2 38.347665  <.0001
