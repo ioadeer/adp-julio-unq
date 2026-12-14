@@ -1,0 +1,2 @@
+"model","valid","AIC","BIC","logLik","warnings","error"
+"tweedie_DIAG",TRUE,-2689.32240184116,-2653.54363148515,1352.66120092058,"",""

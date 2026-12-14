@@ -1,0 +1,4 @@
+COMPUTATIONAL ANALYSIS COMPLETE
+Provisional AIC winner: common_interaction
+Manual diagnostic review and model decision required.
+Inter-subject GLMM is a working model; use recentered cluster bootstrap for confirmation.

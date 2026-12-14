@@ -9,7 +9,7 @@ subject,trial,target_distance,perc_distance,condition,row_id,id,status
 21,18,1,0,Controlled environment,618,Controlled environment_21,Non-positive response
 21,21,1,0,Controlled environment,621,Controlled environment_21,Non-positive response
 21,25,1,0,Controlled environment,625,Controlled environment_21,Non-positive response
-40,28,3,44444444444444396e26,Unknown environment,1198,Unknown environment_40,Extreme numerical response
+40,28,3,444444444444444e28,Unknown environment,1198,Unknown environment_40,Extreme numerical response
 101,4,4,0,Unknown environment,3004,Unknown environment_101,Non-positive response
 101,5,1,0,Unknown environment,3005,Unknown environment_101,Non-positive response
 101,24,1,0,Unknown environment,3024,Unknown environment_101,Non-positive response

@@ -1,0 +1,13 @@
+"condition","target_distance","I(perc_distance == 0)"
+"Controlled environment",1,0.06
+"Unknown environment",1,0.0128205128205128
+"Controlled environment",2,0.00666666666666667
+"Unknown environment",2,0
+"Controlled environment",3,0
+"Unknown environment",3,0
+"Controlled environment",4,0
+"Unknown environment",4,0.00256410256410256
+"Controlled environment",5,0
+"Unknown environment",5,0
+"Controlled environment",6,0
+"Unknown environment",6,0

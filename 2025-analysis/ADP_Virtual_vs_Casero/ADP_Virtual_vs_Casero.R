@@ -1410,7 +1410,7 @@ population_parameters <- exponents %>%
     
   )
 
-print(as_tibble(population_parameters), width = Inf)
+print(as_tibble(population_parameters), width = 200)
 
 save_table(
   
@@ -4706,7 +4706,7 @@ capture.output({
     
     population_parameters,
     
-    width = Inf
+    width = 200
     
   )
   
@@ -4756,7 +4756,7 @@ capture.output({
     
     sensitivity_results,
     
-    width = Inf
+    width = 200
     
   )
   
@@ -5102,7 +5102,7 @@ model_comparison <- purrr::imap_dfr(
 
 print(
   as_tibble(model_comparison),
-  width = Inf
+  width = 200
 )
 
 save_table(
@@ -5296,7 +5296,7 @@ robust_parameters <- purrr::imap_dfr(
 print(
   as_tibble(robust_parameters),
   n = Inf,
-  width = Inf
+  width = 200
 )
 
 save_table(
@@ -5539,7 +5539,7 @@ capture.output({
   
   print(
     as_tibble(residual_summary_condition),
-    width = Inf
+    width = 200
   )
   
   section("RESIDUAL VARIANCE BY DISTANCE")
@@ -5547,14 +5547,14 @@ capture.output({
   print(
     as_tibble(residual_summary_distance),
     n = Inf,
-    width = Inf
+    width = 200
   )
   
   section("MODEL COMPARISON")
   
   print(
     as_tibble(model_comparison),
-    width = Inf
+    width = 200
   )
   
   section("MODEL FIT ERRORS")
@@ -5571,7 +5571,7 @@ capture.output({
   print(
     as_tibble(robust_parameters),
     n = Inf,
-    width = Inf
+    width = 200
   )
   
   section("NORMALITY OF NORMALIZED RESIDUALS")
@@ -5609,13 +5609,13 @@ section("ROBUSTNESS ANALYSIS COMPLETE")
 
 print(
   as_tibble(model_comparison),
-  width = Inf
+  width = 200
 )
 
 print(
   as_tibble(robust_parameters),
   n = Inf,
-  width = Inf
+  width = 200
 )
 
 cat(
