@@ -1,0 +1,7 @@
+FINAL FIGURE COMPLETED
+Date: 2026-12-17 13:55:24.234292
+Input: C:/Users/elomb/Documents/GitHub/adp-julio-unq/2025-analysis/ADP_Virtual_vs_Casero/ADP_COMPLEMENTARY_20261215_201036/Figure_data_complementary.rds
+PAD model: common_distance
+Variability: Tweedie and bootstrap
+No model fitting
+No bootstrap recalculation
