@@ -1,0 +1,8 @@
+FINAL FIGURE COMPLETED
+Date: 2026-12-15 15:24:21.101884
+Input: C:/Users/Pc/Documents/GitHub/adp-julio-unq/2025-analysis/ADP_Virtual_vs_Casero/ADP_COMPLEMENTARY_20261213_213737/Figure_data_complementary.rds
+PAD model: common_interaction
+Variability: Tweedie and bootstrap
+Bias by distance: observed bootstrap CIs; categorical mixed-model contrasts
+No model fitting
+No bootstrap recalculation

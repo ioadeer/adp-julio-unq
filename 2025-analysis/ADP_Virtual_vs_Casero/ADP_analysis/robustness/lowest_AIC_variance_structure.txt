@@ -1,49 +1,44 @@
 Linear mixed-effects model fit by REML
   Data: cells 
-         AIC       BIC    logLik
-  -577.85065 -533.1892 298.92533
+         AIC        BIC    logLik
+  -771.64832 -733.10792 394.82416
 
 Random effects:
  Formula: ~1 + log_d | id
  Structure: General positive-definite, Log-Cholesky parametrization
             StdDev     Corr  
-(Intercept) 0.30969343 (Intr)
-log_d       0.17231439 -0.343
-Residual    0.15088509       
+(Intercept) 0.27740870 (Intr)
+log_d       0.16648398 -0.401
+Residual    0.18011505       
 
-Combination of variance functions: 
- Structure: Different standard deviations per stratum
- Formula: ~1 | condition 
- Parameter estimates:
-Controlled environment    Unknown environment 
-             1.0000000              1.4229766 
+Variance function:
  Structure: Power of variance covariate
  Formula: ~target_distance 
  Parameter estimates:
       power 
--0.59091166 
+-0.82795709 
 Fixed effects:  log_p ~ log_d * condition 
                        Value   Std.Error  DF    t-value p-value
-(Intercept)       0.34572232 0.035450878 537  9.7521511  0.0000
-log_d             0.55378838 0.026551660 537 20.8570153  0.0000
-condition1       -0.10810554 0.035450878 106 -3.0494459  0.0029
-log_d:condition1  0.11324745 0.026551660 537  4.2651739  0.0000
+(Intercept)       0.33683199 0.033095016 447 10.1777254  0.0000
+log_d             0.53540325 0.025409558 447 21.0709389  0.0000
+condition1       -0.07105027 0.033095016  88 -2.1468570  0.0346
+log_d:condition1  0.08712102 0.025409558 447  3.4286714  0.0007
  Correlation: 
                  (Intr) log_d  cndtn1
-log_d            -0.462              
-condition1        0.407 -0.132       
-log_d:condition1 -0.132  0.284 -0.462
+log_d            -0.506              
+condition1        0.334 -0.170       
+log_d:condition1 -0.170  0.336 -0.506
 
 Standardized Within-Group Residuals:
-         Min           Q1          Med           Q3          Max 
--6.009623975 -0.461568050  0.014249597  0.415931396  5.120545796 
+          Min            Q1           Med            Q3           Max 
+-3.7893842609 -0.5202380514 -0.0062560078  0.5031240208  3.5386734549 
 
-Number of Observations: 647
-Number of Groups: 108 
+Number of Observations: 539
+Number of Groups: 90 
 id = pdLogChol(1 + log_d) 
             Variance    StdDev     Corr  
-(Intercept) 0.095910018 0.30969343 (Intr)
-log_d       0.029692248 0.17231439 -0.343
-Residual    0.022766310 0.15088509       
-A.Unknown environment               B.power 
-           1.42297660           -0.59091166 
+(Intercept) 0.076955586 0.27740870 (Intr)
+log_d       0.027716916 0.16648398 -0.401
+Residual    0.032441431 0.18011505       
+      power 
+-0.82795709 

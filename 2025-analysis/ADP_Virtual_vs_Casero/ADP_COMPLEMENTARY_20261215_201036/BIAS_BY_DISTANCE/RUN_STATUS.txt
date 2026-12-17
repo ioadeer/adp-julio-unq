@@ -1,0 +1,4 @@
+COMPLETE
+C:\Users\Pc\Documents\GitHub\adp-julio-unq\2025-analysis\ADP_Virtual_vs_Casero\data-internet-sala.csv
+C:\Users\Pc\Documents\GitHub\adp-julio-unq\2025-analysis\ADP_Virtual_vs_Casero\ADP_COMPLEMENTARY_20261215_201036
+Dispersion: distance

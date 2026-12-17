@@ -1,0 +1,4 @@
+"test","chisq","df","p"
+"quadratic_vs_power",92.1463715666746,2,9.78745212182763e-21
+"categorical_vs_power",162.313461054822,8,5.24870913514446e-31
+"interaction_vs_additive",11.2469255458109,1,0.000797550111904561

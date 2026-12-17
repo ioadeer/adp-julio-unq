@@ -1,0 +1,62 @@
+Linear mixed model fit by REML. t-tests use Satterthwaite's method ['lmerModLmerTest']
+Formula: log_p ~ log_d * condition + (1 + log_d | id)
+   Data: d
+Control: lmerControl(optimizer = "bobyqa", optCtrl = list(maxfun = 200000))
+
+REML criterion at convergence: -2186.4
+
+Scaled residuals: 
+     Min       1Q   Median       3Q      Max 
+-6.39333 -0.46156  0.03013  0.50326 10.97465 
+
+Random effects:
+ Groups   Name        Variance Std.Dev. Corr  
+ id       (Intercept) 0.086248 0.29368        
+          log_d       0.063874 0.25273  -0.501
+ Residual             0.020724 0.14396        
+Number of obs: 2687, groups:  id, 90
+
+Fixed effects:
+                  Estimate Std. Error        df t value  Pr(>|t|)    
+(Intercept)       0.256786   0.033438 88.177125  7.6795  2.06e-11 ***
+log_d             0.674470   0.030515 87.960154 22.1031 < 2.2e-16 ***
+condition1       -0.080209   0.033438 88.177125 -2.3988  0.018558 *  
+log_d:condition1  0.103024   0.030515 87.960154  3.3762  0.001096 ** 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Correlation of Fixed Effects:
+            (Intr) log_d  cndtn1
+log_d       -0.519              
+condition1   0.335 -0.176       
+lg_d:cndtn1 -0.176  0.338 -0.519
+Type III Analysis of Variance Table with Satterthwaite's method
+                  Sum Sq  Mean Sq NumDF   DenDF   F value     Pr(>F)    
+log_d           10.12475 10.12475     1 87.9602 488.54560 < 2.22e-16 ***
+condition        0.11925  0.11925     1 88.1771   5.75402  0.0185578 *  
+log_d:condition  0.23623  0.23623     1 87.9602  11.39879  0.0010958 ** 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+ condition                   alpha    alpha_SE  alpha_df alpha_lower alpha_upper
+ Controlled environment 0.77749369 0.049923724 88.490740  0.67828845  0.87669893
+ Unknown environment    0.57144532 0.035103002 86.901268  0.50167318  0.64121745
+
+Degrees-of-freedom method: satterthwaite 
+Confidence level used: 0.95 
+               condition      beta0         k   k_lower   k_upper
+1 Controlled environment 0.17657663 1.5016774 1.1695062 1.9281940
+2    Unknown environment 0.33699537 2.1726780 1.8211941 2.5919971
+ contrast                                       estimate          SE    df    lower.CL   upper.CL t.ratio
+ Controlled environment - Unknown environment 0.20604837 0.061029493 87.96 0.084764313 0.32733243   3.376
+ p.value
+  0.0011
+
+Degrees-of-freedom method: satterthwaite 
+Confidence level used: 0.95 
+ contrast                                        estimate          SE    df    lower.CL     upper.CL t.ratio
+ Controlled environment - Unknown environment -0.16041874 0.066875885 88.18 -0.29331679 -0.027520692  -2.399
+ p.value
+  0.0186
+
+Degrees-of-freedom method: satterthwaite 
+Confidence level used: 0.95 

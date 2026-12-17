@@ -9,14 +9,22 @@ if(length(missing)) install.packages(missing)
 library(glmmTMB); library(emmeans)
 input <- file.path(PROJECT_DIR,'data-internet-sala.csv')
 raw <- read.csv(input)
-stopifnot(nrow(raw)==3240,all(raw$condition %in% C),all(raw$target_distance %in% 1:6),!any(raw$subject==87 & raw$condition==C[2] & raw$perc_distance %in% c(750,820,830,840),na.rm=TRUE))
+stopifnot(
+  nrow(raw) == 2700,
+  all(raw$condition %in% C),
+  all(raw$target_distance %in% 1:6)
+)
 raw$id <- interaction(factor(raw$condition,levels=C),raw$subject,drop=TRUE)
 d <- subset(raw,is.finite(perc_distance)&perc_distance>0&perc_distance<=1e6)
 d$log_p <- log10(d$perc_distance)
 cells <- aggregate(log_p~id+condition+target_distance,d,mean)
 cells$condition <- factor(cells$condition,levels=C); cells$id <- factor(cells$id)
 cells$log_d <- log10(cells$target_distance); cells$distance <- factor(cells$target_distance,levels=1:6); cells$bias <- cells$log_p-cells$log_d
-stopifnot(nrow(d)==3223,nrow(cells)==647,nlevels(cells$id)==108)
+stopifnot(
+  nrow(d) == 2687,
+  nrow(cells) == 539,
+  nlevels(cells$id) == 90
+)
 # Match the existing run by participant-distance values, not just modification time.
 files <- list.files(PROJECT_DIR,pattern='^Figure_data_complementary\\.rds$',recursive=TRUE,full.names=TRUE)
 key <- function(x) paste(x$id,x$target_distance,sep='|')

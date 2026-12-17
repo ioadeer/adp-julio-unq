@@ -1,0 +1,7 @@
+"model","valid","AIC","BIC","logLik","warnings","error"
+"gaussian_RI",TRUE,-2002.55849887994,-1976.83134751897,1007.27924943997,"",""
+"gaussian_RS",FALSE,NA,NA,NA,"Model convergence problem; non-positive-definite Hessian matrix. See vignette('troubleshooting') | Model convergence problem; singular convergence (7). See vignette('troubleshooting'), help('diagnose')",""
+"gaussian_DIAG",TRUE,-2000.5584986917,-1970.54348877057,1007.27924934585,"",""
+"tweedie_RI",TRUE,-3134.44250465506,-3104.42749473392,1574.22125232753,"",""
+"tweedie_RS",TRUE,-3146.40908485943,-3107.81835781798,1582.20454242972,"",""
+"tweedie_DIAG",TRUE,-3142.6253618781,-3108.32249339681,1579.31268093905,"",""

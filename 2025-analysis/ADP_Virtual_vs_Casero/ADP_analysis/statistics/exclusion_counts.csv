@@ -1,6 +1,5 @@
 condition,status,n,percentage
 Controlled environment,Non-positive response,10,1.1111111111111112
 Controlled environment,Retained,890,98.88888888888889
-Unknown environment,Extreme numerical response,1,0.042735042735042736
-Unknown environment,Non-positive response,6,0.2564102564102564
-Unknown environment,Retained,2333,99.7008547008547
+Unknown environment,Non-positive response,3,0.16666666666666666
+Unknown environment,Retained,1797,99.83333333333333

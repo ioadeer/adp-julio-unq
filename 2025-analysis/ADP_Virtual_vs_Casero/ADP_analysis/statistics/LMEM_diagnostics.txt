@@ -3,33 +3,33 @@ Formula: log_p ~ log_d * condition + (1 + log_d | id)
    Data: d
 Control: lmerControl(optimizer = "bobyqa", optCtrl = list(maxfun = 200000))
 
-REML criterion at convergence: -517.7
+REML criterion at convergence: -679.9
 
 Scaled residuals: 
      Min       1Q   Median       3Q      Max 
--5.03122 -0.42170 -0.03818  0.37069  6.33790 
+-3.52105 -0.49435 -0.05136  0.47073  3.50678 
 
 Random effects:
- Groups   Name        Variance Std.Dev. Corr  
- id       (Intercept) 0.113453 0.33683        
-          log_d       0.068910 0.26251  -0.509
- Residual             0.010857 0.10420        
-Number of obs: 647, groups:  id, 108
+ Groups   Name        Variance  Std.Dev. Corr  
+ id       (Intercept) 0.0848737 0.291331       
+          log_d       0.0592302 0.243372 -0.494
+ Residual             0.0061498 0.078421       
+Number of obs: 539, groups:  id, 90
 
 Fixed effects:
-                   Estimate Std. Error         df t value  Pr(>|t|)    
-(Intercept)        0.289524   0.037445 106.219623   7.732  6.37e-12 ***
-log_d              0.655088   0.033270 106.106418  19.690 < 2.2e-16 ***
-condition1        -0.115667   0.037445 106.219623  -3.089 0.0025636 ** 
-log_d:condition1   0.126856   0.033270 106.106418   3.813 0.0002308 ***
+                  Estimate Std. Error        df t value  Pr(>|t|)    
+(Intercept)       0.255527   0.033437 88.056154  7.6420 2.473e-11 ***
+log_d             0.676600   0.030525 87.495865 22.1654 < 2.2e-16 ***
+condition1       -0.080782   0.033437 88.056154 -2.4159  0.017761 *  
+log_d:condition1  0.103914   0.030525 87.495865  3.4042  0.001003 ** 
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
 Correlation of Fixed Effects:
             (Intr) log_d  cndtn1
-log_d       -0.537              
-condition1   0.446 -0.241       
-lg_d:cndtn1 -0.241  0.449 -0.537
+log_d       -0.519              
+condition1   0.335 -0.175       
+lg_d:cndtn1 -0.175  0.337 -0.519
 $opt
 [1] 0
 
@@ -42,8 +42,8 @@ list()
 Low Correlation
 
             Term  VIF   VIF 95% CI adj. VIF Tolerance Tolerance 95% CI
-           log_d 1.25 [1.16, 1.40]     1.12      0.80     [0.72, 0.86]
-       condition 1.40 [1.29, 1.57]     1.19      0.71     [0.64, 0.78]
- log_d:condition 1.66 [1.50, 1.86]     1.29      0.60     [0.54, 0.67]
+           log_d 1.13 [1.06, 1.29]     1.06      0.89     [0.77, 0.95]
+       condition 1.37 [1.25, 1.55]     1.17      0.73     [0.65, 0.80]
+ log_d:condition 1.50 [1.36, 1.69]     1.22      0.67     [0.59, 0.74]
 Warning: Heteroscedasticity (non-constant error variance) detected (p < .001).
 Warning: Non-normality of residuals detected (p < .001).

@@ -3,60 +3,60 @@ Formula: log_p ~ log_d * condition + (1 + log_d | id)
    Data: d
 Control: lmerControl(optimizer = "bobyqa", optCtrl = list(maxfun = 200000))
 
-REML criterion at convergence: -517.7
+REML criterion at convergence: -679.9
 
 Scaled residuals: 
      Min       1Q   Median       3Q      Max 
--5.03122 -0.42170 -0.03818  0.37069  6.33790 
+-3.52105 -0.49435 -0.05136  0.47073  3.50678 
 
 Random effects:
- Groups   Name        Variance Std.Dev. Corr  
- id       (Intercept) 0.113453 0.33683        
-          log_d       0.068910 0.26251  -0.509
- Residual             0.010857 0.10420        
-Number of obs: 647, groups:  id, 108
+ Groups   Name        Variance  Std.Dev. Corr  
+ id       (Intercept) 0.0848737 0.291331       
+          log_d       0.0592302 0.243372 -0.494
+ Residual             0.0061498 0.078421       
+Number of obs: 539, groups:  id, 90
 
 Fixed effects:
-                   Estimate Std. Error         df t value  Pr(>|t|)    
-(Intercept)        0.289524   0.037445 106.219623   7.732  6.37e-12 ***
-log_d              0.655088   0.033270 106.106418  19.690 < 2.2e-16 ***
-condition1        -0.115667   0.037445 106.219623  -3.089 0.0025636 ** 
-log_d:condition1   0.126856   0.033270 106.106418   3.813 0.0002308 ***
+                  Estimate Std. Error        df t value  Pr(>|t|)    
+(Intercept)       0.255527   0.033437 88.056154  7.6420 2.473e-11 ***
+log_d             0.676600   0.030525 87.495865 22.1654 < 2.2e-16 ***
+condition1       -0.080782   0.033437 88.056154 -2.4159  0.017761 *  
+log_d:condition1  0.103914   0.030525 87.495865  3.4042  0.001003 ** 
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
 Correlation of Fixed Effects:
             (Intr) log_d  cndtn1
-log_d       -0.537              
-condition1   0.446 -0.241       
-lg_d:cndtn1 -0.241  0.449 -0.537
+log_d       -0.519              
+condition1   0.335 -0.175       
+lg_d:cndtn1 -0.175  0.337 -0.519
 Type III Analysis of Variance Table with Satterthwaite's method
-                 Sum Sq Mean Sq NumDF   DenDF   F value     Pr(>F)    
-log_d           4.20924 4.20924     1 106.106 387.70474 < 2.22e-16 ***
-condition       0.10359 0.10359     1 106.220   9.54176 0.00256360 ** 
-log_d:condition 0.15784 0.15784     1 106.106  14.53863 0.00023084 ***
+                  Sum Sq  Mean Sq NumDF   DenDF   F value     Pr(>F)    
+log_d           3.021432 3.021432     1 87.4959 491.30526 < 2.22e-16 ***
+condition       0.035894 0.035894     1 88.0562   5.83666  0.0177613 *  
+log_d:condition 0.071268 0.071268     1 87.4959  11.58861  0.0010033 ** 
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
  condition                   alpha    alpha_SE  alpha_df alpha_lower alpha_upper
- Controlled environment 0.78194334 0.056638317 106.55625  0.66965914  0.89422755
- Unknown environment    0.52823168 0.034922634 104.93563  0.45898606  0.59747731
+ Controlled environment 0.78051386 0.049924209 87.890551  0.68129826  0.87972945
+ Unknown environment    0.57268679 0.035138155 86.706535  0.50284256  0.64253101
 
 Degrees-of-freedom method: satterthwaite 
 Confidence level used: 0.95 
                condition      beta0         k   k_lower   k_upper
-1 Controlled environment 0.17385695 1.4923028 1.1158861 1.9956943
-2    Unknown environment 0.40519018 2.5420857 2.1234077 3.0433155
- contrast                                       estimate          SE     df   lower.CL   upper.CL t.ratio
- Controlled environment - Unknown environment 0.25371166 0.066539382 106.11 0.12179239 0.38563093   3.813
+1 Controlled environment 0.17474487 1.4953569 1.1646158 1.9200258
+2    Unknown environment 0.33630880 2.1692460 1.8182448 2.5880058
+ contrast                                       estimate          SE   df    lower.CL   upper.CL t.ratio
+ Controlled environment - Unknown environment 0.20782707 0.061050115 87.5 0.086493052 0.32916109   3.404
  p.value
-  0.0002
+  0.0010
 
 Degrees-of-freedom method: satterthwaite 
 Confidence level used: 0.95 
- contrast                                        estimate          SE     df   lower.CL    upper.CL t.ratio
- Controlled environment - Unknown environment -0.23133323 0.074890002 106.22 -0.3798064 -0.08286006  -3.089
+ contrast                                        estimate          SE    df    lower.CL     upper.CL t.ratio
+ Controlled environment - Unknown environment -0.16156393 0.066874732 88.06 -0.29446222 -0.028665632  -2.416
  p.value
-  0.0026
+  0.0178
 
 Degrees-of-freedom method: satterthwaite 
 Confidence level used: 0.95 

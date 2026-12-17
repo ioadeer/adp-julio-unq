@@ -6,20 +6,19 @@ DATA SCREENING
   condition              participants trials distances
   <fct>                         <int>  <int>     <int>
 1 Controlled environment           30    900         6
-2 Unknown environment              78   2340         6
-# A tibble: 5 × 4
-  condition              status                         n percentage
-  <fct>                  <chr>                      <int>      <dbl>
-1 Controlled environment Non-positive response         10     1.11  
-2 Controlled environment Retained                     890    98.9   
-3 Unknown environment    Extreme numerical response     1     0.0427
-4 Unknown environment    Non-positive response          6     0.256 
-5 Unknown environment    Retained                    2333    99.7   
+2 Unknown environment              60   1800         6
+# A tibble: 4 × 4
+  condition              status                    n percentage
+  <fct>                  <chr>                 <int>      <dbl>
+1 Controlled environment Non-positive response    10      1.11 
+2 Controlled environment Retained                890     98.9  
+3 Unknown environment    Non-positive response     3      0.167
+4 Unknown environment    Retained               1797     99.8  
 # A tibble: 2 × 8
   condition         participants_original participants_retained trials_original trials_excluded trials_retained
   <fct>                             <int>                 <int>           <int>           <int>           <int>
 1 Controlled envir…                    30                    30             900              10             890
-2 Unknown environm…                    78                    78            2340               7            2333
+2 Unknown environm…                    60                    60            1800               3            1797
 # ℹ 2 more variables: percentage_excluded <dbl>, percentage_retained <dbl>
 
 =================================================================
@@ -34,12 +33,12 @@ DESCRIPTIVE STATISTICS
  4 Controlled environment               4    30    0.674  0.273 0.0498       2.05  4.72  3.73  5.97
  5 Controlled environment               5    30    0.674  0.278 0.0507       2.05  4.72  3.72  5.99
  6 Controlled environment               6    30    0.747  0.252 0.0461       2.05  5.58  4.49  6.94
- 7 Unknown environment                  1    78    0.361  0.399 0.0452       1.99  2.29  1.86  2.82
- 8 Unknown environment                  2    78    0.609  0.348 0.0394       1.99  4.06  3.39  4.86
- 9 Unknown environment                  3    78    0.699  0.317 0.0358       1.99  5.00  4.25  5.90
-10 Unknown environment                  4    78    0.746  0.324 0.0367       1.99  5.58  4.71  6.60
-11 Unknown environment                  5    78    0.733  0.308 0.0348       1.99  5.41  4.61  6.34
-12 Unknown environment                  6    78    0.792  0.312 0.0353       1.99  6.20  5.27  7.29
+ 7 Unknown environment                  1    60    0.290  0.346 0.0446       2.00  1.95  1.59  2.39
+ 8 Unknown environment                  2    60    0.553  0.269 0.0347       2.00  3.57  3.05  4.19
+ 9 Unknown environment                  3    60    0.661  0.267 0.0345       2.00  4.58  3.91  5.37
+10 Unknown environment                  4    60    0.699  0.261 0.0336       2.00  5.00  4.28  5.83
+11 Unknown environment                  5    60    0.692  0.259 0.0334       2.00  4.92  4.22  5.74
+12 Unknown environment                  6    60    0.760  0.250 0.0323       2.00  5.75  4.95  6.67
 
 =================================================================
 LINEAR MIXED-EFFECTS MODEL
@@ -49,85 +48,85 @@ Formula: log_p ~ log_d * condition + (1 + log_d | id)
    Data: d
 Control: lmerControl(optimizer = "bobyqa", optCtrl = list(maxfun = 200000))
 
-REML criterion at convergence: -517.7
+REML criterion at convergence: -679.9
 
 Scaled residuals: 
      Min       1Q   Median       3Q      Max 
--5.03122 -0.42170 -0.03818  0.37069  6.33790 
+-3.52105 -0.49435 -0.05136  0.47073  3.50678 
 
 Random effects:
- Groups   Name        Variance Std.Dev. Corr  
- id       (Intercept) 0.113453 0.33683        
-          log_d       0.068910 0.26251  -0.509
- Residual             0.010857 0.10420        
-Number of obs: 647, groups:  id, 108
+ Groups   Name        Variance  Std.Dev. Corr  
+ id       (Intercept) 0.0848737 0.291331       
+          log_d       0.0592302 0.243372 -0.494
+ Residual             0.0061498 0.078421       
+Number of obs: 539, groups:  id, 90
 
 Fixed effects:
-                   Estimate Std. Error         df t value  Pr(>|t|)    
-(Intercept)        0.289524   0.037445 106.219623   7.732  6.37e-12 ***
-log_d              0.655088   0.033270 106.106418  19.690 < 2.2e-16 ***
-condition1        -0.115667   0.037445 106.219623  -3.089 0.0025636 ** 
-log_d:condition1   0.126856   0.033270 106.106418   3.813 0.0002308 ***
+                  Estimate Std. Error        df t value  Pr(>|t|)    
+(Intercept)       0.255527   0.033437 88.056154  7.6420 2.473e-11 ***
+log_d             0.676600   0.030525 87.495865 22.1654 < 2.2e-16 ***
+condition1       -0.080782   0.033437 88.056154 -2.4159  0.017761 *  
+log_d:condition1  0.103914   0.030525 87.495865  3.4042  0.001003 ** 
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
 Correlation of Fixed Effects:
             (Intr) log_d  cndtn1
-log_d       -0.537              
-condition1   0.446 -0.241       
-lg_d:cndtn1 -0.241  0.449 -0.537
+log_d       -0.519              
+condition1   0.335 -0.175       
+lg_d:cndtn1 -0.175  0.337 -0.519
 
 =================================================================
 FIXED EFFECTS
 =================================================================
-              term    Estimate  Std. Error        df    t value      Pr(>|t|)     lower_95     upper_95
-1      (Intercept)  0.28952357 0.037445001 106.21962  7.7319685 6.3699882e-12  0.216132714  0.362914421
-2            log_d  0.65508751 0.033269691 106.10642 19.6902195 3.2324299e-37  0.589880118  0.720294909
-3       condition1 -0.11566661 0.037445001 106.21962 -3.0889735 2.5635995e-03 -0.189057467 -0.042275761
-4 log_d:condition1  0.12685583 0.033269691 106.10642  3.8129549 2.3083842e-04  0.061648435  0.192063227
+              term     Estimate  Std. Error        df    t value      Pr(>|t|)     lower_95     upper_95
+1      (Intercept)  0.255526836 0.033437366 88.056154  7.6419547 2.4725040e-11  0.189990803  0.321062870
+2            log_d  0.676600322 0.030525058 87.495865 22.1654068 1.1679534e-37  0.616772308  0.736428335
+3       condition1 -0.080781964 0.033437366 88.056154 -2.4159189 1.7761261e-02 -0.146317997 -0.015245931
+4 log_d:condition1  0.103913536 0.030525058 87.495865  3.4042044 1.0032958e-03  0.044085522  0.163741549
 
 =================================================================
 RANDOM EFFECTS
 =================================================================
-       grp        var1  var2         vcov       sdcor
-1       id (Intercept)  <NA>  0.113453332  0.33682834
-2       id       log_d  <NA>  0.068909805  0.26250677
-3       id (Intercept) log_d -0.044967570 -0.50856947
-4 Residual        <NA>  <NA>  0.010856807  0.10419600
+       grp        var1  var2          vcov        sdcor
+1       id (Intercept)  <NA>  0.0848737132  0.291330934
+2       id       log_d  <NA>  0.0592301514  0.243372454
+3       id (Intercept) log_d -0.0350240456 -0.493978773
+4 Residual        <NA>  <NA>  0.0061498055  0.078420695
 
 =================================================================
 MODEL FIT
 =================================================================
   n_observations n_participants        AIC        BIC    logLik residual_SD R2_marginal R2_conditional
-1            647            108 -501.70705 -465.92828 258.85353    0.104196   0.2147584     0.91627998
+1            539             90 -663.88663 -629.56891 339.94332 0.078420695  0.28371388     0.94138842
   singular
 1    FALSE
 
 =================================================================
 TYPE III ANOVA
 =================================================================
-           effect     Sum Sq    Mean Sq NumDF     DenDF    F value        Pr(>F) partial_eta_squared
-1           log_d 4.20923538 4.20923538     1 106.10642 387.704742 3.2324299e-37         0.785127542
-2       condition 0.10359301 0.10359301     1 106.21962   9.541757 2.5635995e-03         0.082426083
-3 log_d:condition 0.15784304 0.15784304     1 106.10642  14.538625 2.3083842e-04         0.120507439
+           effect      Sum Sq     Mean Sq NumDF     DenDF    F value        Pr(>F) partial_eta_squared
+1           log_d 3.021431768 3.021431768     1 87.495865 491.305260 1.1679534e-37         0.848832594
+2       condition 0.035894348 0.035894348     1 88.056154   5.836664 1.7761261e-02         0.062163051
+3 log_d:condition 0.071267682 0.071267682     1 87.495865  11.588608 1.0032958e-03         0.116956849
 
 =================================================================
 POPULATION POWER-LAW PARAMETERS
 =================================================================
                condition      alpha    alpha_SE  alpha_df alpha_lower alpha_upper      beta0    beta0_SE  beta0_df beta0_lower beta0_upper         k   k_lower   k_upper            equation
-1 Controlled environment 0.78194334 0.056638317 106.55625  0.66965914  0.89422755 0.17385695 0.063675378 106.40618 0.047619886  0.30009402 1.4923028 1.1158861 1.9956943 y = 1.492 * x^0.782
-2    Unknown environment 0.52823168 0.034922634 104.93563  0.45898606  0.59747731 0.40519018 0.039420281 105.73497 0.327033378  0.48334698 2.5420857 2.1234077 3.0433155 y = 2.542 * x^0.528
+1 Controlled environment 0.78051386 0.049924209 87.890551  0.68129826  0.87972945 0.17474487 0.054630124 88.216113 0.066182687  0.28330706 1.4953569 1.1646158 1.9200258 y = 1.495 * x^0.781
+2    Unknown environment 0.57268679 0.035138155 86.706535  0.50284256  0.64253101 0.33630880 0.038571742 87.736488 0.259652359  0.41296524 2.1692460 1.8182448 2.5880058 y = 2.169 * x^0.573
                                       equation_plot       equation_short                                                        log_equation
-1 'Controlled environment:' ~~ y == 1.49 * x^{0.78} y == 1.49 * x^{0.78} 'Controlled environment:' ~~ log[10](y) == 0.17 + (0.78)*log[10](x)
-2    'Unknown environment:' ~~ y == 2.54 * x^{0.53} y == 2.54 * x^{0.53}    'Unknown environment:' ~~ log[10](y) == 0.41 + (0.53)*log[10](x)
+1 'Controlled environment:' ~~ y == 1.50 * x^{0.78} y == 1.50 * x^{0.78} 'Controlled environment:' ~~ log[10](y) == 0.17 + (0.78)*log[10](x)
+2    'Unknown environment:' ~~ y == 2.17 * x^{0.57} y == 2.17 * x^{0.57}    'Unknown environment:' ~~ log[10](y) == 0.34 + (0.57)*log[10](x)
 
 =================================================================
 EXPONENT CONTRAST
 =================================================================
- contrast                                       estimate          SE     df   lower.CL   upper.CL t.ratio
- Controlled environment - Unknown environment 0.25371166 0.066539382 106.11 0.12179239 0.38563093   3.813
+ contrast                                       estimate          SE   df    lower.CL   upper.CL t.ratio
+ Controlled environment - Unknown environment 0.20782707 0.061050115 87.5 0.086493052 0.32916109   3.404
  p.value
-  0.0002
+  0.0010
 
 Degrees-of-freedom method: satterthwaite 
 Confidence level used: 0.95 
@@ -135,79 +134,79 @@ Confidence level used: 0.95
 =================================================================
 EXPONENTS VS ONE
 =================================================================
-               condition log_d.trend          SE        df null     t.ratio       p.value        p_holm
-1 Controlled environment  0.78194334 0.056638317 106.55625    1  -3.8499847 2.0184593e-04 2.0184593e-04
-2    Unknown environment  0.52823168 0.034922634 104.93563    1 -13.5089558 1.0631237e-24 2.1262474e-24
+               condition log_d.trend          SE        df null    t.ratio       p.value        p_holm
+1 Controlled environment  0.78051386 0.049924209 87.890551    1  -4.396387 3.0710388e-05 3.0710388e-05
+2    Unknown environment  0.57268679 0.035138155 86.706535    1 -12.160946 1.9446131e-20 3.8892261e-20
 
 =================================================================
 INTERCEPT CONTRAST
 =================================================================
-                                      contrast    estimate          SE        df   lower.CL    upper.CL
-1 Controlled environment - Unknown environment -0.23133323 0.074890002 106.21962 -0.3798064 -0.08286006
-     t.ratio      p.value    ratio_k ratio_lower ratio_upper
-1 -3.0889735 0.0025635995 0.58703875  0.41705526  0.82630416
+                                      contrast    estimate          SE        df    lower.CL     upper.CL
+1 Controlled environment - Unknown environment -0.16156393 0.066874732 88.056154 -0.29446222 -0.028665632
+     t.ratio     p.value    ratio_k ratio_lower ratio_upper
+1 -2.4159189 0.017761261 0.68934412  0.50761889  0.93612613
 
 =================================================================
 INTERCEPTS VS ZERO
 =================================================================
-               condition     emmean          SE        df    t.ratio       p.value        p_holm
-1 Controlled environment 0.17385695 0.063675378 106.40618  2.7303639 7.4060758e-03 7.4060758e-03
-2    Unknown environment 0.40519018 0.039420281 105.73497 10.2787238 1.3481904e-17 2.6963808e-17
+               condition     emmean          SE        df   t.ratio       p.value        p_holm
+1 Controlled environment 0.17474487 0.054630124 88.216113 3.1986907 1.9181187e-03 1.9181187e-03
+2    Unknown environment 0.33630880 0.038571742 87.736488 8.7190462 1.5886334e-13 3.1772669e-13
 
 =================================================================
 JOINT TEST OF VERIDICAL POWER LAW
 =================================================================
-               condition df1    df2 F.ratio       p.value        p_holm
-1 Controlled environment   2 106.41   7.719 7.4085302e-04 7.4085302e-04
-3    Unknown environment   2 104.94  97.766 1.0684711e-24 2.1369423e-24
+               condition df1   df2 F.ratio       p.value        p_holm
+1 Controlled environment   2 87.89  10.236 1.0086495e-04 1.0086495e-04
+3    Unknown environment   2 86.71  77.957 4.2314247e-20 8.4628493e-20
 
 =================================================================
 ESTIMATED DISTANCES
 =================================================================
                 condition      log_d     emmean          SE        df    lower.CL   upper.CL target_distance
-1  Controlled environment 0.00000000 0.17385695 0.063675378 106.40618 0.047619886 0.30009402               1
-2     Unknown environment 0.00000000 0.40519018 0.039420281 105.73497 0.327033378 0.48334698               1
-3  Controlled environment 0.30103000 0.40924536 0.056377448 106.06196 0.297472335 0.52101837               2
-4     Unknown environment 0.30103000 0.56420376 0.034942969 105.81791 0.494924552 0.63348297               2
-5  Controlled environment 0.47712125 0.54693874 0.054179580 106.00016 0.439522458 0.65435503               3
-6     Unknown environment 0.47712125 0.65722074 0.033596361 105.94520 0.590612294 0.72382919               3
-7  Controlled environment 0.60205999 0.64463376 0.053699842 105.99982 0.538168596 0.75109892               4
-8     Unknown environment 0.60205999 0.72321734 0.033303150 105.99883 0.657190600 0.78924409               4
-9  Controlled environment 0.69897000 0.72041190 0.053967558 105.99498 0.613415904 0.82740789               5
-10    Unknown environment 0.69897000 0.77440828 0.033467973 105.97872 0.708054618 0.84076195               5
-11 Controlled environment 0.77815125 0.78232714 0.054596490 105.97384 0.674083985 0.89057030               6
-12    Unknown environment 0.77815125 0.81623433 0.033854130 105.90966 0.749114559 0.88335409               6
+1  Controlled environment 0.00000000 0.17474487 0.054630124 88.216113 0.066182687 0.28330706               1
+2     Unknown environment 0.00000000 0.33630880 0.038571742 87.736488 0.259652359 0.41296524               1
+3  Controlled environment 0.30103000 0.40970296 0.048547624 87.974908 0.313224371 0.50618154               2
+4     Unknown environment 0.30103000 0.50870470 0.034311151 87.803744 0.440516375 0.57689303               2
+5  Controlled environment 0.47712125 0.54714462 0.046895284 87.978025 0.453949776 0.64033947               3
+6     Unknown environment 0.47712125 0.60954984 0.033156369 87.940011 0.543657895 0.67544178               3
+7  Controlled environment 0.60205999 0.64466104 0.046701347 87.999400 0.551851917 0.73747016               4
+8     Unknown environment 0.60205999 0.68110060 0.033022775 87.998723 0.615474761 0.74672644               4
+9  Controlled environment 0.69897000 0.72030065 0.047122412 87.987804 0.626654575 0.81394672               5
+10    Unknown environment 0.69897000 0.73659969 0.033319529 87.976765 0.670383879 0.80281549               5
+11 Controlled environment 0.77815125 0.78210271 0.047828365 87.945112 0.687053054 0.87715236               6
+12    Unknown environment 0.77815125 0.78194574 0.033815562 87.901766 0.714743369 0.84914811               6
    predicted_distance     lower     upper
-1           1.4923028 1.1158861 1.9956943
-2           2.5420857 2.1234077 3.0433155
-3           2.5659333 1.9836833 3.3190850
-4           3.6660954 3.1255363 4.3001437
-5           3.5232117 2.7512019 4.5118539
-6           4.5417241 3.8959403 5.2945517
-7           4.4119823 3.4527775 5.6376605
-8           5.2870978 4.5414088 6.1552272
-9           5.2530544 4.1059713 6.7205975
-10          5.9485112 5.1056921 6.9304582
-11          6.0579704 4.7215434 7.7726714
-12          6.5498948 5.6119599 7.6445881
+1           1.4953569 1.1646158 1.9200258
+2           2.1692460 1.8182448 2.5880058
+3           2.5686383 2.0569530 3.2076099
+4           3.2262996 2.7575054 3.7747920
+5           3.5248823 2.8441322 4.3685717
+6           4.0695823 3.4966961 4.7363281
+7           4.4122594 3.5632961 5.4634901
+8           4.7984459 4.1254826 5.5811853
+9           5.2517089 4.2330615 6.5154845
+10          5.4525504 4.6814876 6.3506107
+11          6.0548405 4.8646663 7.5361990
+12          6.0526525 5.1849356 7.0655847
 
 =================================================================
 CONDITION CONTRASTS BY DISTANCE
 =================================================================
-                                      contrast      log_d     estimate          SE        df    lower.CL
-1 Controlled environment - Unknown environment 0.00000000 -0.231333228 0.074890002 106.21962 -0.37980640
-2 Controlled environment - Unknown environment 0.30103000 -0.154958407 0.066328182 105.99415 -0.28646056
-3 Controlled environment - Unknown environment 0.47712125 -0.110282001 0.063750626 105.98489 -0.23667403
-4 Controlled environment - Unknown environment 0.60205999 -0.078583587 0.063188392 105.99955 -0.20386073
-5 Controlled environment - Unknown environment 0.69897000 -0.053996386 0.063502776 105.99046 -0.17989695
-6 Controlled environment - Unknown environment 0.77815125 -0.033907181 0.064240788 105.95601 -0.16127140
-      upper.CL     t.ratio      p.value target_distance distance_ratio ratio_lower ratio_upper      p_holm
-1 -0.082860060 -3.08897346 0.0025635995               1     0.58703875  0.41705526  0.82630416 0.015381597
-2 -0.023456252 -2.33623783 0.0213599144               2     0.69990902  0.51705821  0.94742262 0.106799572
-3  0.016110024 -1.72989675 0.0865597697               3     0.77574324  0.57986377  1.03779130 0.346239079
-4  0.046693552 -1.24363961 0.2163756300               4     0.83448092  0.62537321  1.11350854 0.649126890
-5  0.071904174 -0.85029962 0.3970752714               5     0.88308725  0.66085024  1.18006023 0.794150543
-6  0.093457040 -0.52781390 0.5987321190               6     0.92489583  0.68980859  1.24010095 0.794150543
+                                      contrast      log_d       estimate          SE        df    lower.CL
+1 Controlled environment - Unknown environment 0.00000000 -0.16156392754 0.066874732 88.056154 -0.29446222
+2 Controlled environment - Unknown environment 0.30103000 -0.09900174510 0.059448523 87.917840 -0.21714473
+3 Controlled environment - Unknown environment 0.47712125 -0.06240521442 0.057432678 87.965353 -0.17654122
+4 Controlled environment - Unknown environment 0.60205999 -0.03643956267 0.057197198 87.999174 -0.15010699
+5 Controlled environment - Unknown environment 0.69897000 -0.01629903847 0.057712327 87.984125 -0.13099045
+6 Controlled environment - Unknown environment 0.77815125  0.00015696802 0.058575121 87.930663 -0.11625005
+      upper.CL       t.ratio     p.value target_distance distance_ratio ratio_lower ratio_upper     p_holm
+1 -0.028665632 -2.4159188771 0.017761261               1     0.68934412  0.50761889  0.93612613 0.10656757
+2  0.019141240 -1.6653356675 0.099405526               2     0.79615615  0.60653417  1.04506004 0.49702763
+3  0.051730791 -1.0865802619 0.280190892               3     0.86615334  0.66597631  1.12649895 1.00000000
+4  0.077227865 -0.6370864969 0.525722484               4     0.91951843  0.70777140  1.19461473 1.00000000
+5  0.098392373 -0.2824186661 0.778285808               5     0.96316560  0.73962154  1.25427386 1.00000000
+6  0.116563991  0.0026797728 0.997867924               6     1.00036150  0.76515592  1.30786823 1.00000000
 
 =================================================================
 LIKELIHOOD RATIO TEST: INTERACTION
@@ -216,9 +215,9 @@ Data: d
 Models:
 model_additive_ML: log_p ~ log_d + condition + (1 + log_d | id)
 model_full_ML: log_p ~ log_d * condition + (1 + log_d | id)
-                  npar      AIC      BIC  logLik deviance  Chisq Df Pr(>Chisq)    
-model_additive_ML    7 -510.437 -479.131 262.219 -524.437                         
-model_full_ML        8 -522.270 -486.491 269.135 -538.270 13.833  1  0.0001998 ***
+                  npar      AIC      BIC  logLik deviance   Chisq Df Pr(>Chisq)    
+model_additive_ML    7 -675.905 -645.877 344.952 -689.905                          
+model_full_ML        8 -684.996 -650.678 350.498 -700.996 11.0913  1 0.00086735 ***
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
@@ -230,8 +229,8 @@ Models:
 model_no_condition_ML: log_p ~ log_d + (1 + log_d | id)
 model_additive_ML: log_p ~ log_d + condition + (1 + log_d | id)
                       npar      AIC      BIC  logLik deviance   Chisq Df Pr(>Chisq)
-model_no_condition_ML    6 -511.040 -484.206 261.520 -523.040                      
-model_additive_ML        7 -510.437 -479.131 262.219 -524.437 1.39659  1    0.23729
+model_no_condition_ML    6 -677.365 -651.627 344.683 -689.365                      
+model_additive_ML        7 -675.905 -645.877 344.952 -689.905 0.53959  1     0.4626
 
 =================================================================
 LIKELIHOOD RATIO TEST: DISTANCE - ADDITIVE MODEL
@@ -240,27 +239,29 @@ Data: d
 Models:
 model_no_distance_ML: log_p ~ condition + (1 + log_d | id)
 model_additive_ML: log_p ~ log_d + condition + (1 + log_d | id)
-                     npar      AIC      BIC  logLik deviance  Chisq Df Pr(>Chisq)    
-model_no_distance_ML    6 -353.997 -327.163 182.999 -365.997                         
-model_additive_ML       7 -510.437 -479.131 262.219 -524.437 158.44  1 < 2.22e-16 ***
+                     npar      AIC      BIC  logLik deviance   Chisq Df Pr(>Chisq)    
+model_no_distance_ML    6 -517.263 -491.524 264.631 -529.263                          
+model_additive_ML       7 -675.905 -645.877 344.952 -689.905 160.642  1 < 2.22e-16 ***
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
 =================================================================
 SENSITIVITY ANALYSIS
 =================================================================
-               condition      alpha    alpha_SE  alpha_df alpha_lower alpha_upper       beta0         k    k_lower   k_upper             analysis n_observations n_participants p_exponent_contrast
-1 Controlled environment 0.78194334 0.056638317 106.55625  0.66965914  0.89422755 0.173856954 1.4923028 1.11588615 1.9956943        Main_Method_B            647            108       0.00023083842
-2    Unknown environment 0.52823168 0.034922634 104.93563  0.45898606  0.59747731 0.405190181 2.5420857 2.12340765 3.0433155        Main_Method_B            647            108       0.00023083842
-3                   <NA>         NA          NA        NA          NA          NA          NA        NA         NA        NA Trial_level_Method_B             NA             NA                  NA
-4 Controlled environment 0.92526820 0.080171817 105.99997  0.76631978  1.08421663 0.083426691 1.2117881 0.85106774 1.7253979 Zero_replacement_001            648            108       0.00014782205
-5    Unknown environment 0.55385004 0.049720450 105.99997  0.45527441  0.65242567 0.387814763 2.4423886 1.96173943 3.0408024 Zero_replacement_001            648            108       0.00014782205
-  p_intercept_contrast singular                                                                                      error
-1         0.0025635995    FALSE                                                                                       <NA>
-2         0.0025635995    FALSE                                                                                       <NA>
-3                   NA       NA Can't rename columns that don't exist.\n\033[31m✖\033[39m Column `lower.CL` doesn't exist.
-4         0.0011501336    FALSE                                                                                       <NA>
-5         0.0011501336    FALSE                                                                                       <NA>
+               condition      alpha    alpha_SE  alpha_df alpha_lower alpha_upper       beta0         k   k_lower   k_upper             analysis n_observations n_participants p_exponent_contrast
+1 Controlled environment 0.78051386 0.049924209 87.890551  0.68129826  0.87972945 0.174744873 1.4953569 1.1646158 1.9200258        Main_Method_B            539             90       0.00100329577
+2    Unknown environment 0.57268679 0.035138155 86.706535  0.50284256  0.64253101 0.336308800 2.1692460 1.8182448 2.5880058        Main_Method_B            539             90       0.00100329577
+3 Controlled environment 0.77749369 0.049923724 88.490740  0.67828845  0.87669893 0.176576631 1.5016774 1.1695062 1.9281940 Trial_level_Method_B           2687             90       0.00109580523
+4    Unknown environment 0.57144532 0.035103002 86.901268  0.50167318  0.64121745 0.336995371 2.1726780 1.8211941 2.5919971 Trial_level_Method_B           2687             90       0.00109580523
+5 Controlled environment 0.92526820 0.074983284 88.000011  0.77625468  1.07428172 0.083426691 1.2117881 0.8838353 1.6614300 Zero_replacement_001            540             90       0.00037222617
+6    Unknown environment 0.58527818 0.053021189 88.000012  0.47990970  0.69064665 0.326586210 2.1212224 1.6969672 2.6515448 Zero_replacement_001            540             90       0.00037222617
+  p_intercept_contrast singular error
+1         0.0177612614    FALSE  <NA>
+2         0.0177612614    FALSE  <NA>
+3         0.0185577843    FALSE  <NA>
+4         0.0185577843    FALSE  <NA>
+5         0.0050106712    FALSE  <NA>
+6         0.0050106712    FALSE  <NA>
 
 =================================================================
 CONVERGENCE
@@ -299,19 +300,16 @@ other attached packages:
 [11] readr_2.1.5        tidyr_1.3.0        tibble_3.2.1       ggplot2_4.0.3      tidyverse_2.0.0   
 
 loaded via a namespace (and not attached):
- [1] tidyselect_1.2.0    DHARMa_0.4.7        glmmTMB_1.1.15.2    farver_2.1.1        S7_0.2.0           
- [6] TH.data_1.1-3       digest_0.6.32       estimability_1.4.1  timechange_0.2.0    lifecycle_1.0.3    
-[11] survival_3.5-5      magrittr_2.0.3      compiler_4.3.1      rlang_1.1.1         tools_4.3.1        
-[16] utf8_1.2.3          labeling_0.4.2      bit_4.0.5           RColorBrewer_1.1-3  multcomp_1.4-28    
-[21] abind_1.4-5         withr_2.5.0         numDeriv_2016.8-1.1 datawizard_1.3.1    grid_4.3.1         
-[26] fansi_1.0.4         xtable_1.8-4        future_1.33.0       globals_0.16.2      scales_1.4.0       
-[31] MASS_7.3-60         insight_1.5.2       cli_3.6.1           mvtnorm_1.2-2       crayon_1.5.2       
-[36] ragg_1.2.5          reformulas_0.4.4    generics_0.1.3      rstudioapi_0.14     tzdb_0.4.0         
-[41] minqa_1.2.5         splines_4.3.1       parallel_4.3.1      vctrs_0.6.3         boot_1.3-28.1      
-[46] sandwich_3.1-1      carData_3.0-5       car_3.1-2           hms_1.1.3           bit64_4.0.5        
-[51] listenv_0.9.0       RTMB_2.0            systemfonts_1.0.4   glue_1.6.2          parallelly_1.36.0  
-[56] nloptr_2.0.3        codetools_0.2-19    stringi_1.7.12      gtable_0.3.6        broom.mixed_0.2.9.4
-[61] furrr_0.3.1         pillar_1.9.0        R6_2.5.1            TMB_1.9.25          textshaping_0.3.6  
-[66] Rdpack_2.6.6        vroom_1.6.3         lattice_0.21-8      rbibutils_2.4.1     backports_1.4.1    
-[71] broom_1.0.5         Rcpp_1.0.10         coda_0.19-4         nlme_3.1-162        mgcv_1.8-42        
-[76] zoo_1.8-12          pkgconfig_2.0.3    
+ [1] gtable_0.3.6        insight_1.5.2       lattice_0.21-8      tzdb_0.4.0          numDeriv_2016.8-1.1
+ [6] Rdpack_2.6.6        vctrs_0.6.3         tools_4.3.1         generics_0.1.3      datawizard_1.3.1   
+[11] parallel_4.3.1      sandwich_3.1-1      fansi_1.0.4         pkgconfig_2.0.3     RColorBrewer_1.1-3 
+[16] S7_0.2.0            lifecycle_1.0.3     compiler_4.3.1      farver_2.1.1        textshaping_0.3.6  
+[21] codetools_0.2-19    pillar_1.9.0        nloptr_2.0.3        crayon_1.5.2        MASS_7.3-60        
+[26] reformulas_0.4.4    boot_1.3-28.1       multcomp_1.4-28     nlme_3.1-162        tidyselect_1.2.0   
+[31] mvtnorm_1.2-2       stringi_1.7.12      labeling_0.4.2      splines_4.3.1       grid_4.3.1         
+[36] cli_3.6.1           magrittr_2.0.3      survival_3.5-5      utf8_1.2.3          TH.data_1.1-3      
+[41] withr_2.5.0         scales_1.4.0        bit64_4.0.5         estimability_1.4.1  timechange_0.2.0   
+[46] bit_4.0.5           ragg_1.2.5          zoo_1.8-12          hms_1.1.3           coda_0.19-4        
+[51] rbibutils_2.4.1     mgcv_1.8-42         rlang_1.1.1         Rcpp_1.0.10         xtable_1.8-4       
+[56] glue_1.6.2          rstudioapi_0.14     vroom_1.6.3         minqa_1.2.5         R6_2.5.1           
+[61] systemfonts_1.0.4  

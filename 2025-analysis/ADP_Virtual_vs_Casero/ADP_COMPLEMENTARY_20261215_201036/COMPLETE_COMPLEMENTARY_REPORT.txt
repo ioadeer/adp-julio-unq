@@ -1,0 +1,1535 @@
+
+01_screening.csv
+======================================================================
+                   Var1     Var2 Freq
+ Controlled environment retained  890
+    Unknown environment retained 1797
+ Controlled environment     zero   10
+    Unknown environment     zero    3
+
+02_participants.csv
+======================================================================
+              condition id
+ Controlled environment 30
+    Unknown environment 60
+
+03_PAD_candidates.csv
+======================================================================
+                model valid        AIC        BIC    logLik warnings error     delta_AIC
+      common_constant  TRUE -684.99604 -650.67831 350.49802       NA    NA 108.499313169
+     common_condition  TRUE -684.58484 -645.97740 351.29242       NA    NA 108.910506239
+      common_distance  TRUE -793.49535 -754.88791 405.74768       NA    NA   0.000000000
+      common_combined  TRUE -793.43176 -750.53460 406.71588       NA    NA   0.063591624
+   common_interaction  TRUE -791.43467 -744.24780 406.71734       NA    NA   2.060680607
+    separate_constant  TRUE -687.49735 -640.31048 354.74867       NA    NA 105.998001503
+   separate_condition  TRUE -687.08723 -635.61065 355.54362       NA    NA 106.408118680
+    separate_distance  TRUE -790.93139 -739.45480 407.46569       NA    NA   2.563961768
+    separate_combined  TRUE -791.31148 -735.54518 408.65574       NA    NA   2.183869466
+ separate_interaction  TRUE -789.37989 -729.32388 408.68995       NA    NA   4.115457421
+
+04_provisional_PAD_selection.csv
+======================================================================
+           model valid        AIC        BIC    logLik warnings error delta_AIC
+ common_distance  TRUE -793.49535 -754.88791 405.74768       NA    NA         0
+
+05_covariance_comparison.csv
+======================================================================
+    model valid        AIC        BIC    logLik warnings error
+   common  TRUE -793.49535 -754.88791 405.74768       NA    NA
+ separate  TRUE -790.93139 -739.45480 407.46569       NA    NA
+
+06_parameters_common.csv
+======================================================================
+              condition      alpha alpha_lower alpha_upper      beta0         k   k_lower   k_upper       p_alpha
+ Controlled environment 0.62242066  0.53881031  0.70603102 0.26584581 1.8443605 1.4455888 2.3531350 0.00053770728
+    Unknown environment 0.44817961  0.38903410  0.50732512 0.40794785 2.5582787 2.1534450 3.0392185 0.00053770728
+         p_k
+ 0.030011994
+ 0.030011994
+
+06_parameters_separate.csv
+======================================================================
+              condition      alpha alpha_lower alpha_upper      beta0         k   k_lower   k_upper       p_alpha
+ Controlled environment 0.62462664  0.54525755  0.70399573 0.26444357 1.8384151 1.4865140 2.2736214 0.00037508045
+    Unknown environment 0.45026275  0.38932861  0.51119690 0.40659919 2.5503465 2.1259294 3.0594935 0.00037508045
+         p_k
+ 0.020403026
+ 0.020403026
+
+07_R2_common.csv
+======================================================================
+       fixed      random     residual        R2m        R2c
+ 0.018791449 0.065931742 0.0091647858 0.20014756 0.90238595
+
+07_R2_separate.csv
+======================================================================
+       fixed      random     residual        R2m        R2c
+ 0.018939961 0.065921922 0.0089733655 0.20184272 0.90437106
+
+08_Wald_common.csv
+======================================================================
+          effect       Chisq Df    Pr..Chisq.
+     (Intercept) 101.9426459  1 5.7152783e-24
+           log_d 391.6312137  1 3.6539444e-87
+       condition   4.7086051  1 3.0011994e-02
+ log_d:condition  11.9801336  1 5.3770728e-04
+
+08_Wald_separate.csv
+======================================================================
+          effect       Chisq Df    Pr..Chisq.
+     (Intercept) 114.6317852  1 9.4755041e-27
+           log_d 411.1842259  1 2.0246586e-91
+       condition   5.3770777  1 2.0403026e-02
+ log_d:condition  12.6524170  1 3.7508045e-04
+
+09_alpha_vs_one_common.csv
+======================================================================
+              condition log_d.trend          SE  df null     z.ratio       p.value
+ Controlled environment  0.62242066 0.042659128 Inf    1  -8.8510795 8.6676785e-19
+    Unknown environment  0.44817961 0.030176837 Inf    1 -18.2862237 2.1309062e-74
+
+09_alpha_vs_one_separate.csv
+======================================================================
+              condition log_d.trend          SE  df null     z.ratio       p.value
+ Controlled environment  0.62462664 0.040495178 Inf    1  -9.2695816 1.8687756e-20
+    Unknown environment  0.45026275 0.031089421 Inf    1 -17.6824536 1.1449936e-69
+
+10_k_vs_one_common.csv
+======================================================================
+              condition     emmean          SE  df   z.ratio       p.value
+ Controlled environment 0.26584581 0.053981113 Inf  4.924793 8.4449709e-07
+    Unknown environment 0.40794785 0.038171143 Inf 10.687337 2.3334660e-26
+
+10_k_vs_one_separate.csv
+======================================================================
+              condition     emmean          SE  df    z.ratio       p.value
+ Controlled environment 0.26444357 0.047079732 Inf  5.6169302 1.9437994e-08
+    Unknown environment 0.40659919 0.040332552 Inf 10.0811669 1.3385304e-23
+
+11_alpha_contrast_common.csv
+======================================================================
+                                     contrast   estimate          SE  df   asymp.LCL  asymp.UCL
+ Controlled environment - Unknown environment 0.17424105 0.050340748 Inf 0.075575003 0.27290711
+
+11_alpha_contrast_separate.csv
+======================================================================
+                                     contrast   estimate          SE  df  asymp.LCL  asymp.UCL
+ Controlled environment - Unknown environment 0.17436389 0.049019604 Inf 0.07828723 0.27044055
+
+12_log_k_contrast_common.csv
+======================================================================
+                                     contrast    estimate          SE  df   asymp.LCL   asymp.UCL
+ Controlled environment - Unknown environment -0.14210205 0.065486865 Inf -0.27045394 -0.01375015
+
+12_log_k_contrast_separate.csv
+======================================================================
+                                     contrast    estimate          SE  df   asymp.LCL    asymp.UCL
+ Controlled environment - Unknown environment -0.14215562 0.061304292 Inf -0.26230982 -0.022001417
+
+13_joint_veridical_common.csv
+======================================================================
+              condition     chisq df             p        p_holm
+ Controlled environment  78.47995  2 9.0843834e-18 9.0843834e-18
+    Unknown environment 336.25843  2 9.6030516e-74 1.9206103e-73
+
+13_joint_veridical_separate.csv
+======================================================================
+              condition      chisq df             p        p_holm
+ Controlled environment  94.359979  2 3.2358688e-21 3.2358688e-21
+    Unknown environment 313.112474  2 1.0197415e-68 2.0394831e-68
+
+14_distance_contrasts_common.csv
+======================================================================
+                                     contrast      log_d      estimate          SE  df   asymp.LCL    asymp.UCL
+ Controlled environment - Unknown environment 0.00000000 -0.1421020472 0.065486865 Inf -0.27045394 -0.013750150
+ Controlled environment - Unknown environment 0.30103000 -0.0896502632 0.059262948 Inf -0.20580351  0.026502981
+ Controlled environment - Unknown environment 0.47712125 -0.0589679365 0.057191153 Inf -0.17106054  0.053124664
+ Controlled environment - Unknown environment 0.60205999 -0.0371984792 0.056523947 Inf -0.14798338  0.073586421
+ Controlled environment - Unknown environment 0.69897000 -0.0203127763 0.056485305 Inf -0.13102194  0.090396387
+ Controlled environment - Unknown environment 0.77815125 -0.0065161525 0.056765801 Inf -0.11777508  0.104742773
+     z.ratio     p.value     p_holm
+ -2.16993205 0.030011994 0.18007196
+ -1.51275402 0.130342153 0.65171077
+ -1.03106745 0.302509191 1.00000000
+ -0.65810123 0.510473085 1.00000000
+ -0.35961170 0.719137535 1.00000000
+ -0.11479011 0.908611489 1.00000000
+
+14_distance_contrasts_separate.csv
+======================================================================
+                                     contrast      log_d     estimate          SE  df   asymp.LCL    asymp.UCL
+ Controlled environment - Unknown environment 0.00000000 -0.142155621 0.061304292 Inf -0.26230982 -0.022001417
+ Controlled environment - Unknown environment 0.30103000 -0.089666860 0.056996848 Inf -0.20137863  0.022044909
+ Controlled environment - Unknown environment 0.47712125 -0.058962903 0.056146630 Inf -0.16900828  0.051082469
+ Controlled environment - Unknown environment 0.60205999 -0.037178100 0.056343288 Inf -0.14760891  0.073252715
+ Controlled environment - Unknown environment 0.69897000 -0.020280493 0.056950738 Inf -0.13190189  0.091340903
+ Controlled environment - Unknown environment 0.77815125 -0.006474143 0.057733190 Inf -0.11962912  0.106680830
+     z.ratio     p.value     p_holm
+ -2.31885267 0.020403026 0.12241816
+ -1.57318981 0.115674874 0.57837437
+ -1.05015926 0.293644895 1.00000000
+ -0.65984966 0.509350309 1.00000000
+ -0.35610588 0.721761271 1.00000000
+ -0.11213901 0.910713184 1.00000000
+
+15_curve_log_scale_common.csv
+======================================================================
+              condition        log_d     emmean          SE  df  asymp.LCL  asymp.UCL
+ Controlled environment 0.0000000000 0.26584581 0.053981113 Inf 0.16004477 0.37164685
+    Unknown environment 0.0000000000 0.40794785 0.038171143 Inf 0.33313379 0.48276192
+ Controlled environment 0.0039103078 0.26827966 0.053894472 Inf 0.16264844 0.37391089
+    Unknown environment 0.0039103078 0.40970038 0.038109850 Inf 0.33500644 0.48439431
+ Controlled environment 0.0078206156 0.27071352 0.053808209 Inf 0.16525137 0.37617567
+    Unknown environment 0.0078206156 0.41145290 0.038048825 Inf 0.33687857 0.48602722
+ Controlled environment 0.0117309234 0.27314738 0.053722326 Inf 0.16785355 0.37844120
+    Unknown environment 0.0117309234 0.41320542 0.037988068 Inf 0.33875017 0.48766066
+ Controlled environment 0.0156412312 0.27558123 0.053636823 Inf 0.17045499 0.38070747
+    Unknown environment 0.0156412312 0.41495794 0.037927581 Inf 0.34062124 0.48929463
+ Controlled environment 0.0195515390 0.27801509 0.053551704 Inf 0.17305568 0.38297450
+    Unknown environment 0.0195515390 0.41671046 0.037867365 Inf 0.34249179 0.49092913
+ Controlled environment 0.0234618467 0.28044895 0.053466969 Inf 0.17565561 0.38524228
+    Unknown environment 0.0234618467 0.41846298 0.037807421 Inf 0.34436179 0.49256416
+ Controlled environment 0.0273721545 0.28288280 0.053382621 Inf 0.17825479 0.38751082
+    Unknown environment 0.0273721545 0.42021550 0.037747751 Inf 0.34623126 0.49419973
+ Controlled environment 0.0312824623 0.28531666 0.053298662 Inf 0.18085320 0.38978012
+    Unknown environment 0.0312824623 0.42196802 0.037688356 Inf 0.34810020 0.49583584
+ Controlled environment 0.0351927701 0.28775052 0.053215094 Inf 0.18345085 0.39205018
+    Unknown environment 0.0351927701 0.42372054 0.037629238 Inf 0.34996859 0.49747249
+ Controlled environment 0.0391030779 0.29018437 0.053131917 Inf 0.18604773 0.39432102
+    Unknown environment 0.0391030779 0.42547306 0.037570396 Inf 0.35183643 0.49910968
+ Controlled environment 0.0430133857 0.29261823 0.053049135 Inf 0.18864383 0.39659262
+    Unknown environment 0.0430133857 0.42722558 0.037511834 Inf 0.35370373 0.50074742
+ Controlled environment 0.0469236935 0.29505208 0.052966749 Inf 0.19123916 0.39886500
+    Unknown environment 0.0469236935 0.42897810 0.037453552 Inf 0.35557048 0.50238571
+ Controlled environment 0.0508340013 0.29748594 0.052884760 Inf 0.19383372 0.40113817
+    Unknown environment 0.0508340013 0.43073062 0.037395552 Inf 0.35743668 0.50402455
+ Controlled environment 0.0547443091 0.29991980 0.052803171 Inf 0.19642748 0.40341211
+    Unknown environment 0.0547443091 0.43248314 0.037337834 Inf 0.35930233 0.50566395
+ Controlled environment 0.0586546169 0.30235365 0.052721984 Inf 0.19902046 0.40568684
+    Unknown environment 0.0586546169 0.43423566 0.037280401 Inf 0.36116742 0.50730390
+ Controlled environment 0.0625649247 0.30478751 0.052641200 Inf 0.20161265 0.40796237
+    Unknown environment 0.0625649247 0.43598818 0.037223253 Inf 0.36303194 0.50894441
+ Controlled environment 0.0664752324 0.30722137 0.052560821 Inf 0.20420405 0.41023868
+    Unknown environment 0.0664752324 0.43774070 0.037166391 Inf 0.36489591 0.51058549
+ Controlled environment 0.0703855402 0.30965522 0.052480850 Inf 0.20679465 0.41251580
+    Unknown environment 0.0703855402 0.43949322 0.037109818 Inf 0.36675931 0.51222713
+ Controlled environment 0.0742958480 0.31208908 0.052401287 Inf 0.20938444 0.41479371
+    Unknown environment 0.0742958480 0.44124574 0.037053534 Inf 0.36862215 0.51386933
+ Controlled environment 0.0782061558 0.31452294 0.052322135 Inf 0.21197343 0.41707244
+    Unknown environment 0.0782061558 0.44299826 0.036997541 Inf 0.37048441 0.51551211
+ Controlled environment 0.0821164636 0.31695679 0.052243396 Inf 0.21456162 0.41935197
+    Unknown environment 0.0821164636 0.44475078 0.036941840 Inf 0.37234610 0.51715546
+ Controlled environment 0.0860267714 0.31939065 0.052165071 Inf 0.21714899 0.42163231
+    Unknown environment 0.0860267714 0.44650330 0.036886433 Inf 0.37420722 0.51879938
+ Controlled environment 0.0899370792 0.32182450 0.052087163 Inf 0.21973554 0.42391347
+    Unknown environment 0.0899370792 0.44825582 0.036831320 Inf 0.37606776 0.52044388
+ Controlled environment 0.0938473870 0.32425836 0.052009673 Inf 0.22232127 0.42619545
+    Unknown environment 0.0938473870 0.45000834 0.036776503 Inf 0.37792772 0.52208896
+ Controlled environment 0.0977576948 0.32669222 0.051932604 Inf 0.22490618 0.42847825
+    Unknown environment 0.0977576948 0.45176086 0.036721983 Inf 0.37978710 0.52373463
+ Controlled environment 0.1016680026 0.32912607 0.051855956 Inf 0.22749027 0.43076188
+    Unknown environment 0.1016680026 0.45351338 0.036667763 Inf 0.38164589 0.52538087
+ Controlled environment 0.1055783104 0.33155993 0.051779733 Inf 0.23007352 0.43304634
+    Unknown environment 0.1055783104 0.45526590 0.036613842 Inf 0.38350409 0.52702771
+ Controlled environment 0.1094886181 0.33399379 0.051703935 Inf 0.23265594 0.43533164
+    Unknown environment 0.1094886181 0.45701842 0.036560222 Inf 0.38536170 0.52867514
+ Controlled environment 0.1133989259 0.33642764 0.051628565 Inf 0.23523752 0.43761777
+    Unknown environment 0.1133989259 0.45877094 0.036506905 Inf 0.38721872 0.53032316
+ Controlled environment 0.1173092337 0.33886150 0.051553624 Inf 0.23781825 0.43990475
+    Unknown environment 0.1173092337 0.46052346 0.036453892 Inf 0.38907515 0.53197178
+ Controlled environment 0.1212195415 0.34129536 0.051479115 Inf 0.24039814 0.44219257
+    Unknown environment 0.1212195415 0.46227598 0.036401185 Inf 0.39093097 0.53362099
+ Controlled environment 0.1251298493 0.34372921 0.051405039 Inf 0.24297719 0.44448124
+    Unknown environment 0.1251298493 0.46402850 0.036348784 Inf 0.39278619 0.53527081
+ Controlled environment 0.1290401571 0.34616307 0.051331398 Inf 0.24555538 0.44677076
+    Unknown environment 0.1290401571 0.46578102 0.036296691 Inf 0.39464081 0.53692123
+ Controlled environment 0.1329504649 0.34859692 0.051258195 Inf 0.24813271 0.44906114
+    Unknown environment 0.1329504649 0.46753354 0.036244907 Inf 0.39649483 0.53857226
+ Controlled environment 0.1368607727 0.35103078 0.051185430 Inf 0.25070918 0.45135238
+    Unknown environment 0.1368607727 0.46928606 0.036193434 Inf 0.39834823 0.54022389
+ Controlled environment 0.1407710805 0.35346464 0.051113106 Inf 0.25328479 0.45364448
+    Unknown environment 0.1407710805 0.47103858 0.036142273 Inf 0.40020103 0.54187614
+ Controlled environment 0.1446813883 0.35589849 0.051041225 Inf 0.25585953 0.45593746
+    Unknown environment 0.1446813883 0.47279110 0.036091426 Inf 0.40205321 0.54352900
+ Controlled environment 0.1485916961 0.35833235 0.050969788 Inf 0.25843340 0.45823130
+    Unknown environment 0.1485916961 0.47454362 0.036040892 Inf 0.40390477 0.54518247
+ Controlled environment 0.1525020038 0.36076621 0.050898798 Inf 0.26100640 0.46052602
+    Unknown environment 0.1525020038 0.47629614 0.035990675 Inf 0.40575572 0.54683657
+ Controlled environment 0.1564123116 0.36320006 0.050828256 Inf 0.26357851 0.46282161
+    Unknown environment 0.1564123116 0.47804866 0.035940775 Inf 0.40760604 0.54849129
+ Controlled environment 0.1603226194 0.36563392 0.050758164 Inf 0.26614975 0.46511809
+    Unknown environment 0.1603226194 0.47980118 0.035891194 Inf 0.40945574 0.55014663
+ Controlled environment 0.1642329272 0.36806778 0.050688524 Inf 0.26872009 0.46741546
+    Unknown environment 0.1642329272 0.48155370 0.035841932 Inf 0.41130481 0.55180260
+ Controlled environment 0.1681432350 0.37050163 0.050619339 Inf 0.27128955 0.46971371
+    Unknown environment 0.1681432350 0.48330622 0.035792992 Inf 0.41315325 0.55345920
+ Controlled environment 0.1720535428 0.37293549 0.050550608 Inf 0.27385812 0.47201286
+    Unknown environment 0.1720535428 0.48505874 0.035744374 Inf 0.41500106 0.55511643
+ Controlled environment 0.1759638506 0.37536934 0.050482336 Inf 0.27642578 0.47431290
+    Unknown environment 0.1759638506 0.48681126 0.035696080 Inf 0.41684823 0.55677430
+ Controlled environment 0.1798741584 0.37780320 0.050414523 Inf 0.27899255 0.47661385
+    Unknown environment 0.1798741584 0.48856378 0.035648112 Inf 0.41869477 0.55843280
+ Controlled environment 0.1837844662 0.38023706 0.050347171 Inf 0.28155841 0.47891570
+    Unknown environment 0.1837844662 0.49031631 0.035600469 Inf 0.42054067 0.56009194
+ Controlled environment 0.1876947740 0.38267091 0.050280283 Inf 0.28412337 0.48121846
+    Unknown environment 0.1876947740 0.49206883 0.035553155 Inf 0.42238592 0.56175173
+ Controlled environment 0.1916050818 0.38510477 0.050213860 Inf 0.28668741 0.48352213
+    Unknown environment 0.1916050818 0.49382135 0.035506170 Inf 0.42423053 0.56341216
+ Controlled environment 0.1955153895 0.38753863 0.050147903 Inf 0.28925054 0.48582671
+    Unknown environment 0.1955153895 0.49557387 0.035459515 Inf 0.42607449 0.56507324
+ Controlled environment 0.1994256973 0.38997248 0.050082415 Inf 0.29181275 0.48813221
+    Unknown environment 0.1994256973 0.49732639 0.035413192 Inf 0.42791781 0.56673497
+ Controlled environment 0.2033360051 0.39240634 0.050017398 Inf 0.29437404 0.49043864
+    Unknown environment 0.2033360051 0.49907891 0.035367202 Inf 0.42976046 0.56839735
+ Controlled environment 0.2072463129 0.39484020 0.049952853 Inf 0.29693440 0.49274599
+    Unknown environment 0.2072463129 0.50083143 0.035321546 Inf 0.43160247 0.57006038
+ Controlled environment 0.2111566207 0.39727405 0.049888783 Inf 0.29949383 0.49505427
+    Unknown environment 0.2111566207 0.50258395 0.035276226 Inf 0.43344381 0.57172408
+ Controlled environment 0.2150669285 0.39970791 0.049825189 Inf 0.30205233 0.49736348
+    Unknown environment 0.2150669285 0.50433647 0.035231243 Inf 0.43528450 0.57338843
+ Controlled environment 0.2189772363 0.40214176 0.049762072 Inf 0.30460990 0.49967363
+    Unknown environment 0.2189772363 0.50608899 0.035186598 Inf 0.43712452 0.57505345
+ Controlled environment 0.2228875441 0.40457562 0.049699435 Inf 0.30716652 0.50198472
+    Unknown environment 0.2228875441 0.50784151 0.035142292 Inf 0.43896388 0.57671913
+ Controlled environment 0.2267978519 0.40700948 0.049637280 Inf 0.30972220 0.50429676
+    Unknown environment 0.2267978519 0.50959403 0.035098327 Inf 0.44080257 0.57838549
+ Controlled environment 0.2307081597 0.40944333 0.049575608 Inf 0.31227693 0.50660974
+    Unknown environment 0.2307081597 0.51134655 0.035054705 Inf 0.44264059 0.58005251
+ Controlled environment 0.2346184675 0.41187719 0.049514421 Inf 0.31483071 0.50892367
+    Unknown environment 0.2346184675 0.51309907 0.035011425 Inf 0.44447794 0.58172020
+ Controlled environment 0.2385287752 0.41431105 0.049453722 Inf 0.31738353 0.51123856
+    Unknown environment 0.2385287752 0.51485159 0.034968491 Inf 0.44631461 0.58338857
+ Controlled environment 0.2424390830 0.41674490 0.049393511 Inf 0.31993540 0.51355440
+    Unknown environment 0.2424390830 0.51660411 0.034925902 Inf 0.44815060 0.58505762
+ Controlled environment 0.2463493908 0.41917876 0.049333790 Inf 0.32248631 0.51587121
+    Unknown environment 0.2463493908 0.51835663 0.034883660 Inf 0.44998591 0.58672735
+ Controlled environment 0.2502596986 0.42161262 0.049274562 Inf 0.32503625 0.51818898
+    Unknown environment 0.2502596986 0.52010915 0.034841767 Inf 0.45182054 0.58839776
+ Controlled environment 0.2541700064 0.42404647 0.049215828 Inf 0.32758522 0.52050772
+    Unknown environment 0.2541700064 0.52186167 0.034800224 Inf 0.45365448 0.59006885
+ Controlled environment 0.2580803142 0.42648033 0.049157590 Inf 0.33013322 0.52282743
+    Unknown environment 0.2580803142 0.52361419 0.034759031 Inf 0.45548774 0.59174064
+ Controlled environment 0.2619906220 0.42891418 0.049099849 Inf 0.33268025 0.52514812
+    Unknown environment 0.2619906220 0.52536671 0.034718191 Inf 0.45732031 0.59341311
+ Controlled environment 0.2659009298 0.43134804 0.049042608 Inf 0.33522630 0.52746979
+    Unknown environment 0.2659009298 0.52711923 0.034677704 Inf 0.45915218 0.59508628
+ Controlled environment 0.2698112376 0.43378190 0.048985868 Inf 0.33777136 0.52979243
+    Unknown environment 0.2698112376 0.52887175 0.034637572 Inf 0.46098336 0.59676014
+ Controlled environment 0.2737215454 0.43621575 0.048929631 Inf 0.34031544 0.53211607
+    Unknown environment 0.2737215454 0.53062427 0.034597796 Inf 0.46281384 0.59843470
+ [ reached 'max' / getOption("max.print") -- omitted 258 rows ]
+
+15_curve_log_scale_separate.csv
+======================================================================
+              condition        log_d     emmean          SE  df  asymp.LCL  asymp.UCL
+ Controlled environment 0.0000000000 0.26444357 0.047079732 Inf 0.17216899 0.35671815
+    Unknown environment 0.0000000000 0.40659919 0.040332552 Inf 0.32754884 0.48564954
+ Controlled environment 0.0039103078 0.26688605 0.047031225 Inf 0.17470654 0.35906556
+    Unknown environment 0.0039103078 0.40835986 0.040259699 Inf 0.32945230 0.48726742
+ Controlled environment 0.0078206156 0.26932853 0.046983201 Inf 0.17724315 0.36141392
+    Unknown environment 0.0078206156 0.41012052 0.040187081 Inf 0.33135529 0.48888575
+ Controlled environment 0.0117309234 0.27177102 0.046935663 Inf 0.17977881 0.36376322
+    Unknown environment 0.0117309234 0.41188119 0.040114701 Inf 0.33325782 0.49050456
+ Controlled environment 0.0156412312 0.27421350 0.046888610 Inf 0.18231351 0.36611349
+    Unknown environment 0.0156412312 0.41364185 0.040042559 Inf 0.33515988 0.49212383
+ Controlled environment 0.0195515390 0.27665598 0.046842046 Inf 0.18484726 0.36846471
+    Unknown environment 0.0195515390 0.41540252 0.039970656 Inf 0.33706147 0.49374357
+ Controlled environment 0.0234618467 0.27909846 0.046795972 Inf 0.18738004 0.37081688
+    Unknown environment 0.0234618467 0.41716319 0.039898994 Inf 0.33896259 0.49536378
+ Controlled environment 0.0273721545 0.28154095 0.046750388 Inf 0.18991187 0.37317002
+    Unknown environment 0.0273721545 0.41892385 0.039827574 Inf 0.34086324 0.49698446
+ Controlled environment 0.0312824623 0.28398343 0.046705297 Inf 0.19244273 0.37552413
+    Unknown environment 0.0312824623 0.42068452 0.039756398 Inf 0.34276341 0.49860563
+ Controlled environment 0.0351927701 0.28642591 0.046660699 Inf 0.19497262 0.37787920
+    Unknown environment 0.0351927701 0.42244518 0.039685466 Inf 0.34466310 0.50022727
+ Controlled environment 0.0391030779 0.28886839 0.046616597 Inf 0.19750154 0.38023524
+    Unknown environment 0.0391030779 0.42420585 0.039614781 Inf 0.34656231 0.50184939
+ Controlled environment 0.0430133857 0.29131088 0.046572991 Inf 0.20002949 0.38259226
+    Unknown environment 0.0430133857 0.42596652 0.039544343 Inf 0.34846103 0.50347200
+ Controlled environment 0.0469236935 0.29375336 0.046529884 Inf 0.20255646 0.38495025
+    Unknown environment 0.0469236935 0.42772718 0.039474153 Inf 0.35035926 0.50509510
+ Controlled environment 0.0508340013 0.29619584 0.046487276 Inf 0.20508245 0.38730923
+    Unknown environment 0.0508340013 0.42948785 0.039404214 Inf 0.35225701 0.50671869
+ Controlled environment 0.0547443091 0.29863832 0.046445168 Inf 0.20760747 0.38966918
+    Unknown environment 0.0547443091 0.43124851 0.039334526 Inf 0.35415426 0.50834277
+ Controlled environment 0.0586546169 0.30108081 0.046403563 Inf 0.21013149 0.39203012
+    Unknown environment 0.0586546169 0.43300918 0.039265091 Inf 0.35605102 0.50996734
+ Controlled environment 0.0625649247 0.30352329 0.046362461 Inf 0.21265453 0.39439204
+    Unknown environment 0.0625649247 0.43476985 0.039195910 Inf 0.35794727 0.51159242
+ Controlled environment 0.0664752324 0.30596577 0.046321864 Inf 0.21517659 0.39675496
+    Unknown environment 0.0664752324 0.43653051 0.039126984 Inf 0.35984303 0.51321799
+ Controlled environment 0.0703855402 0.30840825 0.046281773 Inf 0.21769764 0.39911886
+    Unknown environment 0.0703855402 0.43829118 0.039058315 Inf 0.36173829 0.51484407
+ Controlled environment 0.0742958480 0.31085074 0.046242190 Inf 0.22021771 0.40148376
+    Unknown environment 0.0742958480 0.44005184 0.038989904 Inf 0.36363304 0.51647065
+ Controlled environment 0.0782061558 0.31329322 0.046203116 Inf 0.22273678 0.40384966
+    Unknown environment 0.0782061558 0.44181251 0.038921752 Inf 0.36552728 0.51809774
+ Controlled environment 0.0821164636 0.31573570 0.046164551 Inf 0.22525484 0.40621656
+    Unknown environment 0.0821164636 0.44357317 0.038853861 Inf 0.36742101 0.51972534
+ Controlled environment 0.0860267714 0.31817818 0.046126498 Inf 0.22777191 0.40858446
+    Unknown environment 0.0860267714 0.44533384 0.038786233 Inf 0.36931422 0.52135346
+ Controlled environment 0.0899370792 0.32062067 0.046088958 Inf 0.23028797 0.41095336
+    Unknown environment 0.0899370792 0.44709451 0.038718868 Inf 0.37120692 0.52298209
+ Controlled environment 0.0938473870 0.32306315 0.046051931 Inf 0.23280302 0.41332327
+    Unknown environment 0.0938473870 0.44885517 0.038651768 Inf 0.37309910 0.52461125
+ Controlled environment 0.0977576948 0.32550563 0.046015420 Inf 0.23531706 0.41569419
+    Unknown environment 0.0977576948 0.45061584 0.038584935 Inf 0.37499076 0.52624092
+ Controlled environment 0.1016680026 0.32794811 0.045979424 Inf 0.23783010 0.41806613
+    Unknown environment 0.1016680026 0.45237650 0.038518369 Inf 0.37688189 0.52787112
+ Controlled environment 0.1055783104 0.33039059 0.045943947 Inf 0.24034211 0.42043908
+    Unknown environment 0.1055783104 0.45413717 0.038452072 Inf 0.37877249 0.52950185
+ Controlled environment 0.1094886181 0.33283308 0.045908988 Inf 0.24285311 0.42281304
+    Unknown environment 0.1094886181 0.45589784 0.038386046 Inf 0.38066257 0.53113310
+ Controlled environment 0.1133989259 0.33527556 0.045874549 Inf 0.24536310 0.42518802
+    Unknown environment 0.1133989259 0.45765850 0.038320292 Inf 0.38255211 0.53276489
+ Controlled environment 0.1173092337 0.33771804 0.045840632 Inf 0.24787206 0.42756403
+    Unknown environment 0.1173092337 0.45941917 0.038254811 Inf 0.38444112 0.53439722
+ Controlled environment 0.1212195415 0.34016052 0.045807236 Inf 0.25037999 0.42994106
+    Unknown environment 0.1212195415 0.46117983 0.038189604 Inf 0.38632959 0.53603008
+ Controlled environment 0.1251298493 0.34260301 0.045774364 Inf 0.25288690 0.43231911
+    Unknown environment 0.1251298493 0.46294050 0.038124674 Inf 0.38821751 0.53766349
+ Controlled environment 0.1290401571 0.34504549 0.045742017 Inf 0.25539278 0.43469819
+    Unknown environment 0.1290401571 0.46470117 0.038060021 Inf 0.39010490 0.53929744
+ Controlled environment 0.1329504649 0.34748797 0.045710195 Inf 0.25789764 0.43707831
+    Unknown environment 0.1329504649 0.46646183 0.037995648 Inf 0.39199173 0.54093193
+ Controlled environment 0.1368607727 0.34993045 0.045678900 Inf 0.26040146 0.43945945
+    Unknown environment 0.1368607727 0.46822250 0.037931554 Inf 0.39387802 0.54256698
+ Controlled environment 0.1407710805 0.35237294 0.045648133 Inf 0.26290424 0.44184163
+    Unknown environment 0.1407710805 0.46998316 0.037867743 Inf 0.39576375 0.54420258
+ Controlled environment 0.1446813883 0.35481542 0.045617894 Inf 0.26540599 0.44422485
+    Unknown environment 0.1446813883 0.47174383 0.037804215 Inf 0.39764893 0.54583873
+ Controlled environment 0.1485916961 0.35725790 0.045588186 Inf 0.26790670 0.44660910
+    Unknown environment 0.1485916961 0.47350450 0.037740971 Inf 0.39953355 0.54747544
+ Controlled environment 0.1525020038 0.35970038 0.045559009 Inf 0.27040637 0.44899440
+    Unknown environment 0.1525020038 0.47526516 0.037678014 Inf 0.40141761 0.54911271
+ Controlled environment 0.1564123116 0.36214287 0.045530363 Inf 0.27290499 0.45138074
+    Unknown environment 0.1564123116 0.47702583 0.037615344 Inf 0.40330111 0.55075055
+ Controlled environment 0.1603226194 0.36458535 0.045502251 Inf 0.27540258 0.45376812
+    Unknown environment 0.1603226194 0.47878649 0.037552963 Inf 0.40518404 0.55238895
+ Controlled environment 0.1642329272 0.36702783 0.045474673 Inf 0.27789911 0.45615655
+    Unknown environment 0.1642329272 0.48054716 0.037490872 Inf 0.40706640 0.55402792
+ Controlled environment 0.1681432350 0.36947031 0.045447629 Inf 0.28039460 0.45854603
+    Unknown environment 0.1681432350 0.48230783 0.037429073 Inf 0.40894819 0.55566746
+ Controlled environment 0.1720535428 0.37191280 0.045421122 Inf 0.28288903 0.46093656
+    Unknown environment 0.1720535428 0.48406849 0.037367568 Inf 0.41082940 0.55730758
+ Controlled environment 0.1759638506 0.37435528 0.045395152 Inf 0.28538242 0.46332814
+    Unknown environment 0.1759638506 0.48582916 0.037306357 Inf 0.41271004 0.55894827
+ Controlled environment 0.1798741584 0.37679776 0.045369719 Inf 0.28787475 0.46572078
+    Unknown environment 0.1798741584 0.48758982 0.037245443 Inf 0.41459010 0.56058955
+ Controlled environment 0.1837844662 0.37924024 0.045344825 Inf 0.29036602 0.46811447
+    Unknown environment 0.1837844662 0.48935049 0.037184826 Inf 0.41646957 0.56223141
+ Controlled environment 0.1876947740 0.38168273 0.045320471 Inf 0.29285624 0.47050922
+    Unknown environment 0.1876947740 0.49111116 0.037124508 Inf 0.41834846 0.56387385
+ Controlled environment 0.1916050818 0.38412521 0.045296657 Inf 0.29534539 0.47290502
+    Unknown environment 0.1916050818 0.49287182 0.037064491 Inf 0.42022675 0.56551689
+ Controlled environment 0.1955153895 0.38656769 0.045273384 Inf 0.29783349 0.47530189
+    Unknown environment 0.1955153895 0.49463249 0.037004776 Inf 0.42210446 0.56716052
+ Controlled environment 0.1994256973 0.38901017 0.045250654 Inf 0.30032052 0.47769982
+    Unknown environment 0.1994256973 0.49639315 0.036945364 Inf 0.42398157 0.56880474
+ Controlled environment 0.2033360051 0.39145266 0.045228466 Inf 0.30280649 0.48009882
+    Unknown environment 0.2033360051 0.49815382 0.036886258 Inf 0.42585808 0.57044956
+ Controlled environment 0.2072463129 0.39389514 0.045206823 Inf 0.30529139 0.48249888
+    Unknown environment 0.2072463129 0.49991449 0.036827458 Inf 0.42773399 0.57209498
+ Controlled environment 0.2111566207 0.39633762 0.045185724 Inf 0.30777523 0.48490001
+    Unknown environment 0.2111566207 0.50167515 0.036768965 Inf 0.42960930 0.57374100
+ Controlled environment 0.2150669285 0.39878010 0.045165170 Inf 0.31025800 0.48730221
+    Unknown environment 0.2150669285 0.50343582 0.036710783 Inf 0.43148401 0.57538763
+ Controlled environment 0.2189772363 0.40122258 0.045145162 Inf 0.31273969 0.48970548
+    Unknown environment 0.2189772363 0.50519648 0.036652911 Inf 0.43335810 0.57703487
+ Controlled environment 0.2228875441 0.40366507 0.045125701 Inf 0.31522032 0.49210982
+    Unknown environment 0.2228875441 0.50695715 0.036595351 Inf 0.43523158 0.57868272
+ Controlled environment 0.2267978519 0.40610755 0.045106788 Inf 0.31769987 0.49451523
+    Unknown environment 0.2267978519 0.50871782 0.036538105 Inf 0.43710445 0.58033119
+ Controlled environment 0.2307081597 0.40855003 0.045088422 Inf 0.32017835 0.49692172
+    Unknown environment 0.2307081597 0.51047848 0.036481174 Inf 0.43897669 0.58198027
+ Controlled environment 0.2346184675 0.41099251 0.045070606 Inf 0.32265575 0.49932928
+    Unknown environment 0.2346184675 0.51223915 0.036424561 Inf 0.44084832 0.58362997
+ Controlled environment 0.2385287752 0.41343500 0.045053339 Inf 0.32513208 0.50173792
+    Unknown environment 0.2385287752 0.51399981 0.036368265 Inf 0.44271932 0.58528030
+ Controlled environment 0.2424390830 0.41587748 0.045036622 Inf 0.32760732 0.50414764
+    Unknown environment 0.2424390830 0.51576048 0.036312289 Inf 0.44458970 0.58693126
+ Controlled environment 0.2463493908 0.41831996 0.045020456 Inf 0.33008149 0.50655843
+    Unknown environment 0.2463493908 0.51752114 0.036256635 Inf 0.44645945 0.58858284
+ Controlled environment 0.2502596986 0.42076244 0.045004841 Inf 0.33255458 0.50897031
+    Unknown environment 0.2502596986 0.51928181 0.036201303 Inf 0.44832856 0.59023506
+ Controlled environment 0.2541700064 0.42320493 0.044989779 Inf 0.33502658 0.51138327
+    Unknown environment 0.2541700064 0.52104248 0.036146295 Inf 0.45019704 0.59188791
+ Controlled environment 0.2580803142 0.42564741 0.044975268 Inf 0.33749750 0.51379732
+    Unknown environment 0.2580803142 0.52280314 0.036091613 Inf 0.45206488 0.59354140
+ Controlled environment 0.2619906220 0.42808989 0.044961311 Inf 0.33996734 0.51621244
+    Unknown environment 0.2619906220 0.52456381 0.036037258 Inf 0.45393208 0.59519554
+ Controlled environment 0.2659009298 0.43053237 0.044947907 Inf 0.34243609 0.51862865
+    Unknown environment 0.2659009298 0.52632447 0.035983232 Inf 0.45579864 0.59685031
+ Controlled environment 0.2698112376 0.43297486 0.044935057 Inf 0.34490376 0.52104595
+    Unknown environment 0.2698112376 0.52808514 0.035929535 Inf 0.45766455 0.59850574
+ Controlled environment 0.2737215454 0.43541734 0.044922762 Inf 0.34737034 0.52346433
+    Unknown environment 0.2737215454 0.52984581 0.035876171 Inf 0.45952980 0.60016181
+ [ reached 'max' / getOption("max.print") -- omitted 258 rows ]
+
+17_mean_structure.csv
+======================================================================
+       model valid        AIC        BIC    logLik warnings error
+       power  TRUE -793.49535 -754.88791 405.74768       NA    NA
+   quadratic  TRUE -881.64172 -834.45485 451.82086       NA    NA
+ categorical  TRUE -939.80881 -866.88365 486.90441       NA    NA
+    additive  TRUE -784.24843 -749.93070 400.12421       NA    NA
+
+18_mean_LRT.csv
+======================================================================
+                    test      chisq df             p
+      quadratic_vs_power  92.146372  2 9.7874521e-21
+    categorical_vs_power 162.313461  8 5.2487091e-31
+ interaction_vs_additive  11.246926  1 7.9755011e-04
+
+19_variability_candidates_absolute_deviation.csv
+======================================================================
+         model valid         AIC         BIC    logLik warnings error
+   gaussian_RI  TRUE  -839.38354  -813.64525 425.69177       NA    NA
+   gaussian_RS  TRUE -1011.99543  -977.67771 513.99772       NA    NA
+ gaussian_DIAG  TRUE  -991.63256  -961.60455 502.81628       NA    NA
+    tweedie_RI  TRUE  -975.24396  -945.21595 494.62198       NA    NA
+    tweedie_RS  TRUE -1089.29624 -1050.68880 553.64812       NA    NA
+  tweedie_DIAG  TRUE -1081.29194 -1046.97422 548.64597       NA    NA
+
+19_variability_candidates_inter.csv
+======================================================================
+         model valid        AIC        BIC     logLik warnings error
+   gaussian_RI  TRUE -1202.2985 -1176.5602  607.14927       NA    NA
+   gaussian_RS  TRUE -1369.4786 -1335.1609  692.73929       NA    NA
+ gaussian_DIAG  TRUE -1333.9799 -1303.9519  673.98995       NA    NA
+    tweedie_RI  TRUE -2449.2974 -2419.2694 1231.64872       NA    NA
+    tweedie_RS  TRUE -2574.0791 -2535.4717 1296.03955       NA    NA
+  tweedie_DIAG  TRUE -2570.4574 -2536.1397 1293.22870       NA    NA
+
+19_variability_candidates_intra.csv
+======================================================================
+         model valid        AIC        BIC    logLik
+   gaussian_RI  TRUE -2002.5585 -1976.8313 1007.2792
+   gaussian_RS FALSE         NA         NA        NA
+ gaussian_DIAG  TRUE -2000.5585 -1970.5435 1007.2792
+    tweedie_RI  TRUE -3134.4425 -3104.4275 1574.2213
+    tweedie_RS  TRUE -3146.4091 -3107.8184 1582.2045
+  tweedie_DIAG  TRUE -3142.6254 -3108.3225 1579.3127
+                                                                                                                                                                                                  warnings
+                                                                                                                                                                                                          
+ Model convergence problem; non-positive-definite Hessian matrix. See vignette('troubleshooting') | Model convergence problem; singular convergence (7). See vignette('troubleshooting'), help('diagnose')
+                                                                                                                                                                                                          
+                                                                                                                                                                                                          
+                                                                                                                                                                                                          
+                                                                                                                                                                                                          
+ error
+    NA
+    NA
+    NA
+    NA
+    NA
+    NA
+
+20_selected_absolute_deviation_gaussian.csv
+======================================================================
+       model valid        AIC        BIC    logLik warnings error
+ gaussian_RS  TRUE -1011.9954 -977.67771 513.99772       NA    NA
+
+20_selected_absolute_deviation_tweedie.csv
+======================================================================
+      model valid        AIC        BIC    logLik warnings error
+ tweedie_RS  TRUE -1089.2962 -1050.6888 553.64812       NA    NA
+
+20_selected_inter_gaussian.csv
+======================================================================
+       model valid        AIC        BIC    logLik warnings error
+ gaussian_RS  TRUE -1369.4786 -1335.1609 692.73929       NA    NA
+
+20_selected_inter_tweedie.csv
+======================================================================
+      model valid        AIC        BIC    logLik warnings error
+ tweedie_RS  TRUE -2574.0791 -2535.4717 1296.0396       NA    NA
+
+20_selected_intra_gaussian.csv
+======================================================================
+       model valid        AIC        BIC    logLik warnings error
+ gaussian_RI  TRUE -2002.5585 -1976.8313 1007.2792       NA    NA
+
+20_selected_intra_tweedie.csv
+======================================================================
+      model valid        AIC        BIC    logLik warnings error
+ tweedie_RS  TRUE -3146.4091 -3107.8184 1582.2045       NA    NA
+
+21_Wald_absolute_deviation_gaussian.csv
+======================================================================
+          effect       Chisq Df    Pr..Chisq.
+     (Intercept) 114.3414724  1 1.0969438e-26
+           log_d   2.0410772  1 1.5310119e-01
+       condition   4.8376639  1 2.7844591e-02
+ log_d:condition   5.3018625  1 2.1302634e-02
+
+21_Wald_absolute_deviation_tweedie.csv
+======================================================================
+          effect       Chisq Df    Pr..Chisq.
+     (Intercept) 350.8679899  1 2.7423518e-78
+           log_d   4.5081941  1 3.3732837e-02
+       condition   4.8785079  1 2.7193116e-02
+ log_d:condition   1.6860992  1 1.9411599e-01
+
+21_Wald_inter_gaussian.csv
+======================================================================
+          effect      Chisq Df       Pr..Chisq.
+     (Intercept) 28.1349268  1 0.00000011314543
+           log_d  1.3752504  1 0.24091183184771
+       condition  2.6604609  1 0.10287092133247
+ log_d:condition  5.0885681  1 0.02408407006435
+
+21_Wald_inter_tweedie.csv
+======================================================================
+          effect       Chisq Df    Pr..Chisq.
+     (Intercept) 419.0697977  1 3.8897020e-93
+           log_d   7.7833075  1 5.2731169e-03
+       condition   7.1588776  1 7.4593861e-03
+ log_d:condition   2.8811217  1 8.9623569e-02
+
+21_Wald_intra_gaussian.csv
+======================================================================
+          effect      Chisq Df    Pr..Chisq.
+     (Intercept) 68.5799165  1 1.2183864e-16
+           log_d 15.0956167  1 1.0220032e-04
+       condition  2.0967498  1 1.4761263e-01
+ log_d:condition  1.1438630  1 2.8483753e-01
+
+21_Wald_intra_tweedie.csv
+======================================================================
+          effect       Chisq Df     Pr..Chisq.
+     (Intercept) 796.3113677  1 3.4200975e-175
+           log_d  26.4003968  1  2.7748348e-07
+       condition   2.5645264  1  1.0928528e-01
+ log_d:condition   0.5911419  1  4.4197789e-01
+
+22_distance_absolute_deviation_gaussian.csv
+======================================================================
+                                     contrast      log_d      estimate          SE  df    asymp.LCL     asymp.UCL
+ Controlled environment - Unknown environment 0.00000000 -0.0899038615 0.040875257 Inf -0.170017894 -0.0097898294
+ Controlled environment - Unknown environment 0.30103000 -0.0529745766 0.034861944 Inf -0.121302732  0.0153535789
+ Controlled environment - Unknown environment 0.47712125 -0.0313723298 0.034459098 Inf -0.098910921  0.0361662612
+ Controlled environment - Unknown environment 0.60205999 -0.0160452917 0.035698373 Inf -0.086012818  0.0539222346
+ Controlled environment - Unknown environment 0.69897000 -0.0041567174 0.037454504 Inf -0.077566196  0.0692527609
+ Controlled environment - Unknown environment 0.77815125  0.0055569551 0.039336779 Inf -0.071541716  0.0826556257
+     z.ratio     p.value     p_holm
+ -2.19946901 0.027844591 0.16706754
+ -1.51955313 0.128623327 0.64311663
+ -0.91042226 0.362599864 1.00000000
+ -0.44946843 0.653093780 1.00000000
+ -0.11098044 0.911631855 1.00000000
+  0.14126614 0.887659695 1.00000000
+
+22_distance_absolute_deviation_tweedie.csv
+======================================================================
+                                     contrast      log_d     estimate          SE  df    asymp.LCL     asymp.UCL
+ Controlled environment - Unknown environment 0.00000000 -0.070633508 0.030749428 Inf -0.130901280 -0.0103657370
+ Controlled environment - Unknown environment 0.30103000 -0.046049543 0.024501011 Inf -0.094070643  0.0019715567
+ Controlled environment - Unknown environment 0.47712125 -0.033594023 0.024322114 Inf -0.081264491  0.0140764450
+ Controlled environment - Unknown environment 0.60205999 -0.025530477 0.025403167 Inf -0.075319769  0.0242588147
+ Controlled environment - Unknown environment 0.69897000 -0.019687877 0.026719001 Inf -0.072056158  0.0326804031
+ Controlled environment - Unknown environment 0.77815125 -0.015167311 0.028007822 Inf -0.070061634  0.0397270115
+     z.ratio     p.value     p_holm
+ -2.29706739 0.021614926 0.12968955
+ -1.87949560 0.060176853 0.30088427
+ -1.38121310 0.167213447 0.66885379
+ -1.00501160 0.314891265 0.94467380
+ -0.73684929 0.461214003 0.94467380
+ -0.54153841 0.588136534 0.94467380
+
+22_distance_inter_gaussian.csv
+======================================================================
+                                     contrast      log_d      estimate          SE  df    asymp.LCL   asymp.UCL
+ Controlled environment - Unknown environment 0.00000000 -0.0507816298 0.031133518 Inf -0.111802203 0.010238944
+ Controlled environment - Unknown environment 0.30103000 -0.0248248329 0.025298637 Inf -0.074409251 0.024759585
+ Controlled environment - Unknown environment 0.47712125 -0.0096410800 0.023878163 Inf -0.056441420 0.037159260
+ Controlled environment - Unknown environment 0.60205999  0.0011319641 0.023990780 Inf -0.045889101 0.048153029
+ Controlled environment - Unknown environment 0.69897000  0.0094881863 0.024721494 Inf -0.038965051 0.057941423
+ Controlled environment - Unknown environment 0.77815125  0.0163157169 0.025702293 Inf -0.034059852 0.066691286
+      z.ratio    p.value     p_holm
+ -1.631091939 0.10287092 0.61722553
+ -0.981271541 0.32645885 1.00000000
+ -0.403761375 0.68638820 1.00000000
+  0.047183295 0.96236714 1.00000000
+  0.383803115 0.70112438 1.00000000
+  0.634796155 0.52556137 1.00000000
+
+22_distance_inter_tweedie.csv
+======================================================================
+                                     contrast      log_d      estimate           SE  df    asymp.LCL      asymp.UCL
+ Controlled environment - Unknown environment 0.00000000 -0.0323464540 0.0120008022 Inf -0.055867594 -0.00882531393
+ Controlled environment - Unknown environment 0.30103000 -0.0175025240 0.0084625216 Inf -0.034088762 -0.00091628645
+ Controlled environment - Unknown environment 0.47712125 -0.0111939485 0.0079107334 Inf -0.026698701  0.00431080397
+ Controlled environment - Unknown environment 0.60205999 -0.0075467978 0.0078939358 Inf -0.023018628  0.00792503214
+ Controlled environment - Unknown environment 0.69897000 -0.0051201433 0.0080038734 Inf -0.020807447  0.01056716036
+ Controlled environment - Unknown environment 0.77815125 -0.0033679452 0.0081425016 Inf -0.019326955  0.01259106472
+     z.ratio      p.value      p_holm
+ -2.69535765 0.0070313114 0.042187869
+ -2.06823980 0.0386174792 0.193087396
+ -1.41503297 0.1570588297 0.628235319
+ -0.95602472 0.3390597446 1.000000000
+ -0.63970818 0.5223623346 1.000000000
+ -0.41362536 0.6791484948 1.000000000
+
+22_distance_intra_gaussian.csv
+======================================================================
+                                     contrast      log_d      estimate           SE  df     asymp.LCL   asymp.UCL
+ Controlled environment - Unknown environment 0.00000000 0.01093044065 0.0075485645 Inf -0.0038644738 0.025725355
+ Controlled environment - Unknown environment 0.30103000 0.00697580994 0.0051995915 Inf -0.0032152020 0.017166822
+ Controlled environment - Unknown environment 0.47712125 0.00466249927 0.0047111658 Inf -0.0045712159 0.013896214
+ Controlled environment - Unknown environment 0.60205999 0.00302117922 0.0049431814 Inf -0.0066672783 0.012709637
+ Controlled environment - Unknown environment 0.69897000 0.00174807249 0.0054236717 Inf -0.0088821286 0.012378274
+ Controlled environment - Unknown environment 0.77815125 0.00070786855 0.0059657189 Inf -0.0109847257 0.012400463
+    z.ratio    p.value     p_holm
+ 1.44801580 0.14761263 0.88567578
+ 1.34160732 0.17972335 0.89861676
+ 0.98966997 0.32233546 1.00000000
+ 0.61118114 0.54107967 1.00000000
+ 0.32230426 0.74722220 1.00000000
+ 0.11865603 0.90554787 1.00000000
+
+22_distance_intra_tweedie.csv
+======================================================================
+                                     contrast      log_d     estimate           SE  df     asymp.LCL    asymp.UCL
+ Controlled environment - Unknown environment 0.00000000 0.0088871201 0.0061274450 Inf -0.0031224515 0.0208966917
+ Controlled environment - Unknown environment 0.30103000 0.0051052222 0.0034511061 Inf -0.0016588215 0.0118692658
+ Controlled environment - Unknown environment 0.47712125 0.0035768352 0.0027447553 Inf -0.0018027865 0.0089564568
+ Controlled environment - Unknown environment 0.60205999 0.0027224833 0.0024930686 Inf -0.0021638413 0.0076088079
+ Controlled environment - Unknown environment 0.69897000 0.0021686179 0.0023852566 Inf -0.0025063990 0.0068436349
+ Controlled environment - Unknown environment 0.77815125 0.0017771761 0.0023307315 Inf -0.0027909736 0.0063453259
+    z.ratio    p.value     p_holm
+ 1.45037941 0.14695275 0.83436048
+ 1.47930027 0.13906008 0.83436048
+ 1.30315263 0.19252266 0.83436048
+ 1.09202103 0.27482386 0.83436048
+ 0.90917597 0.36325725 0.83436048
+ 0.76249717 0.44576333 0.83436048
+
+23_predictions_absolute_deviation_gaussian.csv
+======================================================================
+              condition      log_d     emmean          SE  df  asymp.LCL  asymp.UCL
+ Controlled environment 0.00000000 0.17358880 0.033400878 Inf 0.10812428 0.23905332
+    Unknown environment 0.00000000 0.26349266 0.023562004 Inf 0.21731198 0.30967334
+ Controlled environment 0.30103000 0.18059683 0.028472872 Inf 0.12479102 0.23640263
+    Unknown environment 0.30103000 0.23357140 0.020115932 Inf 0.19414490 0.27299791
+ Controlled environment 0.47712125 0.18469626 0.028137418 Inf 0.12954793 0.23984458
+    Unknown environment 0.47712125 0.21606859 0.019892590 Inf 0.17707983 0.25505735
+ Controlled environment 0.60205999 0.18760485 0.029147628 Inf 0.13047655 0.24473315
+    Unknown environment 0.60205999 0.20365014 0.020610425 Inf 0.16325445 0.24404584
+ Controlled environment 0.69897000 0.18986093 0.030581926 Inf 0.12992146 0.24980041
+    Unknown environment 0.69897000 0.19401765 0.021623729 Inf 0.15163592 0.23639938
+ Controlled environment 0.77815125 0.19170428 0.032120097 Inf 0.12875005 0.25465852
+    Unknown environment 0.77815125 0.18614733 0.022708623 Inf 0.14163925 0.23065541
+
+23_predictions_absolute_deviation_tweedie.csv
+======================================================================
+              condition      log_d   response          SE  df   asymp.LCL  asymp.UCL
+ Controlled environment 0.00000000 0.13626359 0.021238948 Inf 0.094636016 0.17789116
+    Unknown environment 0.00000000 0.20689710 0.022408180 Inf 0.162977871 0.25081632
+ Controlled environment 0.30103000 0.13117793 0.017815251 Inf 0.096260681 0.16609518
+    Unknown environment 0.30103000 0.17722747 0.016880657 Inf 0.144141995 0.21031295
+ Controlled environment 0.47712125 0.12829146 0.018209645 Inf 0.092601215 0.16398171
+    Unknown environment 0.47712125 0.16188549 0.016159195 Inf 0.130214045 0.19355693
+ Controlled environment 0.60205999 0.12628208 0.019419911 Inf 0.088219757 0.16434441
+    Unknown environment 0.60205999 0.15181256 0.016414972 Inf 0.119639805 0.18398531
+ Controlled environment 0.69897000 0.12474518 0.020752987 Inf 0.084070077 0.16542029
+    Unknown environment 0.69897000 0.14443306 0.016879126 Inf 0.111350583 0.17751554
+ Controlled environment 0.77815125 0.12350334 0.022030048 Inf 0.080325242 0.16668144
+    Unknown environment 0.77815125 0.13867065 0.017358591 Inf 0.104648442 0.17269287
+
+23_predictions_inter_gaussian.csv
+======================================================================
+              condition      log_d      emmean          SE  df    asymp.LCL   asymp.UCL
+ Controlled environment 0.00000000 0.057178959 0.025438960 Inf 0.0073195122 0.107038405
+    Unknown environment 0.00000000 0.107960588 0.017948683 Inf 0.0727818162 0.143139360
+ Controlled environment 0.30103000 0.063410303 0.020662315 Inf 0.0229129089 0.103907697
+    Unknown environment 0.30103000 0.088235136 0.014597595 Inf 0.0596243752 0.116845896
+ Controlled environment 0.47712125 0.067055405 0.019497739 Inf 0.0288405384 0.105270272
+    Unknown environment 0.47712125 0.076696485 0.013784224 Inf 0.0496799023 0.103713069
+ Controlled environment 0.60205999 0.069641647 0.019588413 Inf 0.0312490634 0.108034230
+    Unknown environment 0.60205999 0.068509683 0.013851051 Inf 0.0413621212 0.095657244
+ Controlled environment 0.69897000 0.071647692 0.020185382 Inf 0.0320850702 0.111210313
+    Unknown environment 0.69897000 0.062159505 0.014272442 Inf 0.0341860328 0.090132978
+ Controlled environment 0.77815125 0.073286750 0.020987271 Inf 0.0321524550 0.114421044
+    Unknown environment 0.77815125 0.056971033 0.014837195 Inf 0.0278906653 0.086051400
+
+23_predictions_inter_tweedie.csv
+======================================================================
+              condition      log_d    response           SE  df    asymp.LCL   asymp.UCL
+ Controlled environment 0.00000000 0.023846831 0.0063170050 Inf 0.0114657288 0.036227933
+    Unknown environment 0.00000000 0.056193285 0.0102623200 Inf 0.0360795075 0.076307063
+ Controlled environment 0.30103000 0.021830662 0.0052685279 Inf 0.0115045366 0.032156787
+    Unknown environment 0.30103000 0.039333186 0.0066426699 Inf 0.0263137920 0.052352579
+ Controlled environment 0.47712125 0.020731252 0.0053721005 Inf 0.0102021283 0.031260375
+    Unknown environment 0.47712125 0.031925200 0.0058170666 Inf 0.0205239593 0.043326441
+ Controlled environment 0.60205999 0.019984952 0.0056729574 Inf 0.0088661602 0.031103745
+    Unknown environment 0.60205999 0.027531750 0.0054980601 Inf 0.0167557505 0.038307750
+ Controlled environment 0.69897000 0.019424629 0.0059888943 Inf 0.0076866122 0.031162646
+    Unknown environment 0.69897000 0.024544773 0.0053201092 Inf 0.0141175502 0.034971995
+ Controlled environment 0.77815125 0.018978494 0.0062808536 Inf 0.0066682471 0.031288741
+    Unknown environment 0.77815125 0.022346439 0.0051942315 Inf 0.0121659325 0.032526946
+
+23_predictions_intra_gaussian.csv
+======================================================================
+              condition      log_d      emmean           SE  df    asymp.LCL   asymp.UCL
+ Controlled environment 0.00000000 0.036721181 0.0062061726 Inf 0.0245573060 0.048885056
+    Unknown environment 0.00000000 0.025790740 0.0042970045 Inf 0.0173687661 0.034212714
+ Controlled environment 0.30103000 0.027560725 0.0042619751 Inf 0.0192074072 0.035914043
+    Unknown environment 0.30103000 0.020584915 0.0029784760 Inf 0.0147472093 0.026422621
+ Controlled environment 0.47712125 0.022202202 0.0038503483 Inf 0.0146556578 0.029748746
+    Unknown environment 0.47712125 0.017539703 0.0027147561 Inf 0.0122188783 0.022860527
+ Controlled environment 0.60205999 0.018400269 0.0040361526 Inf 0.0104895553 0.026310983
+    Unknown environment 0.60205999 0.015379090 0.0028538596 Inf 0.0097856280 0.020972552
+ Controlled environment 0.69897000 0.015451261 0.0044293475 Inf 0.0067698994 0.024132623
+    Unknown environment 0.69897000 0.013703189 0.0031300311 Inf 0.0075684403 0.019837937
+ Controlled environment 0.77815125 0.013041746 0.0048744596 Inf 0.0034879807 0.022595511
+    Unknown environment 0.77815125 0.012333877 0.0034393961 Inf 0.0055927850 0.019074970
+
+23_predictions_intra_tweedie.csv
+======================================================================
+              condition      log_d     response           SE  df    asymp.LCL   asymp.UCL
+ Controlled environment 0.00000000 0.0255078410 0.0056072104 Inf 0.0145179106 0.036497771
+    Unknown environment 0.00000000 0.0166207209 0.0026445483 Inf 0.0114375015 0.021803940
+ Controlled environment 0.30103000 0.0178198141 0.0030913139 Inf 0.0117609502 0.023878678
+    Unknown environment 0.30103000 0.0127145919 0.0015831219 Inf 0.0096117299 0.015817454
+ Controlled environment 0.47712125 0.0144471854 0.0024235841 Inf 0.0096970478 0.019197323
+    Unknown environment 0.47712125 0.0108703503 0.0013048071 Inf 0.0083129753 0.013427725
+ Controlled environment 0.60205999 0.0124489475 0.0021796576 Inf 0.0081768970 0.016720998
+    Unknown environment 0.60205999 0.0097264642 0.0012191253 Inf 0.0073370225 0.012115906
+ Controlled environment 0.69897000 0.0110913835 0.0020701019 Inf 0.0070340583 0.015148709
+    Unknown environment 0.69897000 0.0089227656 0.0011940911 Inf 0.0065823900 0.011263141
+ Controlled environment 0.77815125 0.0100928243 0.0020108476 Inf 0.0061516354 0.014034013
+    Unknown environment 0.77815125 0.0083156482 0.0011899410 Inf 0.0059834067 0.010647890
+
+24_global_absolute_deviation_gaussian.csv
+======================================================================
+                                     contrast     estimate          SE  df    asymp.LCL   asymp.UCL     z.ratio
+ Controlled environment - Unknown environment -0.031482637 0.034454679 Inf -0.099012566 0.036047292 -0.91374055
+    p.value
+ 0.36085319
+
+24_global_absolute_deviation_tweedie.csv
+======================================================================
+                                     contrast     estimate          SE  df    asymp.LCL   asymp.UCL    z.ratio
+ Controlled environment - Unknown environment -0.035110457 0.024182347 Inf -0.082506987 0.012286073 -1.4519044
+    p.value
+ 0.14652819
+
+24_global_inter_gaussian.csv
+======================================================================
+                                     contrast      estimate          SE  df    asymp.LCL  asymp.UCL     z.ratio
+ Controlled environment - Unknown environment -0.0097186126 0.023880813 Inf -0.056524145 0.03708692 -0.40696323
+  p.value
+ 0.684035
+
+24_global_inter_tweedie.csv
+======================================================================
+                                     contrast     estimate           SE  df    asymp.LCL    asymp.UCL    z.ratio
+ Controlled environment - Unknown environment -0.012846302 0.0078904392 Inf -0.028311279 0.0026186744 -1.6280846
+    p.value
+ 0.10350696
+
+24_global_intra_gaussian.csv
+======================================================================
+                                     contrast     estimate           SE  df     asymp.LCL   asymp.UCL    z.ratio
+ Controlled environment - Unknown environment 0.0046743117 0.0047112667 Inf -0.0045596013 0.013908225 0.99215604
+    p.value
+ 0.32112141
+
+24_global_intra_tweedie.csv
+======================================================================
+                                     contrast     estimate           SE  df     asymp.LCL    asymp.UCL   z.ratio
+ Controlled environment - Unknown environment 0.0040395758 0.0028834756 Inf -0.0016119326 0.0096910842 1.4009398
+    p.value
+ 0.16123207
+
+25_negative_predictions_absolute_deviation_gaussian.csv
+======================================================================
+ negative_predictions
+                    3
+
+25_negative_predictions_absolute_deviation_tweedie.csv
+======================================================================
+ negative_predictions
+                    0
+
+25_negative_predictions_inter_gaussian.csv
+======================================================================
+ negative_predictions
+                   17
+
+25_negative_predictions_inter_tweedie.csv
+======================================================================
+ negative_predictions
+                    0
+
+25_negative_predictions_intra_gaussian.csv
+======================================================================
+ negative_predictions
+                    0
+
+25_negative_predictions_intra_tweedie.csv
+======================================================================
+ negative_predictions
+                    0
+
+27_Welch_abs_error_available.csv
+======================================================================
+   difference       lower       upper          t        df          p
+ -0.045306525 -0.11410955 0.023496498 -1.3182622 57.714174 0.19262392
+
+27_Welch_abs_error_complete.csv
+======================================================================
+   difference       lower       upper          t        df          p
+ -0.055691919 -0.12274812 0.011364286 -1.6625145 57.940826 0.10181081
+
+27_Welch_bias_available.csv
+======================================================================
+   difference      lower       upper          t        df          p
+ -0.064322152 -0.1775003 0.048855994 -1.1363539 61.227366 0.26023668
+
+27_Welch_bias_complete.csv
+======================================================================
+   difference       lower       upper           t        df        p
+ -0.043915519 -0.15158327 0.063752234 -0.81487444 63.835085 0.418174
+
+28_summary_abs_error_available.csv
+======================================================================
+              condition  n       mean      lower      upper        p_zero
+ Controlled environment 30 0.22212526 0.16458735 0.27966317 1.0441829e-08
+    Unknown environment 60 0.26743178 0.22792877 0.30693479 9.1960268e-20
+
+28_summary_abs_error_complete.csv
+======================================================================
+              condition  n       mean      lower      upper        p_zero
+ Controlled environment 29 0.21173986 0.15630319 0.26717654 1.5999072e-08
+    Unknown environment 60 0.26743178 0.22792877 0.30693479 9.1960268e-20
+
+28_summary_bias_available.csv
+======================================================================
+              condition  n       mean        lower      upper        p_zero        p_holm   percent percent_lower
+ Controlled environment 30 0.06849066 -0.024150601 0.16113192 0.14134062921 0.14134062921 17.082142     -5.409091
+    Unknown environment 60 0.13281281  0.064889152 0.20073647 0.00023883359 0.00047766717 35.772812     16.115221
+ percent_upper
+     44.921200
+     58.758311
+
+28_summary_bias_complete.csv
+======================================================================
+              condition  n        mean        lower      upper        p_zero        p_holm   percent percent_lower
+ Controlled environment 29 0.088897293 0.0031541546 0.17464043 0.04265943172 0.04265943172 22.714899    0.72891468
+    Unknown environment 60 0.132812811 0.0648891521 0.20073647 0.00023883359 0.00047766717 35.772812   16.11522073
+ percent_upper
+     49.499738
+     58.758311
+
+29_PAD_sensitivity.csv
+======================================================================
+   scenario structure valid              condition      alpha alpha_lower alpha_upper      beta0         k   k_lower
+    exclude    common  TRUE Controlled environment 0.62242066  0.53881031  0.70603102 0.26584581 1.8443605 1.4455888
+    exclude    common  TRUE    Unknown environment 0.44817961  0.38903410  0.50732512 0.40794785 2.5582787 2.1534450
+    exclude  separate  TRUE Controlled environment 0.62462664  0.54525755  0.70399573 0.26444357 1.8384151 1.4865140
+    exclude  separate  TRUE    Unknown environment 0.45026275  0.38932861  0.51119690 0.40659919 2.5503465 2.1259294
+   zero_001    common  TRUE Controlled environment 0.61232530  0.51403256  0.71061804 0.27016253 1.8627842 1.4071690
+   zero_001    common  TRUE    Unknown environment 0.42093258  0.35258859  0.48927658 0.42374868 2.6530698 2.1779709
+   zero_001  separate  TRUE Controlled environment 0.61350377  0.50971306  0.71729448 0.26934972 1.8593011 1.3890713
+   zero_001  separate  TRUE    Unknown environment 0.42125531  0.35483432  0.48767630 0.42352610 2.6517105 2.1855604
+    zero_01    common  TRUE Controlled environment 0.61899586  0.52814991  0.70984181 0.26615103 1.8456571 1.4137184
+    zero_01    common  TRUE    Unknown environment 0.42537779  0.36231210  0.48844348 0.42129889 2.6381464 2.1869779
+    zero_01  separate  TRUE Controlled environment 0.61958696  0.52612979  0.71304413 0.26575073 1.8439567 1.4105550
+    zero_01  separate  TRUE    Unknown environment 0.42561413  0.36342093  0.48780734 0.42113862 2.6371730 2.1871240
+    zero_05    common  TRUE Controlled environment 0.62547875  0.53868959  0.71226791 0.26232784 1.8294808 1.4147464
+    zero_05    common  TRUE    Unknown environment 0.43288444  0.37253660  0.49323228 0.41668781 2.6102843 2.1781709
+    zero_05  separate  TRUE Controlled environment 0.62585988  0.53992896  0.71179081 0.26207224 1.8284043 1.4275019
+    zero_05  separate  TRUE    Unknown environment 0.43307730  0.37238050  0.49377411 0.41655942 2.6095128 2.1703356
+     zero_1    common  TRUE Controlled environment 0.62773494  0.54226935  0.71320053 0.26112078 1.8244030 1.4164481
+     zero_1    common  TRUE    Unknown environment 0.43710013  0.37753744  0.49666282 0.41408004 2.5946575 2.1709545
+     zero_1  separate  TRUE Controlled environment 0.62839406  0.54536425  0.71142387 0.26067963 1.8225508 1.4368863
+     zero_1  separate  TRUE    Unknown environment 0.43746296  0.37699749  0.49792844 0.41384300 2.5932418 2.1585467
+ arithmetic    common  TRUE Controlled environment 0.57982727  0.49146411  0.66819043 0.30832508 2.0338788 1.5838182
+ arithmetic    common  TRUE    Unknown environment 0.41468412  0.35260551  0.47676273 0.44182413 2.7658214 2.3182927
+ arithmetic  separate  TRUE Controlled environment 0.58021411  0.48579703  0.67463119 0.30808518 2.0327557 1.5952842
+ arithmetic  separate  TRUE    Unknown environment 0.41530480  0.35537096  0.47523865 0.44141466 2.7632149 2.3103905
+    cap_100    common  TRUE Controlled environment 0.63177524  0.54890151  0.71464896 0.25854047 1.8135957 1.4238323
+    cap_100    common  TRUE    Unknown environment 0.44892423  0.39004408  0.50780438 0.40746626 2.5554433 2.1531591
+    cap_100  separate  TRUE Controlled environment 0.63378137  0.55602176  0.71154097 0.25726557 1.8082795 1.4694993
+    cap_100  separate  TRUE    Unknown environment 0.45098553  0.39006041  0.51191064 0.40613442 2.5476187 2.1236987
+   cap_1000    common  TRUE Controlled environment 0.62242066  0.53881031  0.70603102 0.26584581 1.8443605 1.4455888
+   cap_1000    common  TRUE    Unknown environment 0.44817961  0.38903410  0.50732512 0.40794785 2.5582787 2.1534450
+   cap_1000  separate  TRUE Controlled environment 0.62462664  0.54525755  0.70399573 0.26444357 1.8384151 1.4865140
+   cap_1000  separate  TRUE    Unknown environment 0.45026275  0.38932861  0.51119690 0.40659919 2.5503465 2.1259294
+   k_upper       p_alpha         p_k
+ 2.3531350 0.00053770728 0.030011994
+ 3.0392185 0.00053770728 0.030011994
+ 2.2736214 0.00037508045 0.020403026
+ 3.0594935 0.00037508045 0.020403026
+ 2.4659190 0.00160051770 0.042816289
+ 3.2318059 0.00160051770 0.042816289
+ 2.4887134 0.00206497469 0.046207273
+ 3.2172840 0.00206497469 0.046207273
+ 2.4095677 0.00049818474 0.031032423
+ 3.1823898 0.00049818474 0.031032423
+ 2.4105239 0.00058818351 0.031172913
+ 3.1798294 0.00058818351 0.031172913
+ 2.3657950 0.00025773016 0.025794709
+ 3.1281219 0.00025773016 0.025794709
+ 2.3418970 0.00023546585 0.022975731
+ 3.1375593 0.00023546585 0.022975731
+ 2.3498540 0.00022736527 0.024729180
+ 3.1010542 0.00022736527 0.024729180
+ 2.3117287 0.00017761494 0.020382564
+ 3.1154771 0.00017761494 0.020382564
+ 2.6118296 0.00194603252 0.046958184
+ 3.2997421 0.00194603252 0.046958184
+ 2.5901941 0.00284604753 0.043660733
+ 3.3047905 0.00284604753 0.043660733
+ 2.3100538 0.00026075796 0.022164428
+ 3.0328881 0.00026075796 0.022164428
+ 2.2251626 0.00016401790 0.013880352
+ 3.0561590 0.00016401790 0.013880352
+ 2.3531350 0.00053770728 0.030011994
+ 3.0392185 0.00053770728 0.030011994
+ 2.2736214 0.00037508045 0.020403026
+ 3.0594935 0.00037508045 0.020403026
+
+30_zero_rates.csv
+======================================================================
+              condition target_distance I.perc_distance....0.
+ Controlled environment               1          0.0600000000
+    Unknown environment               1          0.0066666667
+ Controlled environment               2          0.0066666667
+    Unknown environment               2          0.0000000000
+ Controlled environment               3          0.0000000000
+    Unknown environment               3          0.0000000000
+ Controlled environment               4          0.0000000000
+    Unknown environment               4          0.0033333333
+ Controlled environment               5          0.0000000000
+    Unknown environment               5          0.0000000000
+ Controlled environment               6          0.0000000000
+    Unknown environment               6          0.0000000000
+
+31_trial_parameters_common.csv
+======================================================================
+              condition      alpha alpha_lower alpha_upper      beta0         k   k_lower   k_upper       p_alpha
+ Controlled environment 0.73631562  0.64437744   0.8282538 0.19792093 1.5773241 1.2380363 2.0095948 0.00046771855
+    Unknown environment 0.53734166  0.47262891   0.6020544 0.35475450 2.2633645 1.9076522 2.6854050 0.00046771855
+         p_k
+ 0.016758956
+ 0.016758956
+
+31_trial_parameters_separate.csv
+======================================================================
+              condition      alpha alpha_lower alpha_upper      beta0         k   k_lower   k_upper       p_alpha
+ Controlled environment 0.73574896  0.64814574  0.82335217 0.19833761 1.5788381 1.3019724 1.9145797 0.00037032366
+    Unknown environment 0.53770480  0.47122120  0.60418839 0.35455331 2.2623162 1.8790255 2.7237919 0.00037032366
+          p_k
+ 0.0082889954
+ 0.0082889954
+
+32_bootstrap_observed.csv
+======================================================================
+                        metric     estimate        lower       upper
+                     intra_C_1 0.0381598235 0.0200622375 0.062420795
+                     intra_U_1 0.0252269968 0.0153680600 0.039453902
+                     intra_C_2 0.0210439079 0.0132270871 0.030850278
+                     intra_U_2 0.0207973174 0.0142817923 0.029072742
+                     intra_C_3 0.0341607301 0.0121486853 0.072867318
+                     intra_U_3 0.0184312537 0.0113707856 0.028828528
+                     intra_C_4 0.0118831116 0.0086484497 0.015785512
+                     intra_U_4 0.0142923379 0.0090132676 0.020335439
+                     intra_C_5 0.0122487665 0.0089870795 0.015937474
+                     intra_U_5 0.0169908048 0.0103801909 0.025142735
+                     intra_C_6 0.0161494478 0.0083949712 0.027227670
+                     intra_U_6 0.0095927987 0.0068944011 0.012737694
+                     inter_C_1 0.0504169106 0.0215212124 0.087480503
+                     inter_U_1 0.1194487669 0.0774932390 0.165739013
+                     inter_C_2 0.0613958725 0.0203637817 0.114887531
+                     inter_U_2 0.0722659924 0.0498774764 0.094793245
+                     inter_C_3 0.0699984462 0.0311573466 0.118553164
+                     inter_U_3 0.0714480638 0.0479773531 0.097113736
+                     inter_C_4 0.0744276757 0.0302338160 0.131289272
+                     inter_U_4 0.0678761771 0.0440002301 0.093428103
+                     inter_C_5 0.0770244261 0.0287999516 0.138614764
+                     inter_U_5 0.0668470839 0.0434054246 0.091888287
+                     inter_C_6 0.0637288421 0.0294333936 0.101488394
+                     inter_U_6 0.0626463512 0.0397264948 0.087588780
+ bias_C.Controlled environment 0.0888972927 0.0149342594 0.172884271
+    bias_U.Unknown environment 0.1328128114 0.0658995337 0.197293652
+
+33_bootstrap_difference_inter.csv
+======================================================================
+ distance    difference        lower       upper simultaneous_lower simultaneous_upper
+        1  0.0690318563  0.014632599 0.126746290       0.0026390557        0.135424657
+        2  0.0108701199 -0.048082510 0.058356537      -0.0527231344        0.074463374
+        3  0.0014496176 -0.052945438 0.048351232      -0.0592425712        0.062141806
+        4 -0.0065514986 -0.069158853 0.045455220      -0.0751505905        0.062047593
+        5 -0.0101773422 -0.077104295 0.043848895      -0.0830821413        0.062727457
+        6 -0.0010824909 -0.046249070 0.041631171      -0.0529577633        0.050792782
+
+33_bootstrap_difference_intra.csv
+======================================================================
+ distance     difference         lower        upper simultaneous_lower simultaneous_upper
+        1 -0.01293282672 -0.0393962415 0.0100850892      -0.0471556039       0.0212899504
+        2 -0.00024659047 -0.0123121513 0.0114430165      -0.0165905986       0.0160974177
+        3 -0.01572947643 -0.0578797361 0.0101275649      -0.0661125493       0.0346535964
+        4  0.00240922626 -0.0042168506 0.0094567906      -0.0070833019       0.0119017544
+        5  0.00474203830 -0.0028317984 0.0138123466      -0.0068828417       0.0163669182
+        6 -0.00655664905 -0.0179383542 0.0020107384      -0.0207069926       0.0075936945
+
+34_bootstrap_global_inter.csv
+======================================================================
+  difference        lower       upper
+ 0.010590044 -0.042290196 0.055562586
+
+34_bootstrap_global_intra.csv
+======================================================================
+    difference        lower        upper
+ -0.0047190464 -0.015738261 0.0048681566
+
+35_bootstrap_status_common.csv
+======================================================================
+ structure attempted successful failed failure_fraction
+    common      2000       2000      0                0
+
+35_bootstrap_status_separate.csv
+======================================================================
+ structure attempted successful failed failure_fraction
+  separate      2000       1866    134            0.067
+
+37_bootstrap_parameters_common.csv
+======================================================================
+   parameter        lower       upper
+     alpha_C  0.549171806  0.70535009
+     alpha_U  0.388511679  0.51435313
+ delta_alpha  0.078574069  0.27248613
+         k_C  1.508128557  2.28477443
+         k_U  2.141885661  3.07063069
+ delta_beta0 -0.263448344 -0.02170998
+
+37_bootstrap_parameters_separate.csv
+======================================================================
+   parameter        lower        upper
+     alpha_C  0.553459881  0.707424985
+     alpha_U  0.390451959  0.515505396
+ delta_alpha  0.080536787  0.273037603
+         k_C  1.504379390  2.270437182
+         k_U  2.137831845  3.067743099
+ delta_beta0 -0.264035392 -0.025473127
+
+38_LOO_common.csv
+======================================================================
+                   omitted valid    alpha_C    alpha_U delta_alpha       k_C       k_U delta_beta0
+  Controlled environment.1  TRUE 0.62544981 0.44855192  0.17689788 1.8448929 2.5568553 -0.14173499
+  Controlled environment.2  TRUE 0.62665937 0.44460152  0.18205785 1.7261117 2.5720208 -0.17320557
+  Controlled environment.3  TRUE 0.63563803 0.44750661  0.18813143 1.8479685 2.5608580 -0.14169094
+  Controlled environment.4  TRUE 0.61194610 0.44826845  0.16367766 1.8491429 2.5579392 -0.14091975
+  Controlled environment.5  TRUE 0.63480728 0.44803605  0.18677124 1.8507762 2.5588338 -0.14068818
+  Controlled environment.6  TRUE 0.61976632 0.44685777  0.17290856 1.9244972 2.5633473 -0.12449016
+  Controlled environment.7  TRUE 0.62513100 0.45025433  0.17487667 1.8015333 2.5503771 -0.15096212
+  Controlled environment.8  TRUE 0.62190058 0.44910986  0.17279072 1.8316408 2.5547207 -0.14450311
+  Controlled environment.9  TRUE 0.61951991 0.44817797  0.17134194 1.8208270 2.5582881 -0.14768078
+ Controlled environment.10  TRUE 0.61076015 0.44782522  0.16293493 1.8866379 2.5596412 -0.13249053
+ Controlled environment.11  TRUE 0.62156009 0.44686665  0.17469344 1.8377787 2.5633102 -0.14450795
+ Controlled environment.12  TRUE 0.62380126 0.45008552  0.17371574 1.8382431 2.5510288 -0.14231242
+ Controlled environment.13  TRUE 0.62886332 0.44837032  0.18049300 1.8346541 2.5575619 -0.14427195
+ Controlled environment.14  TRUE 0.63072410 0.44895022  0.18177388 1.7979249 2.5553350 -0.15267631
+ Controlled environment.15  TRUE 0.61926164 0.44829852  0.17096312 1.8224715 2.5578308 -0.14721106
+ Controlled environment.16  TRUE 0.61669098 0.44763180  0.16905918 1.8583415 2.5603720 -0.13917755
+ Controlled environment.17  TRUE 0.62734480 0.44886133  0.17848347 1.8560104 2.5556882 -0.13892747
+ Controlled environment.18  TRUE 0.62048059 0.44816234  0.17231825 1.8219516 2.5583488 -0.14742293
+ Controlled environment.19  TRUE 0.62029588 0.44782436  0.17247152 1.8739294 2.5596403 -0.13542572
+ Controlled environment.20  TRUE 0.60826003 0.45052324  0.15773679 1.8779063 2.5493541 -0.13275626
+ Controlled environment.22  TRUE 0.62651111 0.44813308  0.17837803 1.8327957 2.5584742 -0.14486699
+ Controlled environment.23  TRUE 0.62233563 0.44772765  0.17460798 1.8825003 2.5600072 -0.13350613
+ Controlled environment.24  TRUE 0.63081441 0.44844715  0.18236726 1.8680224 2.5572631 -0.13639334
+ Controlled environment.25  TRUE 0.61839517 0.44842897  0.16996620 1.8123689 2.5573309 -0.14954033
+ Controlled environment.26  TRUE 0.60709500 0.44684468  0.16025032 1.8689121 2.5633926 -0.13722624
+ Controlled environment.27  TRUE 0.61473754 0.44684988  0.16788766 1.8694776 2.5633730 -0.13709155
+ Controlled environment.28  TRUE 0.61807518 0.44848886  0.16958632 1.8565556 2.5571015 -0.13903999
+ Controlled environment.29  TRUE 0.62655441 0.44860005  0.17795436 1.8153685 2.5566975 -0.14871456
+ Controlled environment.30  TRUE 0.62607679 0.44811690  0.17795989 1.8286623 2.5585249 -0.14585615
+    Unknown environment.31  TRUE 0.62268862 0.44592001  0.17676861 1.8436296 2.5676214 -0.14385731
+    Unknown environment.32  TRUE 0.62498972 0.45029891  0.17469082 1.8373226 2.5531160 -0.14288514
+    Unknown environment.33  TRUE 0.62165880 0.44809500  0.17356380 1.8464817 2.5583931 -0.14162228
+    Unknown environment.34  TRUE 0.62063134 0.43764508  0.18298626 1.8492979 2.6116085 -0.14990121
+    Unknown environment.35  TRUE 0.62246976 0.45379893  0.16867082 1.8442185 2.5641312 -0.14312786
+    Unknown environment.36  TRUE 0.62268575 0.45396679  0.16871895 1.8436395 2.5166585 -0.13514828
+    Unknown environment.37  TRUE 0.62144859 0.44466831  0.17678028 1.8470433 2.5771823 -0.14466805
+    Unknown environment.38  TRUE 0.62164755 0.44635432  0.17529323 1.8465121 2.5741841 -0.14428746
+    Unknown environment.39  TRUE 0.62152060 0.44186797  0.17965263 1.8468522 2.5940177 -0.14754080
+    Unknown environment.40  TRUE 0.62312712 0.44959442  0.17353270 1.8424310 2.5626402 -0.14329640
+    Unknown environment.41  TRUE 0.62277264 0.45104123  0.17173141 1.8434083 2.5634336 -0.14320053
+    Unknown environment.42  TRUE 0.62308383 0.44648657  0.17659725 1.8425446 2.5696639 -0.14445832
+    Unknown environment.43  TRUE 0.62348838 0.44726680  0.17622158 1.8414280 2.5536330 -0.14200376
+    Unknown environment.44  TRUE 0.62244577 0.44685289  0.17559288 1.8443092 2.5866710 -0.14690746
+    Unknown environment.45  TRUE 0.62982815 0.44525958  0.18456857 1.8241897 2.6159522 -0.15655981
+    Unknown environment.46  TRUE 0.62204870 0.44399449  0.17805421 1.8453867 2.5584283 -0.14188585
+    Unknown environment.47  TRUE 0.62620220 0.44641751  0.17978469 1.8340069 2.5607336 -0.14496344
+    Unknown environment.48  TRUE 0.62220274 0.44963315  0.17256959 1.8449598 2.5721675 -0.14431234
+    Unknown environment.49  TRUE 0.62244988 0.45411056  0.16833932 1.8442916 2.5242685 -0.13630596
+    Unknown environment.50  TRUE 0.62219030 0.44325023  0.17894008 1.8450087 2.5873360 -0.14685442
+    Unknown environment.51  TRUE 0.62255484 0.45017477  0.17238007 1.8440021 2.5208259 -0.13578144
+    Unknown environment.52  TRUE 0.62310107 0.45394635  0.16915472 1.8425030 2.5062278 -0.13361234
+    Unknown environment.53  TRUE 0.62233841 0.44870673  0.17363168 1.8445946 2.5987069 -0.14885638
+    Unknown environment.54  TRUE 0.62255603 0.44562249  0.17693354 1.8439865 2.5898384 -0.14751494
+    Unknown environment.55  TRUE 0.62376748 0.44714945  0.17661804 1.8406702 2.5503000 -0.14161530
+    Unknown environment.56  TRUE 0.62236984 0.45146758  0.17090226 1.8445024 2.5326688 -0.13769918
+    Unknown environment.57  TRUE 0.62260963 0.44768920  0.17492042 1.8438519 2.5523778 -0.14121893
+    Unknown environment.58  TRUE 0.62225537 0.45135678  0.17089859 1.8448302 2.5206814 -0.13556157
+    Unknown environment.59  TRUE 0.62228039 0.44618533  0.17609506 1.8447731 2.5328948 -0.13767420
+    Unknown environment.60  TRUE 0.62280301 0.45216817  0.17063484 1.8433209 2.5304536 -0.13759744
+    Unknown environment.61  TRUE 0.62228940 0.45270873  0.16958067 1.8447002 2.6074493 -0.15029007
+    Unknown environment.62  TRUE 0.62244787 0.45239286  0.17005501 1.8442811 2.5373838 -0.13855904
+    Unknown environment.63  TRUE 0.62293528 0.45495302  0.16798226 1.8429417 2.5558322 -0.14202076
+    Unknown environment.64  TRUE 0.62249461 0.44358483  0.17890978 1.8441647 2.5828675 -0.14630243
+    Unknown environment.65  TRUE 0.62334529 0.45768833  0.16565696 1.8418155 2.5028755 -0.13319312
+    Unknown environment.66  TRUE 0.61806769 0.43569717  0.18237052 1.8564006 2.6020899 -0.14665059
+    Unknown environment.67  TRUE 0.62082575 0.44579699  0.17502876 1.8487873 2.5917713 -0.14670972
+    Unknown environment.68  TRUE 0.62082267 0.43892807  0.18189461 1.8487556 2.5812726 -0.14495437
+    Unknown environment.69  TRUE 0.62290219 0.45126430  0.17163789 1.8430496 2.4914532 -0.13091570
+    Unknown environment.70  TRUE 0.62322110 0.45097878  0.17224232 1.8421696 2.5358010 -0.13878555
+    Unknown environment.71  TRUE 0.62321823 0.45339127  0.16982696 1.8421534 2.5952684 -0.14885648
+    Unknown environment.72  TRUE 0.62233222 0.44898780  0.17334442 1.8446124 2.5519802 -0.14097219
+    Unknown environment.73  TRUE 0.62272578 0.45032313  0.17240265 1.8435300 2.5936952 -0.14826873
+    Unknown environment.74  TRUE 0.61975857 0.44527604  0.17448254 1.8517246 2.5594632 -0.14057248
+    Unknown environment.75  TRUE 0.62279113 0.44659467  0.17619646 1.8433491 2.5869163 -0.14717478
+    Unknown environment.76  TRUE 0.62302072 0.44684648  0.17617424 1.8427210 2.6067521 -0.15064015
+    Unknown environment.77  TRUE 0.62400425 0.44726652  0.17673773 1.8400194 2.5675932 -0.14470382
+    Unknown environment.78  TRUE 0.62196288 0.45100163  0.17096125 1.8456407 2.5188033 -0.13504711
+    Unknown environment.79  TRUE 0.62278738 0.44480585  0.17798154 1.8433455 2.5261137 -0.13684614
+    Unknown environment.80  TRUE 0.62273820 0.45109321  0.17164499 1.8434976 2.4907218 -0.13068264
+    Unknown environment.81  TRUE 0.62243569 0.44628209  0.17615360 1.8443238 2.5686776 -0.14387243
+    Unknown environment.82  TRUE 0.62023039 0.44714716  0.17308323 1.8504262 2.5334255 -0.13643637
+    Unknown environment.83  TRUE 0.62174860 0.45131906  0.17042954 1.8462176 2.5322621 -0.13722576
+    Unknown environment.84  TRUE 0.62278451 0.44636512  0.17641939 1.8433766 2.5817506 -0.14630021
+    Unknown environment.85  TRUE 0.61481439 0.44040012  0.17441427 1.8655142 2.5839273 -0.14148173
+    Unknown environment.86  TRUE 0.62260834 0.45048871  0.17211962 1.8438498 2.5318174 -0.13770685
+    Unknown environment.87  TRUE 0.62247056 0.45114428  0.17132628 1.8442419 2.5227880 -0.13606288
+    Unknown environment.88  TRUE 0.62255005 0.44741976  0.17513028 1.8440106 2.5496109 -0.14071050
+    Unknown environment.89  TRUE 0.62257825 0.44874875  0.17382950 1.8439315 2.5754725 -0.14511215
+    Unknown environment.90  TRUE 0.62261323 0.45098779  0.17162544 1.8438389 2.5355820 -0.13835469
+ Controlled environment.21  TRUE 0.63280341 0.44884101  0.18396240 1.9051299 2.5557624 -0.12759589
+
+38_LOO_separate.csv
+======================================================================
+                   omitted valid    alpha_C    alpha_U delta_alpha       k_C       k_U delta_beta0
+  Controlled environment.1  TRUE 0.62757114 0.45058315  0.17698799 1.8391893 2.5491386 -0.14176701
+  Controlled environment.2  TRUE 0.62724736 0.44617280  0.18107456 1.7247902 2.5659650 -0.17251445
+  Controlled environment.3  TRUE 0.63777141 0.44937678  0.18839463 1.8421593 2.5537189 -0.14184592
+  Controlled environment.4  TRUE 0.61413363 0.45028886  0.16384477 1.8432244 2.5502564 -0.14100564
+  Controlled environment.5  TRUE 0.63692178 0.44992960  0.18699219 1.8450137 2.5516374 -0.14081938
+  Controlled environment.6  TRUE 0.62202131 0.44909071  0.17293060 1.9181743 2.5548049 -0.12446967
+  Controlled environment.7  TRUE 0.62700580 0.45224449  0.17476131 1.7966236 2.5428515 -0.15086390
+  Controlled environment.8  TRUE 0.62394394 0.45114619  0.17279775 1.8261864 2.5470007 -0.14448396
+  Controlled environment.9  TRUE 0.62153413 0.45015934  0.17137479 1.8154761 2.5507489 -0.14767716
+ Controlled environment.10  TRUE 0.61322456 0.45009146  0.16313310 1.8798252 2.5510110 -0.13259486
+ Controlled environment.11  TRUE 0.62361403 0.44885104  0.17476299 1.8322467 2.5557289 -0.14453085
+ Controlled environment.12  TRUE 0.62588077 0.45219518  0.17368559 1.8326944 2.5430359 -0.14226243
+ Controlled environment.13  TRUE 0.63107011 0.45043447  0.18063564 1.8287297 2.5497020 -0.14433990
+ Controlled environment.14  TRUE 0.63276672 0.45101932  0.18174740 1.7925554 2.5474992 -0.15264147
+ Controlled environment.15  TRUE 0.62136233 0.45032155  0.17104078 1.8168793 2.5501375 -0.14723752
+ Controlled environment.16  TRUE 0.61884376 0.44962988  0.16921388 1.8524867 2.5527650 -0.13925573
+ Controlled environment.17  TRUE 0.62950252 0.45075677  0.17874575 1.8501603 2.5484820 -0.13907222
+ Controlled environment.18  TRUE 0.62255468 0.45017919  0.17237549 1.8164321 2.5506654 -0.14743434
+ Controlled environment.19  TRUE 0.62242983 0.44993107  0.17249876 1.8680909 2.5516130 -0.13541680
+ Controlled environment.20  TRUE 0.61193288 0.45381477  0.15811811 1.8677757 2.5369355 -0.13298470
+ Controlled environment.22  TRUE 0.62882242 0.45023900  0.17858343 1.8265984 2.5504510 -0.14497392
+ Controlled environment.23  TRUE 0.62438193 0.44970159  0.17468034 1.8768816 2.5524814 -0.13352571
+ Controlled environment.24  TRUE 0.63285293 0.45036686  0.18248607 1.8624527 2.5499607 -0.13644823
+ Controlled environment.25  TRUE 0.62037358 0.45038608  0.16998749 1.8071275 2.5498898 -0.14953263
+ Controlled environment.26  TRUE 0.60935592 0.44881801  0.16053790 1.8626856 2.5558502 -0.13739584
+ Controlled environment.27  TRUE 0.61688177 0.44886416  0.16801761 1.8636130 2.5556712 -0.13714924
+ Controlled environment.28  TRUE 0.62020832 0.45057543  0.16963290 1.8507729 2.5491688 -0.13904547
+ Controlled environment.29  TRUE 0.62869938 0.45069790  0.17800148 1.8096942 2.5486865 -0.14871122
+ Controlled environment.30  TRUE 0.62838933 0.45024057  0.17814876 1.8224816 2.5504403 -0.14595201
+    Unknown environment.31  TRUE 0.62496835 0.44808449  0.17688386 1.8374842 2.5593501 -0.14390608
+    Unknown environment.32  TRUE 0.62733600 0.45242946  0.17490655 1.8310290 2.5450514 -0.14300133
+    Unknown environment.33  TRUE 0.62393304 0.45019743  0.17373560 1.8403250 2.5504036 -0.14171440
+    Unknown environment.34  TRUE 0.62257027 0.43954928  0.18302099 1.8440568 2.6041923 -0.14989876
+    Unknown environment.35  TRUE 0.62476460 0.45603486  0.16872974 1.8380322 2.5555966 -0.14313920
+    Unknown environment.36  TRUE 0.62479050 0.45598320  0.16880730 1.8379628 2.5091123 -0.13518339
+    Unknown environment.37  TRUE 0.62369311 0.44678909  0.17690402 1.8409738 2.5690409 -0.14472341
+    Unknown environment.38  TRUE 0.62385582 0.44834694  0.17550888 1.8405231 2.5665325 -0.14440551
+    Unknown environment.39  TRUE 0.62371061 0.44397971  0.17973090 1.8409244 2.5858669 -0.14757022
+    Unknown environment.40  TRUE 0.62541115 0.45172501  0.17368614 1.8362723 2.5545176 -0.14337183
+    Unknown environment.41  TRUE 0.62507595 0.45324021  0.17183574 1.8371849 2.5550521 -0.14324690
+    Unknown environment.42  TRUE 0.62530884 0.44855112  0.17675772 1.8365442 2.5617672 -0.14453827
+    Unknown environment.43  TRUE 0.62578131 0.44937088  0.17641043 1.8352670 2.5456402 -0.14209776
+    Unknown environment.44  TRUE 0.62470928 0.44898266  0.17572662 1.8381816 2.5784499 -0.14697030
+    Unknown environment.45  TRUE 0.63179091 0.44711233  0.18467858 1.8190008 2.6087982 -0.15660760
+    Unknown environment.46  TRUE 0.62428956 0.44614348  0.17814608 1.8393368 2.5502432 -0.14192032
+    Unknown environment.47  TRUE 0.62854970 0.44858843  0.17996127 1.8277385 2.5524901 -0.14505000
+    Unknown environment.48  TRUE 0.62447187 0.45176018  0.17271168 1.8388382 2.5640361 -0.14438063
+    Unknown environment.49  TRUE 0.62463832 0.45613817  0.16850015 1.8383856 2.5166508 -0.13638633
+    Unknown environment.50  TRUE 0.62432593 0.44524792  0.17907802 1.8392385 2.5796376 -0.14692065
+    Unknown environment.51  TRUE 0.62469766 0.45222729  0.17247037 1.8382224 2.5131241 -0.13581589
+    Unknown environment.52  TRUE 0.62524582 0.45595182  0.16929401 1.8367224 2.4987582 -0.13368070
+    Unknown environment.53  TRUE 0.62468757 0.45092523  0.17376233 1.8382474 2.5901194 -0.14891581
+    Unknown environment.54  TRUE 0.62477272 0.44769721  0.17707551 1.8380095 2.5818427 -0.14758202
+    Unknown environment.55  TRUE 0.62607404 0.44922388  0.17685016 1.8344646 2.5424315 -0.14173993
+    Unknown environment.56  TRUE 0.62456291 0.45354232  0.17102059 1.8385820 2.5248388 -0.13775065
+    Unknown environment.57  TRUE 0.62487155 0.44982184  0.17504971 1.8377454 2.5442560 -0.14127547
+    Unknown environment.58  TRUE 0.62439260 0.45338732  0.17100529 1.8390536 2.5130606 -0.13560858
+    Unknown environment.59  TRUE 0.62451893 0.44832443  0.17619451 1.8387096 2.5248180 -0.13771694
+    Unknown environment.60  TRUE 0.62496664 0.45425531  0.17071133 1.8374841 2.5225987 -0.13762457
+    Unknown environment.61  TRUE 0.62469040 0.45505408  0.16963631 1.8382397 2.5983501 -0.15029554
+    Unknown environment.62  TRUE 0.62465690 0.45448104  0.17017586 1.8383322 2.5294996 -0.13861061
+    Unknown environment.63  TRUE 0.62522925 0.45722656  0.16800270 1.8367667 2.5471768 -0.14200511
+    Unknown environment.64  TRUE 0.62466171 0.44563138  0.17903033 1.8383191 2.5750016 -0.14635660
+    Unknown environment.65  TRUE 0.62527264 0.45962494  0.16564771 1.8366512 2.4956674 -0.13316001
+    Unknown environment.66  TRUE 0.62008992 0.43774646  0.18234347 1.8509213 2.5941096 -0.14660038
+    Unknown environment.67  TRUE 0.62310151 0.44782965  0.17527186 1.8426152 2.5839276 -0.14684569
+    Unknown environment.68  TRUE 0.62294119 0.44102729  0.18191390 1.8430345 2.5731977 -0.14493968
+    Unknown environment.69  TRUE 0.62497832 0.45322385  0.17175447 1.8374518 2.4841787 -0.13096689
+    Unknown environment.70  TRUE 0.62555910 0.45307710  0.17248199 1.8358581 2.5278933 -0.13891964
+    Unknown environment.71  TRUE 0.62594582 0.45606671  0.16987911 1.8348131 2.5849518 -0.14886063
+    Unknown environment.72  TRUE 0.62460096 0.45112122  0.17347974 1.8384798 2.5438651 -0.14103521
+    Unknown environment.73  TRUE 0.62509961 0.45257836  0.17252125 1.8371206 2.5850135 -0.14832516
+    Unknown environment.74  TRUE 0.62199103 0.44739043  0.17460060 1.8456457 2.5513905 -0.14062860
+    Unknown environment.75  TRUE 0.62507500 0.44874091  0.17633408 1.8371820 2.5786646 -0.14724268
+    Unknown environment.76  TRUE 0.62521555 0.44888918  0.17632638 1.8368053 2.5988221 -0.15071343
+    Unknown environment.77  TRUE 0.62630347 0.44938214  0.17692133 1.8338395 2.5595368 -0.14480006
+    Unknown environment.78  TRUE 0.62416333 0.45304211  0.17112121 1.8396863 2.5111540 -0.13512957
+    Unknown environment.79  TRUE 0.62517810 0.44703668  0.17814143 1.8369039 2.5177147 -0.13692008
+    Unknown environment.80  TRUE 0.62485207 0.45306414  0.17178793 1.8378052 2.4834140 -0.13074965
+    Unknown environment.81  TRUE 0.62469945 0.44841893  0.17628052 1.8382198 2.5605068 -0.14392848
+    Unknown environment.82  TRUE 0.62243172 0.44919956  0.17323216 1.8444426 2.5256698 -0.13651143
+    Unknown environment.83  TRUE 0.62401658 0.45337187  0.17064471 1.8400871 2.5245220 -0.13734078
+    Unknown environment.84  TRUE 0.62492119 0.44832021  0.17660099 1.8376106 2.5742355 -0.14639479
+    Unknown environment.85  TRUE 0.61701412 0.44239356  0.17462056 1.8594521 2.5761901 -0.14159291
+    Unknown environment.86  TRUE 0.62484108 0.45257603  0.17226504 1.8378273 2.5239520 -0.13777639
+    Unknown environment.87  TRUE 0.62463534 0.45319501  0.17144033 1.8383836 2.5150868 -0.13611686
+    Unknown environment.88  TRUE 0.62481272 0.44953385  0.17527887 1.8379076 2.5415809 -0.14078027
+    Unknown environment.89  TRUE 0.62481597 0.45081824  0.17399774 1.8378987 2.5675536 -0.14519794
+    Unknown environment.90  TRUE 0.62481749 0.45308746  0.17173002 1.8378962 2.5276677 -0.13839900
+ Controlled environment.21  TRUE 0.63518251 0.45054983  0.18463269 1.8983827 2.5492446 -0.12802774
+
+DHARMa_absolute_deviation_gaussian.csv
+======================================================================
+       test               p
+ uniformity 0.0000048458892
+ dispersion 0.9880000000000
+   outliers 0.0224271276738
+
+DHARMa_absolute_deviation_tweedie.csv
+======================================================================
+       test          p
+ uniformity 0.11605113
+ dispersion 0.26400000
+   outliers 0.48017606
+
+DHARMa_inter_gaussian.csv
+======================================================================
+       test             p
+ uniformity 0.00000000000
+ dispersion 0.97200000000
+   outliers 0.00038587705
+
+DHARMa_inter_tweedie.csv
+======================================================================
+       test          p
+ uniformity 0.14159021
+ dispersion 0.26000000
+   outliers 0.73031314
+
+DHARMa_intra_gaussian.csv
+======================================================================
+       test              p
+ uniformity 0.000000000000
+ dispersion 0.992000000000
+   outliers 0.000078898084
+
+DHARMa_intra_tweedie.csv
+======================================================================
+       test           p
+ uniformity 0.017626243
+ dispersion 0.160000000
+   outliers 0.066578300
+
+DHARMa_PAD_categorical.csv
+======================================================================
+       test          p
+ uniformity 0.35407321
+ dispersion 0.95200000
+   outliers 0.48017606
+
+DHARMa_PAD_common.csv
+======================================================================
+       test          p
+ uniformity 0.23091948
+ dispersion 0.99600000
+   outliers 0.73031314
+
+DHARMa_PAD_quadratic.csv
+======================================================================
+       test         p
+ uniformity 0.4455151
+ dispersion 0.9240000
+   outliers 1.0000000
+
+DHARMa_PAD_separate.csv
+======================================================================
+       test          p
+ uniformity 0.24738191
+ dispersion 0.86800000
+   outliers 1.00000000
+
+diag_residuals_absolute_deviation_gaussian.csv
+======================================================================
+              condition target_distance    resid.mean    resid.sd
+ Controlled environment               1  0.0016978729 0.042434516
+    Unknown environment               1  0.0112186103 0.058279482
+ Controlled environment               2 -0.0105264968 0.058136212
+    Unknown environment               2 -0.0159875312 0.064562396
+ Controlled environment               3  0.0070349869 0.063380116
+    Unknown environment               3 -0.0045791608 0.049474327
+ Controlled environment               4  0.0085595381 0.038315884
+    Unknown environment               4 -0.0019683439 0.035465483
+ Controlled environment               5  0.0015187037 0.037164147
+    Unknown environment               5  0.0078716656 0.040609346
+ Controlled environment               6 -0.0082280070 0.046564501
+    Unknown environment               6  0.0034447598 0.030744143
+
+diag_residuals_absolute_deviation_tweedie.csv
+======================================================================
+              condition target_distance   resid.mean   resid.sd
+ Controlled environment               1 -0.132637466 0.89235921
+    Unknown environment               1 -0.077790171 0.79984605
+ Controlled environment               2 -0.148293956 1.03928813
+    Unknown environment               2 -0.109434389 1.00039463
+ Controlled environment               3  0.140870798 1.08310051
+    Unknown environment               3  0.012917339 0.88337329
+ Controlled environment               4  0.152191092 0.71939683
+    Unknown environment               4 -0.044550255 0.64010023
+ Controlled environment               5 -0.116605234 0.67175614
+    Unknown environment               5  0.090182341 0.76322773
+ Controlled environment               6 -0.205801967 0.71108301
+    Unknown environment               6 -0.089776694 0.67220145
+
+diag_residuals_inter_gaussian.csv
+======================================================================
+              condition target_distance     resid.mean    resid.sd
+ Controlled environment               1 -0.00158645320 0.026952898
+    Unknown environment               1  0.01148817524 0.050620304
+ Controlled environment               2 -0.00201441209 0.036905205
+    Unknown environment               2 -0.01596914488 0.052856590
+ Controlled environment               3  0.00294306042 0.033020690
+    Unknown environment               3 -0.00524842242 0.028253083
+ Controlled environment               4  0.00478604937 0.027360819
+    Unknown environment               4 -0.00063350593 0.020259133
+ Controlled environment               5  0.00537675590 0.035688025
+    Unknown environment               5  0.00468757883 0.019014424
+ Controlled environment               6 -0.00955788538 0.045223106
+    Unknown environment               6  0.00567531925 0.015095829
+
+diag_residuals_inter_tweedie.csv
+======================================================================
+              condition target_distance     resid.mean   resid.sd
+ Controlled environment               1 -0.11715822467 0.78938971
+    Unknown environment               1 -0.03251794806 0.65091278
+ Controlled environment               2 -0.15324728281 0.87775558
+    Unknown environment               2 -0.10226584280 0.93868504
+ Controlled environment               3  0.16230747896 1.20689712
+    Unknown environment               3 -0.00015143518 0.87206761
+ Controlled environment               4  0.10453723930 0.74032321
+    Unknown environment               4 -0.06441847751 0.60018186
+ Controlled environment               5 -0.15239531217 0.58125547
+    Unknown environment               5  0.07539081397 0.72033373
+ Controlled environment               6 -0.11236872369 0.75202204
+    Unknown environment               6 -0.05112718512 0.69045037
+
+diag_residuals_intra_gaussian.csv
+======================================================================
+              condition target_distance     resid.mean     resid.sd
+ Controlled environment               1  0.00125384049 0.0539718908
+    Unknown environment               1 -0.00056374293 0.0429621862
+ Controlled environment               2 -0.00651681829 0.0212274853
+    Unknown environment               2  0.00021240277 0.0225921383
+ Controlled environment               3  0.01195852712 0.0879233478
+    Unknown environment               3  0.00089155154 0.0311551879
+ Controlled environment               4 -0.00651715871 0.0100621804
+    Unknown environment               4 -0.00108675164 0.0167415188
+ Controlled environment               5 -0.00320249569 0.0105235987
+    Unknown environment               5  0.00328761668 0.0233224994
+ Controlled environment               6  0.00310770060 0.0221938545
+    Unknown environment               6 -0.00274107832 0.0089977693
+
+diag_residuals_intra_tweedie.csv
+======================================================================
+              condition target_distance   resid.mean   resid.sd
+ Controlled environment               1 -0.064494766 0.93585357
+    Unknown environment               1 -0.155832945 0.79844164
+ Controlled environment               2 -0.104473484 0.81918292
+    Unknown environment               2  0.079778226 0.86507224
+ Controlled environment               3  0.264285308 1.54148578
+    Unknown environment               3  0.079030915 1.26379360
+ Controlled environment               4 -0.205979691 0.54669439
+    Unknown environment               4 -0.156430593 0.81100597
+ Controlled environment               5 -0.103669436 0.55997771
+    Unknown environment               5  0.132886424 0.76254166
+ Controlled environment               6  0.055928277 0.92448297
+    Unknown environment               6 -0.186462579 0.61128299
+
+diag_residuals_PAD_categorical.csv
+======================================================================
+              condition target_distance        resid.mean   resid.sd
+ Controlled environment               1  0.00000451888199 0.81948917
+    Unknown environment               1 -0.00000287602717 0.93062666
+ Controlled environment               2  0.00000307813016 0.84565340
+    Unknown environment               2 -0.00000133978465 0.75296222
+ Controlled environment               3 -0.00000380747160 1.00566320
+    Unknown environment               3  0.00000489943403 0.82457792
+ Controlled environment               4  0.00000059981079 0.94818628
+    Unknown environment               4 -0.00000200273296 0.75782358
+ Controlled environment               5 -0.00000931116710 0.90287191
+    Unknown environment               5  0.00000147627325 0.93835806
+ Controlled environment               6  0.00000658425940 0.91106672
+    Unknown environment               6 -0.00000263573771 0.70067081
+
+diag_residuals_PAD_common.csv
+======================================================================
+              condition target_distance   resid.mean   resid.sd
+ Controlled environment               1 -0.858062654 0.68205192
+    Unknown environment               1 -0.656662848 0.76876698
+ Controlled environment               2  0.145395481 0.70228104
+    Unknown environment               2  0.102517490 0.64251247
+ Controlled environment               3  0.491478917 0.79906278
+    Unknown environment               3  0.543837950 0.62906022
+ Controlled environment               4  0.584023438 0.78136822
+    Unknown environment               4  0.365432509 0.63296167
+ Controlled environment               5 -0.565426514 0.81957178
+    Unknown environment               5 -0.618242962 0.82757253
+ Controlled environment               6 -0.078529457 0.82409787
+    Unknown environment               6  0.071715244 0.69312093
+
+diag_residuals_PAD_quadratic.csv
+======================================================================
+              condition target_distance   resid.mean   resid.sd
+ Controlled environment               1 -0.096007501 0.79211868
+    Unknown environment               1 -0.089947566 0.91962307
+ Controlled environment               2  0.148728124 0.80758140
+    Unknown environment               2  0.087620930 0.74397981
+ Controlled environment               3  0.065690366 0.94595165
+    Unknown environment               3  0.232402610 0.78333800
+ Controlled environment               4  0.147400448 0.84595089
+    Unknown environment               4  0.022873201 0.67136716
+ Controlled environment               5 -0.646187131 0.74744433
+    Unknown environment               5 -0.669238167 0.79415304
+ Controlled environment               6  0.375104827 0.79942016
+    Unknown environment               6  0.414054731 0.60624265
+
+diag_residuals_PAD_separate.csv
+======================================================================
+              condition target_distance   resid.mean   resid.sd
+ Controlled environment               1 -0.857679184 0.68973529
+    Unknown environment               1 -0.660754644 0.75838814
+ Controlled environment               2  0.153686621 0.72292683
+    Unknown environment               2  0.110346545 0.63808425
+ Controlled environment               3  0.496348693 0.82649763
+    Unknown environment               3  0.548757471 0.62458760
+ Controlled environment               4  0.582685937 0.78382368
+    Unknown environment               4  0.365414373 0.62911062
+ Controlled environment               5 -0.563729777 0.79404190
+    Unknown environment               5 -0.615480352 0.82215512
+ Controlled environment               6 -0.085240159 0.88141497
+    Unknown environment               6  0.064326964 0.68088388
